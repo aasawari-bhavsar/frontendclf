@@ -1,11 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { authReducer, navReducer } from "./features";
+import { authReducer, navReducer, loaderReducer, basicCheckReducer } from "./features";
 // ...
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
     nav: navReducer,
+    loader: loaderReducer,
+    basicCheck: basicCheckReducer
   },
 });
 

@@ -1,11 +1,13 @@
 import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
-import { GridColDef, GridValueGetterParams } from "@mui/x-data-grid";
 import * as React from "react";
-import { CardBody, LimitMaster, TabPanel } from "../../components";
+import { CardBody, LimitMaster, TabPanel, LoadingIndicator } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader } from "../../store";
+import { getLimitMasterDetails } from "../../services";
+import { setHeader, setLoading } from "../../store";
+import { businessSegmentColumns } from "./constants";
+import { responseType } from "./types";
 
 const a11yProps = (index: number) => {
   return {
@@ -14,41 +16,12 @@ const a11yProps = (index: number) => {
   };
 };
 
-const columns: GridColDef[] = [
-  { field: "id", headerName: "ID", width: 70 },
-  { field: "firstName", headerName: "First name", width: 130 },
-  { field: "lastName", headerName: "Last name", width: 130 },
-  {
-    field: "age",
-    headerName: "Age",
-    type: "number",
-    width: 90,
-  },
-  {
-    field: "fullName",
-    headerName: "Full name",
-    description: "This column has a value getter and is not sortable.",
-    sortable: false,
-    width: 160,
-    valueGetter: (params: GridValueGetterParams) =>
-      `${params.row.firstName || ""} ${params.row.lastName || ""}`,
-  },
-];
-
-const rows = [
-  { id: 1, lastName: "Snow", firstName: "Jon", age: 35 },
-  { id: 2, lastName: "Lannister", firstName: "Cersei", age: 42 },
-  { id: 3, lastName: "Lannister", firstName: "Jaime", age: 45 },
-  { id: 4, lastName: "Stark", firstName: "Arya", age: 16 },
-  { id: 5, lastName: "Targaryen", firstName: "Daenerys", age: null },
-  { id: 6, lastName: "Melisandre", firstName: null, age: 150 },
-  { id: 7, lastName: "Clifford", firstName: "Ferrara", age: 44 },
-  { id: 8, lastName: "Frances", firstName: "Rossini", age: 36 },
-  { id: 9, lastName: "Roxie", firstName: "Harvey", age: 65 },
-];
-
 export default function LimitMasters() {
   const [value, setValue] = React.useState(0);
+
+  const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
+    responseType[]
+  >([]);
 
   useDocumentTitle("Limit Masters");
 
@@ -60,52 +33,10 @@ export default function LimitMasters() {
 
   const screens = [
     {
-      title: "Countries",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-country",
-    },
-    {
-      title: "Sector",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-sector",
-    },
-    {
-      title: "Sub-Sector",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-sub-sector",
-    },
-    {
-      title: "Economic Group",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-economic-group",
-    },
-    {
-      title: "Client",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-client",
-    },
-    {
-      title: "Product",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-product",
-    },
-    {
       title: "Business Segment",
-      rows: rows,
-      columns: columns,
+      rows: businessSegmentRows,
+      columns: businessSegmentColumns,
       addMasterRoute: "/add-business-segment",
-    },
-    {
-      title: "Transaction Origin",
-      rows: rows,
-      columns: columns,
-      addMasterRoute: "add-transaction-origin",
     },
   ];
 
@@ -118,6 +49,21 @@ export default function LimitMasters() {
   };
 
   dispatch(setHeader(navData));
+
+  React.useEffect(() => {
+    dispatch(setLoading({ isLoading: true }));
+    getLimitMasterDetails("segmentLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+
+      setBusinessSegmentRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
+  }, [dispatch]);
 
   return (
     <CardBody withHeader={false}>
@@ -149,6 +95,7 @@ export default function LimitMasters() {
           />
         </TabPanel>
       ))}
+      <LoadingIndicator />
     </CardBody>
   );
 }

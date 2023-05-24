@@ -1,2 +1,18 @@
 export { default as authReducer, login, logout, selectAuth } from "./authSlice";
-export { default as navReducer, selectNav, setHeader } from "./navSlice";
+export {
+  default as navReducer,
+  selectNav,
+  setHeader,
+  setNavOpen,
+} from "./navSlice";
+export {
+  default as loaderReducer,
+  selectLoader,
+  setLoading,
+} from "./loaderSlice";
+export {
+  default as basicCheckReducer,
+  selectBasicCheck,
+  setSelectedDate,
+  setStats,
+} from "./basicCheckSlice";

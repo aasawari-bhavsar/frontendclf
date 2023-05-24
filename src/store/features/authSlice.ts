@@ -5,18 +5,19 @@ import type { RootState } from "../store";
 interface AuthState {
   name: string;
   email: string;
-  accessToken: string;
-  refreshToken: string;
+  accessToken: string|null;
+  refreshToken: string|null;
   isLoggedIn: boolean;
 }
+
 
 // Define the initial state using that type
 const initialState: AuthState = {
   name: "",
   email: "",
-  accessToken: "",
-  refreshToken: "",
-  isLoggedIn: false,
+  accessToken: localStorage.getItem("accessToken"),
+  refreshToken: localStorage.getItem("refreshToken"),
+  isLoggedIn: localStorage.getItem("accessToken") !== null && localStorage.getItem("accessToken") !== "",
 };
 
 export const authSlice = createSlice({

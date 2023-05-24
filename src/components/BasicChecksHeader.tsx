@@ -4,17 +4,14 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import * as dayjs from "dayjs";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { setSelectedDate } from "../store";
 
-interface HeaderProps {
-  date: string;
-  time: string;
-  total: number;
-  breaches: number;
-  alerts: number;
-}
-
-const BasicChecksHeader: React.FC<HeaderProps> = (props) => {
-  const { date, time, total, breaches, alerts } = props;
+const BasicChecksHeader: React.FC = () => {
+  // const { total, breaches, alerts } = props;
+  const { selectedDate, totalAlert, totalBreach, totalChecks, totalPassed } =
+    useAppSelector((state) => state.basicCheck);
+  const dispatch = useAppDispatch();
 
   return (
     <Box
@@ -26,14 +23,14 @@ const BasicChecksHeader: React.FC<HeaderProps> = (props) => {
     >
       <Box sx={{ display: "flex", flexDirection: "column" }}>
         <Typography variant="body1" sx={{ fontWeight: 450 }}>
-          {date} at {time} | Daily Run
+          {dayjs(selectedDate).toDate().toDateString()} | Daily Run
         </Typography>
         <Box sx={{ display: "flex", flexDirection: "row" }}>
           <Typography variant="caption" mr={2} color="error" fontWeight={450}>
-            {breaches}/{total} Breaches
+            {totalBreach}/{totalChecks} Breaches
           </Typography>
           <Typography variant="caption" fontWeight={450} color="warning.main">
-            {alerts}/{total} Alerts
+            {totalAlert}/{totalChecks} Alerts
           </Typography>
         </Box>
       </Box>
@@ -41,11 +38,20 @@ const BasicChecksHeader: React.FC<HeaderProps> = (props) => {
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
             label="Date"
-            defaultValue={dayjs()}
+            defaultValue={dayjs(selectedDate)}
             disableFuture
             format="DD MMMM"
             sx={{ width: "8rem" }}
+            minDate={dayjs("2023-05-22")}
+            value={dayjs(selectedDate)}
             slotProps={{ textField: { size: "small" } }}
+            onChange={(value) =>
+              dispatch(
+                setSelectedDate({
+                  selectedDate: dayjs(value).format("YYYY-MM-DD"),
+                })
+              )
+            }
           />
         </LocalizationProvider>
       </Box>

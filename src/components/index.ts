@@ -8,3 +8,4 @@ export { default as MenuItemHeader } from "./MenuItemHeader";
 export { default as Sidebar } from "./Sidebar";
 export { default as TabPanel } from "./TabPanel";
 export { default as LimitCard } from "./LimitCard";
+export { default as LoadingIndicator } from "./LoadingIndicator";

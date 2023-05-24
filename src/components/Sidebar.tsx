@@ -21,6 +21,8 @@ import Logo from "../assets/media/logos/default-light.svg";
 import SmallLogo from "../assets/media/logos/default-small.svg";
 import MenuItem from "./MenuItem";
 import MenuItemHeader from "./MenuItemHeader";
+import { useAppSelector, useAppDispatch } from "../hooks";
+import { setNavOpen } from "../store";
 
 const drawerWidth = 240;
 
@@ -72,15 +74,21 @@ const Drawer = styled(MuiDrawer, {
 }));
 
 const Sidebar: React.FC = () => {
-  const [open, setOpen] = React.useState(true);
+  const {isOpen} = useAppSelector((state) => state.nav)
   const navigate = useNavigate();
+
+  const dispatch = useAppDispatch();
+
+  const setOpen = (value: boolean) => {
+    dispatch(setNavOpen({isOpen:value}))
+  }
 
   return (
     <Box sx={{ display: "flex" }}>
       <CssBaseline />
-      <Drawer variant="permanent" open={open}>
+      <Drawer variant="permanent" open={isOpen}>
         <DrawerHeader>
-          {open ? (
+          {isOpen ? (
             <img
               src={Logo}
               alt="logo"
@@ -90,8 +98,8 @@ const Sidebar: React.FC = () => {
           ) : (
             <img src={SmallLogo} alt="logo" onClick={() => navigate("/")} />
           )}
-          <IconButton title="drawer-btn" onClick={() => setOpen(!open)}>
-            {open ? (
+          <IconButton title="drawer-btn" onClick={() => setOpen(!isOpen)}>
+            {isOpen ? (
               <ChevronLeftIcon sx={{ color: "white" }} />
             ) : (
               <ChevronRightIcon sx={{ color: "white" }} />
@@ -100,11 +108,11 @@ const Sidebar: React.FC = () => {
         </DrawerHeader>
         <Divider />
         <List>
-          <MenuItemHeader open={open} title="HOME" />
+          <MenuItemHeader open={isOpen} title="HOME" />
           <MenuItem
             key="basic-checks"
             title="Basic Checks"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/basic-checks"
             icon={<NoteAltOutlinedIcon />}
@@ -112,11 +120,11 @@ const Sidebar: React.FC = () => {
         </List>
         <Divider />
         <List>
-          <MenuItemHeader open={open} title="LIMIT MANAGEMENT" />
+          <MenuItemHeader open={isOpen} title="LIMIT MANAGEMENT" />
           <MenuItem
             key="limit-groups"
             title="Limit Groups"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/limit-groups"
             icon={<SpeedOutlinedIcon />}
@@ -124,7 +132,7 @@ const Sidebar: React.FC = () => {
           <MenuItem
             key="limit-types"
             title="Limit Types"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/limit-types"
             icon={<IntegrationInstructionsOutlinedIcon />}
@@ -132,7 +140,7 @@ const Sidebar: React.FC = () => {
           <MenuItem
             key="limit-masters"
             title="Limit Masters"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/limit-masters"
             icon={<MenuBookOutlinedIcon />}
@@ -140,7 +148,7 @@ const Sidebar: React.FC = () => {
           <MenuItem
             key="data-master"
             title="Data Master"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/data-master"
             icon={<BrokenImageOutlinedIcon />}
@@ -148,18 +156,18 @@ const Sidebar: React.FC = () => {
           <MenuItem
             key="limit-alerts"
             title="Limit Alerts"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/limit-alerts"
             icon={<ReportProblemOutlinedIcon />}
           />
         </List>
         <List>
-          <MenuItemHeader open={open} title="COMMUNICATIONS" />
+          <MenuItemHeader open={isOpen} title="COMMUNICATIONS" />
           <MenuItem
             key="approvals"
             title="Approvals"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/approvals"
             icon={<TaskAltOutlinedIcon />}
@@ -167,7 +175,7 @@ const Sidebar: React.FC = () => {
           <MenuItem
             key="notifications"
             title="Notifications"
-            open={open}
+            open={isOpen}
             navigate={navigate}
             path="/notifications"
             icon={<NotificationsNoneOutlinedIcon />}

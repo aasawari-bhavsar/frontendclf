@@ -4,21 +4,35 @@ import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import { useNavigate } from "react-router-dom";
+import * as dayjs from "dayjs";
+import { useAppSelector } from "../hooks";
 
 interface LimitCardProps {
   icon: React.ReactNode;
   title: string;
-  breaches: number;
-  alerts: number;
-  passed: number;
+  breachCount: number;
+  alertCount: number;
+  successCount: number;
   route: string;
   active: boolean;
 }
 
 const LimitCard: React.FC<LimitCardProps> = (props) => {
-  const { title, breaches, alerts, passed, icon, route, active } = props;
+  const {
+    title,
+    breachCount,
+    alertCount,
+    successCount,
+    icon,
+    route,
+    active,
+  } = props;
 
   const navigate = useNavigate();
+  const {selectedDate} = useAppSelector(state => state.basicCheck)
+
+  const dateObj = new Date(dayjs(selectedDate).toISOString());
+
 
   return (
     <Card
@@ -62,7 +76,7 @@ const LimitCard: React.FC<LimitCardProps> = (props) => {
                   fontWeight: 500,
                 }}
               >
-                Mar 7, 2023
+                {dateObj.toLocaleDateString("en-us", {month: "short", day:"numeric", year:"numeric"})}
               </Typography>
               <Typography
                 variant="caption"
@@ -75,7 +89,7 @@ const LimitCard: React.FC<LimitCardProps> = (props) => {
                   color: "warning.dark",
                 }}
               >
-                {alerts} Alerts
+                {alertCount} Alerts
               </Typography>
               <Typography
                 variant="caption"
@@ -88,7 +102,7 @@ const LimitCard: React.FC<LimitCardProps> = (props) => {
                   color: "error.dark",
                 }}
               >
-                {breaches} Breaches
+                {breachCount} Breaches
               </Typography>
               <Typography
                 variant="caption"
@@ -101,7 +115,7 @@ const LimitCard: React.FC<LimitCardProps> = (props) => {
                   color: "success.dark",
                 }}
               >
-                {passed} Passed
+                {successCount} Passed
               </Typography>
             </Box>
           </Box>

@@ -1,16 +1,20 @@
-import BorderOuterOutlinedIcon from "@mui/icons-material/BorderOuterOutlined";
-import BrokenImageOutlinedIcon from "@mui/icons-material/BrokenImageOutlined";
-import CategoryIcon from "@mui/icons-material/Category";
-import Groups3OutlinedIcon from "@mui/icons-material/Groups3Outlined";
-import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
-import MediationIcon from "@mui/icons-material/Mediation";
 import SignalCellularAltIcon from "@mui/icons-material/SignalCellularAlt";
 import Box from "@mui/material/Box";
-import { BasicChecksHeader, LimitCard } from "../../components";
-import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader } from "../../store";
+import * as React from "react";
+import {
+  BasicChecksHeader,
+  LimitCard,
+  LoadingIndicator,
+} from "../../components";
+import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
+import { getBasicChecksList } from "../../services";
+import { setHeader, setLoading, setStats } from "../../store";
+import { initialState } from "./constants";
+import { checkDataType } from "./types";
 
 export default function BasicChecks() {
+  const { selectedDate } = useAppSelector((state) => state.basicCheck);
+
   useDocumentTitle("Basic Checks");
 
   const dispatch = useAppDispatch();
@@ -23,82 +27,107 @@ export default function BasicChecks() {
 
   dispatch(setHeader(navData));
 
-  const limits = [
-    {
-      title: "Country",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <LanguageOutlinedIcon />,
-      route: "/country-limit-details",
-    },
-    {
-      title: "Sector Limit",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <BorderOuterOutlinedIcon />,
-      route: "/sector-limit-details",
-    },
-    {
-      title: "Sub-Sector Limit",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <MediationIcon />,
-      route: "/subsector-limit-details",
-    },
-    {
-      title: "Economic Group Limit",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <BrokenImageOutlinedIcon />,
-      route: "/economic-group-limit-details",
-    },
-    {
-      title: "Client Limit",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <Groups3OutlinedIcon />,
-      route: "/client-limit-details",
-    },
-    {
-      title: "Product Limit",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <CategoryIcon />,
-      route: "/product-limit-details",
-    },
-    {
-      title: "Business Segment Limit",
-      breaches: 1,
-      alerts: 4,
-      passed: 6,
-      icon: <SignalCellularAltIcon />,
-      route: "/business-segment-limit-details",
-    },
-  ];
+  const [listData, setListData] = React.useState<checkDataType>(initialState);
+
+  React.useEffect(() => {
+    let data: checkDataType;
+    dispatch(setLoading({ isLoading: true }));
+    getBasicChecksList(selectedDate)
+      .then((res) => {
+        console.log(res);
+        data = res.data;
+        const stats = {
+          totalAlert: data.totalAlert,
+          totalBreach: data.totalBreach,
+          totalChecks: data.totalChecks,
+          totalPassed: data.totalPassed,
+        };
+        setListData(data);
+        dispatch(setLoading({ isLoading: false }));
+        dispatch(setStats(stats));
+      })
+      .catch((err) => {
+        console.log(err);
+        dispatch(setLoading({ isLoading: false }));
+      });
+  }, [selectedDate, dispatch]);
 
   return (
     <Box sx={{ mt: 12, ml: 4, mr: 2, mb: 10 }}>
-      <BasicChecksHeader date="Mar, 7 2023" time="8:30AM" total={30} alerts={4} breaches={5} />
+      <BasicChecksHeader />
       <Box sx={{ p: 2, mt: 2 }}>
-        {limits.map((limit, index) => (
-          <LimitCard
+        {/* <LimitCard
             key={index}
             title={limit.title}
-            breaches={limit.breaches}
-            alerts={limit.alerts}
-            passed={limit.passed}
-            icon={limit.icon}
+            breachCount={limit.breachCount}
+            alertCount={limit.alertCount}
+            successCount={limit.successCount}
+            icon={<LanguageOutlinedIcon />}
             route={limit.route}
             active={false}
           />
-        ))}
+          <LimitCard
+            key={index}
+            title={limit.title}
+            breachCount={limit.breachCount}
+            alertCount={limit.alertCount}
+            successCount={limit.successCount}
+            icon={<BorderOuterOutlinedIcon />}
+            route={limit.route}
+            active={false}
+          />
+          <LimitCard
+            key={index}
+            title={limit.title}
+            breachCount={limit.breachCount}
+            alertCount={limit.alertCount}
+            successCount={limit.successCount}
+            icon={<MediationIcon/>}
+            route={limit.route}
+            active={false}
+          />
+          <LimitCard
+            key={index}
+            title={limit.title}
+            breachCount={limit.breachCount}
+            alertCount={limit.alertCount}
+            successCount={limit.successCount}
+            icon={<BrokenImageOutlinedIcon />}
+            route={limit.route}
+            active={false}
+          />
+          <LimitCard
+            key={index}
+            title={limit.title}
+            breachCount={limit.breachCount}
+            alertCount={limit.alertCount}
+            successCount={limit.successCount}
+            icon={<Groups3OutlinedIcon />}
+            route={limit.route}
+            active={false}
+          />
+          <LimitCard
+            key={index}
+            title={limit.title}
+            breachCount={limit.breachCount}
+            alertCount={limit.alertCount}
+            successCount={limit.successCount}
+            icon={<CategoryIcon />}
+            route={limit.route}
+            active={false}
+          /> */}
+        <LimitCard
+          // key={7}
+          title="Business Segment Limit"
+          breachCount={listData.businessSegmentLimit.breachCount}
+          alertCount={listData.businessSegmentLimit.alertCount}
+          successCount={listData.businessSegmentLimit.successCount}
+          icon={<SignalCellularAltIcon />}
+          route="/business-segment-limit-details"
+          active={false}
+        />
       </Box>
+      <LoadingIndicator />
     </Box>
   );
 }

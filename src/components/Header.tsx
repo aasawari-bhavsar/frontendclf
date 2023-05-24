@@ -1,13 +1,18 @@
 import AppBar from "@mui/material/AppBar";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Toolbar from "@mui/material/Toolbar";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
+import { useSnackbar } from "notistack";
 import * as React from "react";
+import Img from "../assets/media/logos/300-1.jpg";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { logout } from "../store";
 
 interface HeaderProps {
   title: string;
@@ -15,12 +20,16 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = (props) => {
-  
   const { title, detail } = props;
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
     null
   );
+
+  const { isOpen } = useAppSelector((state) => state.nav);
+
+  const dispatch = useAppDispatch();
+  const { enqueueSnackbar } = useSnackbar();
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
@@ -30,9 +39,28 @@ const Header: React.FC<HeaderProps> = (props) => {
     setAnchorElUser(null);
   };
 
+  const clearCredentials = () => {
+    localStorage.clear();
+    enqueueSnackbar("Logged out Successfully!", {
+      variant: "success",
+      autoHideDuration: 2000,
+    });
+    dispatch(logout());
+  };
+
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static" sx={{ backgroundColor: "white", position:"fixed", top: 0, zIndex:100 }}>
+    <Box sx={{ flexGrow: 1, display: "flex" }}>
+      <AppBar
+        position="static"
+        sx={{
+          backgroundColor: "white",
+          position: "fixed",
+          top: 0,
+          zIndex: 100,
+          // maxWidth: "94%"
+          width: isOpen ? "85%" : "94%",
+        }}
+      >
         <Toolbar>
           <Typography
             variant="body1"
@@ -52,7 +80,7 @@ const Header: React.FC<HeaderProps> = (props) => {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" />
+                <Avatar alt="Remy Sharp" src={Img} />
               </IconButton>
             </Tooltip>
             <Menu
@@ -72,7 +100,9 @@ const Header: React.FC<HeaderProps> = (props) => {
               onClose={handleCloseUserMenu}
             >
               <MenuItem key="Logout" onClick={handleCloseUserMenu}>
-                <Typography textAlign="center">Logout</Typography>
+                <ButtonBase onClick={clearCredentials} sx={{ pt: 0, pb: 0 }}>
+                  <Typography textAlign="center">Logout</Typography>
+                </ButtonBase>
               </MenuItem>
             </Menu>
           </Box>
