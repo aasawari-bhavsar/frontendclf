@@ -1,6 +1,8 @@
 import SignalCellularAltIcon from "@mui/icons-material/SignalCellularAlt";
 import { render, screen } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "../../store";
 // To Test
 import { LimitCard } from "..";
 
@@ -14,17 +16,19 @@ test("Renders card body with child", async () => {
   const route = "/test-route";
 
   render(
-    <BrowserRouter>
-      <LimitCard
-        title={title}
-        breaches={breaches}
-        alerts={alerts}
-        passed={passed}
-        icon={<SignalCellularAltIcon />}
-        route={route}
-        active={false}
-      />
-    </BrowserRouter>
+    <Provider store={store}>
+      <BrowserRouter>
+        <LimitCard
+          title={title}
+          breachCount={breaches}
+          alertCount={alerts}
+          successCount={passed}
+          icon={<SignalCellularAltIcon />}
+          route={route}
+          active={false}
+        />
+      </BrowserRouter>
+    </Provider>
   );
 
   // Pre Expecations

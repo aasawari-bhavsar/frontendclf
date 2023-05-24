@@ -8,8 +8,8 @@ import { useAppDispatch, useAppSelector } from "../hooks";
 import { setSelectedDate } from "../store";
 
 const BasicChecksHeader: React.FC = () => {
-  // const { total, breaches, alerts } = props;
-  const { selectedDate, totalAlert, totalBreach, totalChecks, totalPassed } =
+
+  const { selectedDate, totalAlert, totalBreach, totalChecks } =
     useAppSelector((state) => state.basicCheck);
   const dispatch = useAppDispatch();
 
