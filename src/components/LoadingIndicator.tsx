@@ -5,7 +5,7 @@ import { useAppSelector } from "../hooks";
 
 // TODO: Write unit tests
 
-const LoadingIndicator = () => {
+const LoadingIndicator: React.FC = () => {
   const { isLoading } = useAppSelector((state) => state.loader);
   return (
     <Backdrop
