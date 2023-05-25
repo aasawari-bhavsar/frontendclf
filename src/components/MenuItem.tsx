@@ -13,7 +13,7 @@ interface MenuItemProps {
   icon: React.ReactNode;
 }
 
-const MenuItem: React.FC<MenuItemProps> = (props) => {
+const MenuItem = (props: MenuItemProps) => {
   const { title, open, navigate, path, icon } = props;
   const { selected } = useAppSelector((state) => state.nav);
   const isActive = selected === path.split("/")[1];
@@ -52,7 +52,10 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
         </ListItemIcon>
         <ListItemText
           primary={title}
-          sx={{ opacity: open ? 1 : 0, color: isActive ? "primary.main" : "white" }}
+          sx={{
+            opacity: open ? 1 : 0,
+            color: isActive ? "primary.main" : "white",
+          }}
         />
       </ListItemButton>
     </ListItem>

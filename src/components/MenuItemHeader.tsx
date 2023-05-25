@@ -5,7 +5,7 @@ interface MenuItemHeaderProps {
   title: string;
 }
 
-const MenuItemHeader: React.FC<MenuItemHeaderProps> = (props) => {
+const MenuItemHeader = (props: MenuItemHeaderProps) => {
   return (
     <Typography
       sx={{

@@ -12,7 +12,7 @@ interface LimitMasterProps {
   addMasterRoute: string;
 }
 
-const LimitMaster: React.FC<LimitMasterProps> = (props) => {
+const LimitMaster = (props: LimitMasterProps) => {
   const { title, rows, columns, addMasterRoute } = props;
   const navigate = useNavigate();
   return (

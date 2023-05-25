@@ -18,7 +18,7 @@ interface HeaderProps {
   detail: string;
 }
 
-const Header: React.FC<HeaderProps> = (props) => {
+const Header = (props: HeaderProps) => {
   const { title, detail } = props;
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
@@ -79,7 +79,10 @@ const Header: React.FC<HeaderProps> = (props) => {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src="../assets/media/logos/300-1.jpg" />
+                <Avatar
+                  alt="Remy Sharp"
+                  src="../assets/media/logos/300-1.jpg"
+                />
               </IconButton>
             </Tooltip>
             <Menu

@@ -2,10 +2,9 @@ import Backdrop from "@mui/material/Backdrop";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useAppSelector } from "../hooks";
 
-
 // TODO: Write unit tests
 
-const LoadingIndicator: React.FC = () => {
+const LoadingIndicator = () => {
   const { isLoading } = useAppSelector((state) => state.loader);
   return (
     <Backdrop

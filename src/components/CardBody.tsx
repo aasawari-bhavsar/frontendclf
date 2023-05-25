@@ -5,7 +5,7 @@ interface CardBodyProps {
   withHeader: boolean;
 }
 
-const CardBody: React.FC<CardBodyProps> = (props) => {
+const CardBody = (props: CardBodyProps) => {
   const { children, withHeader } = props;
   return (
     <Box

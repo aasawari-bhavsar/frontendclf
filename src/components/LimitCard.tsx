@@ -3,8 +3,8 @@ import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
-import { useNavigate } from "react-router-dom";
 import * as dayjs from "dayjs";
+import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../hooks";
 
 interface LimitCardProps {
@@ -17,22 +17,14 @@ interface LimitCardProps {
   active: boolean;
 }
 
-const LimitCard: React.FC<LimitCardProps> = (props) => {
-  const {
-    title,
-    breachCount,
-    alertCount,
-    successCount,
-    icon,
-    route,
-    active,
-  } = props;
+const LimitCard = (props: LimitCardProps) => {
+  const { title, breachCount, alertCount, successCount, icon, route, active } =
+    props;
 
   const navigate = useNavigate();
-  const {selectedDate} = useAppSelector(state => state.basicCheck)
+  const { selectedDate } = useAppSelector((state) => state.basicCheck);
 
   const dateObj = new Date(dayjs(selectedDate).toISOString());
-
 
   return (
     <Card
@@ -76,7 +68,11 @@ const LimitCard: React.FC<LimitCardProps> = (props) => {
                   fontWeight: 500,
                 }}
               >
-                {dateObj.toLocaleDateString("en-us", {month: "short", day:"numeric", year:"numeric"})}
+                {dateObj.toLocaleDateString("en-us", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
               </Typography>
               <Typography
                 variant="caption"

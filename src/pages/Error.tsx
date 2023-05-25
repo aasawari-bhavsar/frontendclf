@@ -1,9 +1,9 @@
+import HomeIcon from "@mui/icons-material/Home";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { useDocumentTitle } from "../hooks";
-import PageNotFound from "../assets/media/404-error.svg";
 import { useNavigate } from "react-router-dom";
-import HomeIcon from "@mui/icons-material/Home";
+import PageNotFound from "../assets/media/404-error.svg";
+import { useDocumentTitle } from "../hooks";
 
 const Error = () => {
   useDocumentTitle("Page Not Found");
