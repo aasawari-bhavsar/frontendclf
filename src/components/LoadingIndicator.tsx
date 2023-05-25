@@ -3,8 +3,6 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { useAppSelector } from "../hooks";
 
 
-// TODO: Write unit tests
-
 const LoadingIndicator: React.FC = () => {
   const { isLoading } = useAppSelector((state) => state.loader);
   return (
