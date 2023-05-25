@@ -113,6 +113,11 @@ const BusinessSegment = () => {
         if (actionCode===201){
           enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
           navigate("/limit-masters");
+        } else if (actionCode===406) {
+          let msg = "Base Limit For ";
+          const busSegObj = businessSegments.filter(seg => seg.clBusSegId === parseInt(businessSegment))
+          msg += busSegObj[0].clBusSegName + " Does Not Exist !"
+          enqueueSnackbar(msg, { variant: "warning" });
         } else {
           let msg = "";
           msg += baseLimit ? "Base Limit For " : "Temp Limit For "
