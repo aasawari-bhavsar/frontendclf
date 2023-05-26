@@ -27,14 +27,6 @@ const Country = () => {
 
   useDocumentTitle("Limit Masters");
 
-  const navData = {
-    selected: "limit-masters",
-    header: "Country",
-    subheader: "Limit Management - Limit Master - Country",
-  };
-
-  dispatch(setHeader(navData));
-
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     dispatch(setLoading({ isLoading: true }));
@@ -43,6 +35,16 @@ const Country = () => {
     enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
     navigate("/limit-masters");
   };
+
+  React.useEffect(() => {
+    const navData = {
+      selected: "limit-masters",
+      header: "Country",
+      subheader: "Limit Management - Limit Master - Country",
+    };
+
+    dispatch(setHeader(navData));
+  }, [dispatch]);
 
   return (
     <CardBody withHeader={false}>

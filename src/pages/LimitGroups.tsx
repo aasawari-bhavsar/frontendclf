@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import * as React from "react";
 import { useAppDispatch, useDocumentTitle } from "../hooks";
 import { setHeader } from "../store";
 
@@ -7,13 +8,15 @@ export default function LimitGroups() {
 
   const dispatch = useAppDispatch();
 
-  const navData = {
-    selected: "limit-groups",
-    header: "Limit Groups",
-    subheader: "Limit Management - Limit Groups",
-  };
+  React.useEffect(() => {
+    const navData = {
+      selected: "limit-groups",
+      header: "Limit Groups",
+      subheader: "Limit Management - Limit Groups",
+    };
 
-  dispatch(setHeader(navData));
+    dispatch(setHeader(navData));
+  }, [dispatch]);
 
   return (
     <>

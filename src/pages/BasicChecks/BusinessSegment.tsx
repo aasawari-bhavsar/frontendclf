@@ -23,14 +23,6 @@ const BusinessSegment = () => {
 
   const dispatch = useAppDispatch();
 
-  const navData = {
-    selected: "basic-checks",
-    header: "Basic Checks",
-    subheader: "Home - Basic Checks - Business Segment Limit",
-  };
-
-  dispatch(setHeader(navData));
-
   const { selectedDate } = useAppSelector((state) => state.basicCheck);
 
   React.useEffect(() => {
@@ -56,6 +48,16 @@ const BusinessSegment = () => {
         dispatch(setLoading({ isLoading: false }));
       });
   }, [selectedDate, dispatch]);
+
+  React.useEffect(() => {
+    const navData = {
+      selected: "basic-checks",
+      header: "Basic Checks",
+      subheader: "Home - Basic Checks - Business Segment Limit",
+    };
+
+    dispatch(setHeader(navData));
+  }, [dispatch]);
 
   return (
     <Box sx={{ mt: 12, ml: 4, mr: 2, mb: 10 }}>

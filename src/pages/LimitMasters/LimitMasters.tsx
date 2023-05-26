@@ -53,14 +53,6 @@ export default function LimitMasters() {
 
   const dispatch = useAppDispatch();
 
-  const navData = {
-    selected: "limit-masters",
-    header: "Limit Masters",
-    subheader: "Limit Management - Limit Masters",
-  };
-
-  dispatch(setHeader(navData));
-
   React.useEffect(() => {
     // dispatch(setLoading({ isLoading: true }));
     // getLimitMasterDetails("segmentLimit").then((res) => {
@@ -73,6 +65,16 @@ export default function LimitMasters() {
     //   setBusinessSegmentRows(data);
     //   dispatch(setLoading({ isLoading: false }));
     // });
+  }, [dispatch]);
+
+  React.useEffect(() => {
+    const navData = {
+      selected: "limit-masters",
+      header: "Limit Masters",
+      subheader: "Limit Management - Limit Masters",
+    };
+
+    dispatch(setHeader(navData));
   }, [dispatch]);
 
   return (

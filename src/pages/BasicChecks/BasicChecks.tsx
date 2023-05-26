@@ -10,7 +10,7 @@ import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getBasicChecksList } from "../../services";
 import { setHeader, setLoading, setStats } from "../../store";
 import { initialState } from "./constants";
-import { checkDataType } from "./types";
+import { CheckDataType } from "./types";
 
 export default function BasicChecks() {
   const { selectedDate } = useAppSelector((state) => state.basicCheck);
@@ -19,18 +19,10 @@ export default function BasicChecks() {
 
   const dispatch = useAppDispatch();
 
-  const navData = {
-    selected: "basic-checks",
-    header: "Basic Checks",
-    subheader: "Home - Basic Checks",
-  };
-
-  dispatch(setHeader(navData));
-
-  const [listData, setListData] = React.useState<checkDataType>(initialState);
+  const [listData, setListData] = React.useState<CheckDataType>(initialState);
 
   React.useEffect(() => {
-    let data: checkDataType;
+    let data: CheckDataType;
     dispatch(setLoading({ isLoading: true }));
     getBasicChecksList(selectedDate)
       .then((res) => {
@@ -51,6 +43,16 @@ export default function BasicChecks() {
         dispatch(setLoading({ isLoading: false }));
       });
   }, [selectedDate, dispatch]);
+
+  React.useEffect(() => {
+    const navData = {
+      selected: "basic-checks",
+      header: "Basic Checks",
+      subheader: "Home - Basic Checks",
+    };
+
+    dispatch(setHeader(navData));
+  }, [dispatch]);
 
   return (
     <Box sx={{ mt: 12, ml: 4, mr: 2, mb: 10 }}>

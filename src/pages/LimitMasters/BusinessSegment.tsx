@@ -49,14 +49,6 @@ const BusinessSegment = () => {
 
   useDocumentTitle("Limit Masters");
 
-  const navData = {
-    selected: "limit-masters",
-    header: "Business Segment",
-    subheader: "Limit Management - Limit Master - Business Segment",
-  };
-
-  dispatch(setHeader(navData));
-
   const handleChange = (event: SelectChangeEvent) => {
     const name = event.target.name;
     if (name === "limit-name-select") {
@@ -139,6 +131,16 @@ const BusinessSegment = () => {
       .catch((err) => {
         console.log(err);
       });
+  }, [dispatch]);
+
+  React.useEffect(() => {
+    const navData = {
+      selected: "limit-masters",
+      header: "Business Segment",
+      subheader: "Limit Management - Limit Master - Business Segment",
+    };
+
+    dispatch(setHeader(navData));
   }, [dispatch]);
 
   return (
