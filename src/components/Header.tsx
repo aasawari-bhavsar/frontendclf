@@ -10,6 +10,7 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
 import * as React from "react";
+import avatar from "../assets/media/logos/300-1.jpg";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { logout } from "../store";
 
@@ -56,7 +57,6 @@ const Header = (props: HeaderProps) => {
           position: "fixed",
           top: 0,
           zIndex: 100,
-          // maxWidth: "94%"
           width: isOpen ? "85%" : "94%",
         }}
       >
@@ -79,10 +79,7 @@ const Header = (props: HeaderProps) => {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar
-                  alt="Remy Sharp"
-                  src="../assets/media/logos/300-1.jpg"
-                />
+                <Avatar alt="Remy Sharp" src={avatar} />
               </IconButton>
             </Tooltip>
             <Menu
