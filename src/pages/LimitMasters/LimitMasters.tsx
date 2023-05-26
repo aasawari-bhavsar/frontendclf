@@ -2,12 +2,17 @@ import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import * as React from "react";
-import { CardBody, LimitMaster, TabPanel, LoadingIndicator } from "../../components";
+import {
+  CardBody,
+  LimitMaster,
+  TabPanel,
+  LoadingIndicator,
+} from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading } from "../../store";
 import { businessSegmentColumns } from "./constants";
-import { responseType } from "./types";
+import { ResponseType } from "./types";
 
 const a11yProps = (index: number) => {
   return {
@@ -20,7 +25,7 @@ export default function LimitMasters() {
   const [value, setValue] = React.useState(0);
 
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
-    responseType[]
+    ResponseType[]
   >([]);
 
   useDocumentTitle("Limit Masters");
@@ -32,6 +37,12 @@ export default function LimitMasters() {
   };
 
   const screens = [
+    {
+      title: "Countries",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-country",
+    },
     {
       title: "Business Segment",
       rows: businessSegmentRows,
@@ -51,18 +62,17 @@ export default function LimitMasters() {
   dispatch(setHeader(navData));
 
   React.useEffect(() => {
-    dispatch(setLoading({ isLoading: true }));
-    getLimitMasterDetails("segmentLimit").then((res) => {
-      const data = res.data.map((element: any, index: number) => {
-        return {
-          ...element,
-          id: index,
-        };
-      });
-
-      setBusinessSegmentRows(data);
-      dispatch(setLoading({ isLoading: false }));
-    });
+    // dispatch(setLoading({ isLoading: true }));
+    // getLimitMasterDetails("segmentLimit").then((res) => {
+    //   const data = res.data.map((element: any, index: number) => {
+    //     return {
+    //       ...element,
+    //       id: index,
+    //     };
+    //   });
+    //   setBusinessSegmentRows(data);
+    //   dispatch(setLoading({ isLoading: false }));
+    // });
   }, [dispatch]);
 
   return (

@@ -26,15 +26,15 @@ import {
   getlimitTypes,
 } from "../../services";
 import { setHeader, setLoading } from "../../store";
-import { businessSegments, limitNamesData } from "./types";
+import { BusinessSegments, LimitNamesData } from "./types";
 
 const BusinessSegment = () => {
   const [limitName, setLimitName] = React.useState<string>("");
   const [limitType, setLimitType] = React.useState<string>("");
   const [businessSegment, setBusinessSegment] = React.useState<string>("");
-  const [limitNames, setLimitNames] = React.useState<limitNamesData[]>([]);
+  const [limitNames, setLimitNames] = React.useState<LimitNamesData[]>([]);
   const [businessSegments, setBusinessSegments] = React.useState<
-    businessSegments[]
+    BusinessSegments[]
   >([]);
   const [startDate, setStartDate] = React.useState(dayjs());
   const [endDate, setEndDate] = React.useState(dayjs());
@@ -95,29 +95,29 @@ const BusinessSegment = () => {
       businessSegment: parseInt(businessSegment),
       EffectiveFromDate: startDate.format("YYYY-MM-DD"),
 
-      EffectiveTillDate: endDateDisabled
-        ? null
-        : (endDate.format("YYYY-MM-DD")),
+      EffectiveTillDate: endDateDisabled ? null : endDate.format("YYYY-MM-DD"),
       businessSegmentSpecificRule: null,
       userId: 1,
       isActive: isActive ? 1 : 0,
       isBaseLimit: baseLimit ? 1 : 0,
       isTempLimit: tempLimit ? 1 : 0,
     };
-    console.log(JSON.stringify(payload))
+    console.log(JSON.stringify(payload));
 
     addBusinessSegment(payload).then((res) => {
       if (res.status === 200) {
-        const actionCode = parseInt(res.data.result.statusCode)
+        const actionCode = parseInt(res.data.result.statusCode);
         dispatch(setLoading({ isLoading: false }));
-        if (actionCode===201){
+        if (actionCode === 201) {
           enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
           navigate("/limit-masters");
         } else {
           let msg = "";
-          msg += baseLimit ? "Base Limit For " : "Temp Limit For "
-          const busSegObj = businessSegments.filter(seg => seg.clBusSegId === parseInt(businessSegment))
-          msg += busSegObj[0].clBusSegName + " Already Exists !"
+          msg += baseLimit ? "Base Limit For " : "Temp Limit For ";
+          const busSegObj = businessSegments.filter(
+            (seg) => seg.clBusSegId === parseInt(businessSegment)
+          );
+          msg += busSegObj[0].clBusSegName + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
         }
       } else {

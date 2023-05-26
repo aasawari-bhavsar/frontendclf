@@ -2,18 +2,19 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
+import * as React from "react";
 import { NavigateFunction } from "react-router-dom";
 import { useAppSelector } from "../hooks";
 
-interface MenuItemProps {
+type MenuItemProps = {
   title: string;
   open: boolean;
   navigate: NavigateFunction;
   path: string;
   icon: React.ReactNode;
-}
+};
 
-const MenuItem = (props: MenuItemProps) => {
+const MenuItemComponent = (props: MenuItemProps) => {
   const { title, open, navigate, path, icon } = props;
   const { selected } = useAppSelector((state) => state.nav);
   const isActive = selected === path.split("/")[1];
@@ -61,5 +62,7 @@ const MenuItem = (props: MenuItemProps) => {
     </ListItem>
   );
 };
+
+const MenuItem = React.memo(MenuItemComponent);
 
 export default MenuItem;

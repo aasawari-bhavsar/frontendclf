@@ -1,9 +1,9 @@
 import Typography from "@mui/material/Typography";
 
-interface MenuItemHeaderProps {
+type MenuItemHeaderProps = {
   open: boolean;
   title: string;
-}
+};
 
 const MenuItemHeader = (props: MenuItemHeaderProps) => {
   return (

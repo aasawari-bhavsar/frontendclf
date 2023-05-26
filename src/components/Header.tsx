@@ -13,10 +13,10 @@ import * as React from "react";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { logout } from "../store";
 
-interface HeaderProps {
+type HeaderProps = {
   title: string;
   detail: string;
-}
+};
 
 const Header = (props: HeaderProps) => {
   const { title, detail } = props;

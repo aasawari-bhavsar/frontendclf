@@ -1,4 +1,4 @@
-interface responseType {
+type ResponseType = {
   id?: number;
   limitTypeId: number;
   limitName: string;
@@ -13,14 +13,14 @@ interface responseType {
   isActive: boolean;
   isBaseLimit: boolean;
   isTempLimit: boolean;
-}
+};
 
-interface limitNamesData {
+type LimitNamesData = {
   ClLimitId: number;
   ClLimitName: string;
-}
+};
 
-interface businessSegments {
+type BusinessSegments = {
   clBusSegId: number;
   clBusSegName: string;
   clBusSegCode: string;
@@ -28,6 +28,11 @@ interface businessSegments {
   cl_Client: any[];
   cl_SegmentDateWiseEC: any[];
   cl_SegmentLimit: any[];
-}
+};
 
-export type { responseType, limitNamesData, businessSegments };
+type Countries = {
+  clCountryId: number;
+  clCountryName: string;
+};
+
+export type { ResponseType, LimitNamesData, BusinessSegments, Countries };

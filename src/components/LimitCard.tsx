@@ -7,7 +7,7 @@ import * as dayjs from "dayjs";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../hooks";
 
-interface LimitCardProps {
+type LimitCardProps = {
   icon: React.ReactNode;
   title: string;
   breachCount: number;
@@ -15,7 +15,7 @@ interface LimitCardProps {
   successCount: number;
   route: string;
   active: boolean;
-}
+};
 
 const LimitCard = (props: LimitCardProps) => {
   const { title, breachCount, alertCount, successCount, icon, route, active } =

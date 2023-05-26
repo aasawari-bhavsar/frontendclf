@@ -3,24 +3,24 @@ import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 import * as dayjs from "dayjs";
 
-interface BasicCheckState {
+type BasicCheckState = {
   selectedDate: string;
   totalAlert: number;
   totalBreach: number;
   totalChecks: number;
   totalPassed: number;
-}
+};
 
-interface SetDateState {
+type SetDateState = {
   selectedDate: string;
-}
+};
 
-interface SetStatsState {
+type SetStatsState = {
   totalAlert: number;
   totalBreach: number;
   totalChecks: number;
   totalPassed: number;
-}
+};
 
 // Define the initial state using that type
 const initialState: BasicCheckState = {
@@ -28,7 +28,7 @@ const initialState: BasicCheckState = {
   totalAlert: 0,
   totalBreach: 0,
   totalChecks: 0,
-  totalPassed: 0
+  totalPassed: 0,
 };
 
 export const basicCheckSlice = createSlice({

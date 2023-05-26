@@ -19,7 +19,7 @@ export const getLimitMasterDetails = (type: string) => {
   return axios.get(url);
 };
 
-export interface businessSegmentPayload {
+export type BusinessSegmentPayload = {
   limitTypeId: number;
   limitTypeParameter: number;
   limitValue: number;
@@ -31,9 +31,9 @@ export interface businessSegmentPayload {
   isActive: number;
   isBaseLimit: number;
   isTempLimit?: number;
-}
+};
 
-export const addBusinessSegment = (payload: businessSegmentPayload) => {
+export const addBusinessSegment = (payload: BusinessSegmentPayload) => {
   return axios.post(
     LIMIT_ENGINE_URL + "/api/limitMaster/businessSegments",
     JSON.stringify(payload)
