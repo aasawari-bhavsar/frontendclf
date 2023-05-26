@@ -54,17 +54,17 @@ export default function LimitMasters() {
   const dispatch = useAppDispatch();
 
   React.useEffect(() => {
-    // dispatch(setLoading({ isLoading: true }));
-    // getLimitMasterDetails("segmentLimit").then((res) => {
-    //   const data = res.data.map((element: any, index: number) => {
-    //     return {
-    //       ...element,
-    //       id: index,
-    //     };
-    //   });
-    //   setBusinessSegmentRows(data);
-    //   dispatch(setLoading({ isLoading: false }));
-    // });
+    dispatch(setLoading({ isLoading: true }));
+    getLimitMasterDetails("segmentLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+      setBusinessSegmentRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
   }, [dispatch]);
 
   React.useEffect(() => {
