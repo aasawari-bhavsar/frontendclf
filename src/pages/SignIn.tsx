@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
+import * as React from "react";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
@@ -12,11 +13,14 @@ import Background from "../assets/media/bg4.jpg";
 import Logo from "../assets/media/logos/default-light.svg";
 import { useAppDispatch, useDocumentTitle } from "../hooks";
 import { login } from "../store";
+import { useMsal } from "@azure/msal-react";
+import { loginRequest } from "../authConfig";
 
 // TODO: Write Unit test
 
 const SignIn = () => {
   useDocumentTitle("Sign In");
+  const { instance } = useMsal();
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -55,6 +59,18 @@ const SignIn = () => {
       isLoggedIn: true,
     };
     dispatch(login(authData));
+  };
+
+  // React.useEffect(() => {
+  //   instance.loginPopup(loginRequest);
+  // }, [instance])
+
+  const handleLogin = () => {
+    // if (loginType === "popup") {
+    instance.loginPopup(loginRequest);
+    // } else if (loginType === "redirect") {
+    instance.loginRedirect(loginRequest);
+    // }
   };
 
   return (
@@ -97,14 +113,12 @@ const SignIn = () => {
           p: 12,
           borderRadius: 3,
           ml: "2rem",
-          my: 10,
+          my: 15,
           boxShadow: 10,
-          width: "25rem",
+          width: "18rem",
         }}
       >
         <Box
-          component="form"
-          onSubmit={handleSubmit}
           sx={{
             alignItems: "stretch",
           }}
@@ -116,15 +130,15 @@ const SignIn = () => {
               alignItems: "center",
             }}
           >
-            <Typography variant="h5" sx={{ fontWeight: 900, mb: 1 }}>
-              Sign In
+            <Typography variant="h5" sx={{ fontWeight: 500, mb: 1 }}>
+              No Account Signed In
             </Typography>
             <Typography variant="body2" sx={{ color: "grey", mb: 4 }}>
-              Please enter your credentials
+              Please Sign In to continue
             </Typography>
           </Box>
 
-          <TextField
+          {/* <TextField
             variant="outlined"
             placeholder="Email"
             size="small"
@@ -159,11 +173,12 @@ const SignIn = () => {
                 </InputAdornment>
               ),
             }}
-          />
+          /> */}
           <Button
-            type="submit"
+            // type="submit"
             variant="contained"
             size="medium"
+            onClick={handleLogin}
             sx={{ width: "100%", mb: 10 }}
           >
             Sign In

@@ -1,19 +1,28 @@
 import Box from "@mui/material/Box";
-import React from "react";
+import {
+  AuthenticatedTemplate,
+  UnauthenticatedTemplate,
+} from "@azure/msal-react";
 import { BrowserRouter } from "react-router-dom";
 import CLFRoutes from "./Routes";
 import { Footer, Header, Sidebar } from "./components";
 import { useAppSelector } from "./hooks";
 import { SignIn } from "./pages";
+import { MsalProvider } from "@azure/msal-react";
+import { IPublicClientApplication } from "@azure/msal-browser";
 
-const App: React.FunctionComponent = () => {
+type AppProps = {
+  pca: IPublicClientApplication;
+};
+
+const App = ({ pca }: AppProps) => {
   const { header, subheader } = useAppSelector((state) => state.nav);
-  const { isLoggedIn } = useAppSelector((state) => state.auth);
+  // const { isLoggedIn } = useAppSelector((state) => state.auth);
 
   return (
-    <>
+    <MsalProvider instance={pca}>
       <BrowserRouter>
-        {isLoggedIn ? (
+        <AuthenticatedTemplate>
           <Box sx={{ display: "flex", height: "100vh" }}>
             <Sidebar />
             <Box sx={{ flexGrow: 1 }}>
@@ -22,11 +31,12 @@ const App: React.FunctionComponent = () => {
               <Footer />
             </Box>
           </Box>
-        ) : (
+        </AuthenticatedTemplate>
+        <UnauthenticatedTemplate>
           <SignIn />
-        )}
+        </UnauthenticatedTemplate>
       </BrowserRouter>
-    </>
+    </MsalProvider>
   );
 };
 

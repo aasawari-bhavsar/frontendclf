@@ -13,6 +13,7 @@ import * as React from "react";
 import avatar from "../assets/media/logos/300-1.jpg";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { logout } from "../store";
+import { useMsal } from "@azure/msal-react";
 
 type HeaderProps = {
   title: string;
@@ -30,6 +31,7 @@ const Header = (props: HeaderProps) => {
 
   const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
+  const { instance } = useMsal();
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
@@ -40,12 +42,15 @@ const Header = (props: HeaderProps) => {
   };
 
   const clearCredentials = () => {
-    localStorage.clear();
+    // localStorage.clear();
     enqueueSnackbar("Logged out Successfully!", {
       variant: "success",
       autoHideDuration: 2000,
     });
-    dispatch(logout());
+    // dispatch(logout());
+    instance.logoutPopup({
+      mainWindowRedirectUri: "/",
+    });
   };
 
   return (

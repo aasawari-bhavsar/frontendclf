@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import * as React from "react";
 import { useAppDispatch, useDocumentTitle } from "../hooks";
 import { setHeader } from "../store";
+import { callMsGraph } from "../graphcall";
 
 export default function Home() {
   useDocumentTitle("Home");
@@ -15,6 +16,11 @@ export default function Home() {
     };
 
     dispatch(setHeader(navData));
+    callMsGraph()
+      .then((response) => console.log(response))
+      .catch((e) => {
+        console.log(e);
+      });
   }, [dispatch]);
   return (
     <>
