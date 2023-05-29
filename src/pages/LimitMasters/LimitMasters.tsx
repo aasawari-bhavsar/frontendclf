@@ -8,8 +8,8 @@ import {
   LoadingIndicator,
   TabPanel,
 } from "../../components";
-import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader } from "../../store";
+import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
+import { setHeader, setSelectedTab } from "../../store";
 import { businessSegmentColumns } from "./constants";
 import { ResponseType } from "./types";
 
@@ -21,18 +21,20 @@ const a11yProps = (index: number) => {
 };
 
 export default function LimitMasters() {
-  const [value, setValue] = React.useState(0);
+  // const [value, setValue] = React.useState(0);
+  const { selectedTab } = useAppSelector((state) => state.limitMaster);
 
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
     ResponseType[]
   >([]);
 
   useDocumentTitle("Limit Masters");
+  const dispatch = useAppDispatch();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     const name = event.target;
     console.log(name);
-    setValue(newValue);
+    dispatch(setSelectedTab({ selectedTab: newValue }));
   };
 
   const screens = [
@@ -62,8 +64,6 @@ export default function LimitMasters() {
     },
   ];
 
-  const dispatch = useAppDispatch();
-
   // React.useEffect(() => {
   //   dispatch(setLoading({ isLoading: true }));
   //   getLimitMasterDetails("segmentLimit").then((res) => {
@@ -92,7 +92,7 @@ export default function LimitMasters() {
     <CardBody withHeader={false}>
       <Paper elevation={1}>
         <Tabs
-          value={value}
+          value={selectedTab}
           onChange={handleChange}
           variant="scrollable"
           scrollButtons="auto"
@@ -109,7 +109,7 @@ export default function LimitMasters() {
         </Tabs>
       </Paper>
       {screens.map((screen, index) => (
-        <TabPanel key={index} value={value} index={index}>
+        <TabPanel key={index} value={selectedTab} index={index}>
           <LimitMaster
             title={screen.title}
             rows={screen.rows}

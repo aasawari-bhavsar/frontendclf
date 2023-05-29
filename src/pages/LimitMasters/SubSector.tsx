@@ -21,16 +21,14 @@ import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { setHeader, setLoading } from "../../store";
-import { EconomicGroup, LimitNamesData, SectorType } from "./types";
+import { LimitNamesData, SubSectorType } from "./types";
 
 const Sector = () => {
   const [limitName, setLimitName] = React.useState<string>("");
   const [limitType, setLimitType] = React.useState<string>("");
-  const [sector, setSector] = React.useState<string>("");
-  const [ecoGroup, setEcoGroup] = React.useState<string>("");
+  const [subsector, setSubsector] = React.useState<string>("");
   const [limitNames, setLimitNames] = React.useState<LimitNamesData[]>([]);
-  const [sectors, setSectors] = React.useState<SectorType[]>([]);
-  const [ecoGroups, setEcoGroups] = React.useState<EconomicGroup[]>([]);
+  const [subsectors, setSubsectors] = React.useState<SubSectorType[]>([]);
   const [startDate, setStartDate] = React.useState(dayjs());
   const [endDate, setEndDate] = React.useState(dayjs());
   const [endDateDisabled, setEndDateDisabled] = React.useState(true);
@@ -59,10 +57,8 @@ const Sector = () => {
       setLimitName(event.target.value as string);
     } else if (name === "limit-type-select") {
       setLimitType(event.target.value as string);
-    } else if (name === "sector-select") {
-      setSector(event.target.value as string);
-    } else if (name === "eco-group-select") {
-      setEcoGroup(event.target.value as string);
+    } else if (name === "subsector-select") {
+      setSubsector(event.target.value as string);
     }
   };
 
@@ -103,30 +99,20 @@ const Sector = () => {
     ];
     setLimitNames(limitNames);
 
-    const ecoGroups: EconomicGroup[] = [
-      { ClEcoGrpId: 1, ClEcoGrpName: "Agripac" },
-      { ClEcoGrpId: 2, ClEcoGrpName: "Agropecuaria El Siglo" },
-      { ClEcoGrpId: 3, ClEcoGrpName: "Agrovision corp" },
-      { ClEcoGrpId: 4, ClEcoGrpName: "ASR Group" },
-      { ClEcoGrpId: 5, ClEcoGrpName: "Conaprole" },
-      { ClEcoGrpId: 6, ClEcoGrpName: "COPEVAL" },
+    const subsectors: SubSectorType[] = [
+      { ClSubSecId: 0, ClSubSecName: "All" },
+      { ClSubSecId: 1, ClSubSecName: "Bank" },
+      { ClSubSecId: 2, ClSubSecName: "Environmental Infrastructure" },
+      { ClSubSecId: 3, ClSubSecName: "Real Estate" },
+      { ClSubSecId: 4, ClSubSecName: "Agribusiness" },
+      { ClSubSecId: 5, ClSubSecName: "Sugar and Alcohol" },
+      { ClSubSecId: 6, ClSubSecName: "Wind" },
+      { ClSubSecId: 7, ClSubSecName: "Solar" },
+      { ClSubSecId: 8, ClSubSecName: "Hydro" },
+      { ClSubSecId: 9, ClSubSecName: "Thermo/Gas" },
+      { ClSubSecId: 10, ClSubSecName: "Thermo/Biomass" },
     ];
-    setEcoGroups(ecoGroups);
-
-    const sectors: SectorType[] = [
-      { ClSecId: 0, ClSecName: "All" },
-      { ClSecId: 1, ClSecName: "Agribusiness" },
-      { ClSecId: 2, ClSecName: "Financial Intermediaries" },
-      { ClSecId: 3, ClSecName: "Energy" },
-      { ClSecId: 4, ClSecName: "Transportation" },
-      { ClSecId: 5, ClSecName: "Hard Commodities" },
-      { ClSecId: 6, ClSecName: "Investment Fund" },
-      { ClSecId: 7, ClSecName: "Industry" },
-      { ClSecId: 8, ClSecName: "Real Estate, Tourism and Construction" },
-      { ClSecId: 9, ClSecName: "Social" },
-      { ClSecId: 10, ClSecName: "Services, Dist., Retail" },
-    ];
-    setSectors(sectors);
+    setSubsectors(subsectors);
   }, []);
 
   return (
@@ -176,59 +162,29 @@ const Sector = () => {
           required
         />
         <FormControl>
-          <InputLabel id="sector-label">Sector</InputLabel>
+          <InputLabel id="subsector-label">Sub-Sector</InputLabel>
           <Select
-            labelId="sector-label"
-            id="sector-select"
-            name="sector-select"
-            value={sector}
-            label="Sector"
+            labelId="subsector-label"
+            id="subsector-select"
+            name="subsector-select"
+            value={subsector}
+            label="Sub-Sector"
             onChange={handleChange}
             sx={{ minWidth: "18rem", maxWidth: "18rem", mr: 2 }}
             required
           >
-            {sectors.map((sector) => (
-              <MenuItem key={sector.ClSecId} value={sector.ClSecName}>
-                {sector.ClSecName}
+            {subsectors.map((subsector) => (
+              <MenuItem
+                key={subsector.ClSubSecId}
+                value={subsector.ClSubSecName}
+              >
+                {subsector.ClSubSecName}
               </MenuItem>
             ))}
           </Select>
         </FormControl>
       </Box>
       <Box sx={{ p: 2, flexDirection: "row" }}>
-        <FormControl>
-          <InputLabel id="eco-group-label">Economic Group</InputLabel>
-          <Select
-            labelId="eco-group-label"
-            id="eco-group-select"
-            name="eco-group-select"
-            value={ecoGroup}
-            label="Economic Group"
-            onChange={handleChange}
-            sx={{
-              minWidth: "18rem",
-              maxWidth: "18rem",
-              mr: 2,
-              "& .MuiSelect-iconOutlined": {
-                display: ecoGroup ? "none" : "",
-              },
-            }}
-            endAdornment={
-              <IconButton
-                sx={{ display: ecoGroup ? "" : "none" }}
-                onClick={() => setEcoGroup("")}
-              >
-                <ClearIcon />
-              </IconButton>
-            }
-          >
-            {ecoGroups.map((ecoGroup) => (
-              <MenuItem key={ecoGroup.ClEcoGrpId} value={ecoGroup.ClEcoGrpName}>
-                {ecoGroup.ClEcoGrpName}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
             label="Effective Start Date"

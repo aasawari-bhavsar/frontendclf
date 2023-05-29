@@ -12,7 +12,6 @@ import { useSnackbar } from "notistack";
 import * as React from "react";
 import avatar from "../assets/media/logos/300-1.jpg";
 import { useAppDispatch, useAppSelector } from "../hooks";
-import { logout } from "../store";
 
 type HeaderProps = {
   title: string;
@@ -45,7 +44,6 @@ const Header = (props: HeaderProps) => {
       variant: "success",
       autoHideDuration: 2000,
     });
-    dispatch(logout());
   };
 
   return (

@@ -45,6 +45,11 @@ type SectorType = {
   ClSecName: string;
 };
 
+type SubSectorType = {
+  ClSubSecId: number;
+  ClSubSecName: string;
+};
+
 type EconomicGroup = {
   ClEcoGrpId: number;
   ClEcoGrpName: string;
@@ -58,4 +63,5 @@ export type {
   SIRating,
   SectorType,
   EconomicGroup,
+  SubSectorType,
 };
