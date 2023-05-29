@@ -8,6 +8,8 @@ import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
+import IconButton from "@mui/material/IconButton";
+import ClearIcon from "@mui/icons-material/Clear";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -114,6 +116,7 @@ const Country = () => {
     setSiRatings(siratings);
 
     const countries: Countries[] = [
+      { clCountryId: 0, clCountryName: "All" },
       { clCountryId: 1, clCountryName: "Brazil" },
       { clCountryId: 2, clCountryName: "Argentina" },
       { clCountryId: 3, clCountryName: "Colombia" },
@@ -216,8 +219,22 @@ const Country = () => {
               value={siRating}
               label="SI Rating"
               onChange={handleChange}
-              sx={{ minWidth: "15rem", maxWidth: "15rem", mr: 2 }}
-              required
+              sx={{
+                minWidth: "18rem",
+                maxWidth: "18rem",
+                mr: 2,
+                "& .MuiSelect-iconOutlined": {
+                  display: siRating ? "none" : "",
+                },
+              }}
+              endAdornment={
+                <IconButton
+                  sx={{ display: siRating ? "" : "none" }}
+                  onClick={() => setSiRating("")}
+                >
+                  <ClearIcon />
+                </IconButton>
+              }
             >
               {siRatings.map((siRating) => (
                 <MenuItem
