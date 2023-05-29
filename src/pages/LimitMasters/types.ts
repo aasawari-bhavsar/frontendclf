@@ -35,4 +35,15 @@ type Countries = {
   clCountryName: string;
 };
 
-export type { ResponseType, LimitNamesData, BusinessSegments, Countries };
+type SIRating = {
+  ClSIRatingTypeId: number;
+  ClSIRatingTypeName: string;
+};
+
+export type {
+  ResponseType,
+  LimitNamesData,
+  BusinessSegments,
+  Countries,
+  SIRating,
+};
