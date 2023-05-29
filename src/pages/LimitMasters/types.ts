@@ -40,10 +40,22 @@ type SIRating = {
   ClSIRatingTypeName: string;
 };
 
+type SectorType = {
+  ClSecId: number;
+  ClSecName: string;
+};
+
+type EconomicGroup = {
+  ClEcoGrpId: number;
+  ClEcoGrpName: string;
+};
+
 export type {
   ResponseType,
   LimitNamesData,
   BusinessSegments,
   Countries,
   SIRating,
+  SectorType,
+  EconomicGroup,
 };

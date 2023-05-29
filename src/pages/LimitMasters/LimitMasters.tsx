@@ -5,12 +5,11 @@ import * as React from "react";
 import {
   CardBody,
   LimitMaster,
-  TabPanel,
   LoadingIndicator,
+  TabPanel,
 } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { getLimitMasterDetails } from "../../services";
-import { setHeader, setLoading } from "../../store";
+import { setHeader } from "../../store";
 import { businessSegmentColumns } from "./constants";
 import { ResponseType } from "./types";
 
@@ -44,6 +43,18 @@ export default function LimitMasters() {
       addMasterRoute: "/add-country",
     },
     {
+      title: "Sector",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-sector",
+    },
+    {
+      title: "Sub-Sector",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-sub-sector",
+    },
+    {
       title: "Business Segment",
       rows: businessSegmentRows,
       columns: businessSegmentColumns,
@@ -53,19 +64,19 @@ export default function LimitMasters() {
 
   const dispatch = useAppDispatch();
 
-  React.useEffect(() => {
-    dispatch(setLoading({ isLoading: true }));
-    getLimitMasterDetails("segmentLimit").then((res) => {
-      const data = res.data.map((element: any, index: number) => {
-        return {
-          ...element,
-          id: index,
-        };
-      });
-      setBusinessSegmentRows(data);
-      dispatch(setLoading({ isLoading: false }));
-    });
-  }, [dispatch]);
+  // React.useEffect(() => {
+  //   dispatch(setLoading({ isLoading: true }));
+  //   getLimitMasterDetails("segmentLimit").then((res) => {
+  //     const data = res.data.map((element: any, index: number) => {
+  //       return {
+  //         ...element,
+  //         id: index,
+  //       };
+  //     });
+  //     setBusinessSegmentRows(data);
+  //     dispatch(setLoading({ isLoading: false }));
+  //   });
+  // }, [dispatch]);
 
   React.useEffect(() => {
     const navData = {

@@ -1,6 +1,5 @@
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 import Checkbox from "@mui/material/Checkbox";
-import Divider from "@mui/material/Divider";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormLabel from "@mui/material/FormLabel";
@@ -10,7 +9,6 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -18,7 +16,7 @@ import * as dayjs from "dayjs";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { CardBody, LoadingIndicator } from "../../components";
+import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import {
   addBusinessSegment,
@@ -94,7 +92,6 @@ const BusinessSegment = () => {
       isBaseLimit: baseLimit ? 1 : 0,
       isTempLimit: tempLimit ? 1 : 0,
     };
-    console.log(JSON.stringify(payload));
 
     addBusinessSegment(payload).then((res) => {
       if (res.status === 200) {
@@ -120,18 +117,18 @@ const BusinessSegment = () => {
     });
   };
 
-  React.useEffect(() => {
-    dispatch(setLoading({ isLoading: true }));
-    getlimitTypes(5).then((res) => setLimitNames(res.data));
-    getDataMaster("segments")
-      .then((res) => {
-        setBusinessSegments(res.data);
-        dispatch(setLoading({ isLoading: false }));
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }, [dispatch]);
+  // React.useEffect(() => {
+  //   dispatch(setLoading({ isLoading: true }));
+  //   getlimitTypes(5).then((res) => setLimitNames(res.data));
+  //   getDataMaster("segments")
+  //     .then((res) => {
+  //       setBusinessSegments(res.data);
+  //       dispatch(setLoading({ isLoading: false }));
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     });
+  // }, [dispatch]);
 
   React.useEffect(() => {
     const navData = {
@@ -144,175 +141,134 @@ const BusinessSegment = () => {
   }, [dispatch]);
 
   return (
-    <CardBody withHeader={false}>
-      <Typography
-        variant="subtitle1"
-        component="div"
-        sx={{ flexGrow: 1, p: 2, fontWeight: "bold" }}
-      >
-        Add Business Segment Limit Master
-      </Typography>
-      <Divider />
-      <Box component="form" onSubmit={handleSubmit}>
-        <Box sx={{ p: 2 }}>
-          <Box sx={{ p: 2, flexDirection: "row", mb: 2 }}>
-            <FormControl>
-              <InputLabel id="limit-name-label">Limit Name</InputLabel>
-              <Select
-                labelId="limit-name-label"
-                id="limit-name-select"
-                name="limit-name-select"
-                value={limitName}
-                label="Limit Name"
-                onChange={handleChange}
-                sx={{ minWidth: "18rem", maxWidth: "18rem", mr: 2 }}
-                required
+    <AddLimitCard
+      title="Add Business Segment Limit"
+      handleSubmit={handleSubmit}
+    >
+      <Box sx={{ p: 2, flexDirection: "row", mb: 2 }}>
+        <FormControl>
+          <InputLabel id="limit-name-label">Limit Name</InputLabel>
+          <Select
+            labelId="limit-name-label"
+            id="limit-name-select"
+            name="limit-name-select"
+            value={limitName}
+            label="Limit Name"
+            onChange={handleChange}
+            sx={{ minWidth: "18rem", maxWidth: "18rem", mr: 2 }}
+            required
+          >
+            {limitNames.map((limitName) => (
+              <MenuItem key={limitName.ClLimitId} value={limitName.ClLimitId}>
+                {limitName.ClLimitName}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <FormControl>
+          <InputLabel id="limit-type-label">Limit Type Parameter</InputLabel>
+          <Select
+            labelId="limit-type-label"
+            id="limit-type-select"
+            name="limit-type-select"
+            value={limitType}
+            label="Limit Type Parameter"
+            onChange={handleChange}
+            sx={{ minWidth: "13rem", maxWidth: "13rem", mr: 2 }}
+            required
+          >
+            <MenuItem value="0">Absolute</MenuItem>
+            <MenuItem value="1">Percentage</MenuItem>
+          </Select>
+        </FormControl>
+        <TextField
+          id="limit-value"
+          sx={{ mr: 2 }}
+          label="Limit Value"
+          variant="outlined"
+          name="limit-value"
+          required
+        />
+        <FormControl>
+          <InputLabel id="business-segment-label">Business Segment</InputLabel>
+          <Select
+            labelId="business-segment-label"
+            id="business-segment-select"
+            name="business-segment-select"
+            value={businessSegment}
+            label="Business Segment"
+            onChange={handleChange}
+            sx={{ minWidth: "15rem", maxWidth: "15rem", mr: 2 }}
+            required
+          >
+            {businessSegments.map((businessSegment) => (
+              <MenuItem
+                key={businessSegment.clBusSegId}
+                value={businessSegment.clBusSegId}
               >
-                {limitNames.map((limitName) => (
-                  <MenuItem
-                    key={limitName.ClLimitId}
-                    value={limitName.ClLimitId}
-                  >
-                    {limitName.ClLimitName}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <FormControl>
-              <InputLabel id="limit-type-label">
-                Limit Type Parameter
-              </InputLabel>
-              <Select
-                labelId="limit-type-label"
-                id="limit-type-select"
-                name="limit-type-select"
-                value={limitType}
-                label="Limit Type Parameter"
-                onChange={handleChange}
-                sx={{ minWidth: "13rem", maxWidth: "13rem", mr: 2 }}
-                required
-              >
-                <MenuItem value="0">Absolute</MenuItem>
-                <MenuItem value="1">Percentage</MenuItem>
-              </Select>
-            </FormControl>
-            <TextField
-              id="limit-value"
-              sx={{ mr: 2 }}
-              label="Limit Value"
-              variant="outlined"
-              name="limit-value"
-              required
-            />
-            <FormControl>
-              <InputLabel id="business-segment-label">
-                Business Segment
-              </InputLabel>
-              <Select
-                labelId="business-segment-label"
-                id="business-segment-select"
-                name="business-segment-select"
-                value={businessSegment}
-                label="Business Segment"
-                onChange={handleChange}
-                sx={{ minWidth: "15rem", maxWidth: "15rem", mr: 2 }}
-                required
-              >
-                {businessSegments.map((businessSegment) => (
-                  <MenuItem
-                    key={businessSegment.clBusSegId}
-                    value={businessSegment.clBusSegId}
-                  >
-                    {businessSegment.clBusSegName}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Box>
-          <Box sx={{ p: 2, flexDirection: "row" }}>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
-              <DatePicker
-                label="Effective Start Date"
-                defaultValue={dayjs()}
-                sx={{ mr: 2 }}
-                disablePast
-                value={startDate}
-                onChange={(value) => setStartDate(dayjs(value))}
-              />
-              <DatePicker
-                label="Effective End Date"
-                defaultValue={dayjs()}
-                sx={{ mr: 2 }}
-                disabled={endDateDisabled}
-                disablePast
-                onChange={(value) => setEndDate(dayjs(value))}
-                value={endDate}
-                minDate={startDate}
-              />
-            </LocalizationProvider>
-            <FormControl>
-              <FormLabel id="active-radio-label">Active Flag</FormLabel>
-              <RadioGroup
-                row
-                aria-labelledby="active-radio-label"
-                name="active-radio"
-                defaultValue={true}
-                value={isActive}
-                onChange={handleActiveChange}
-              >
-                <FormControlLabel
-                  value={true}
-                  control={<Radio />}
-                  label="Yes"
-                />
-                <FormControlLabel
-                  value={false}
-                  control={<Radio />}
-                  label="No"
-                />
-              </RadioGroup>
-            </FormControl>
-          </Box>
-          <Box sx={{ p: 2, flexDirection: "row" }}>
-            <FormControl>
-              <RadioGroup row name="base-temp-radio">
-                <FormControlLabel
-                  value="base"
-                  control={
-                    <Checkbox checked={baseLimit} onChange={baseLimitChange} />
-                  }
-                  label="Base Limit"
-                />
-                <FormControlLabel
-                  value="temp"
-                  control={
-                    <Checkbox checked={tempLimit} onChange={tempLimitChange} />
-                  }
-                  label="Temp Limit"
-                />
-              </RadioGroup>
-            </FormControl>
-          </Box>
-        </Box>
-        <Divider />
-        <Box sx={{ p: 2, display: "flex", justifyContent: "flex-end" }}>
-          <Box sx={{ mr: 2 }}>
-            <Button
-              variant="outlined"
-              onClick={() => {
-                navigate("/limit-masters");
-              }}
-            >
-              Cancel
-            </Button>
-            <Button variant="contained" sx={{ ml: 2 }} type="submit">
-              Add
-            </Button>
-          </Box>
-        </Box>
+                {businessSegment.clBusSegName}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
       </Box>
-      <LoadingIndicator />
-    </CardBody>
+      <Box sx={{ p: 2, flexDirection: "row" }}>
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <DatePicker
+            label="Effective Start Date"
+            defaultValue={dayjs()}
+            sx={{ mr: 2 }}
+            disablePast
+            value={startDate}
+            onChange={(value) => setStartDate(dayjs(value))}
+          />
+          <DatePicker
+            label="Effective End Date"
+            defaultValue={dayjs()}
+            sx={{ mr: 2 }}
+            disabled={endDateDisabled}
+            disablePast
+            onChange={(value) => setEndDate(dayjs(value))}
+            value={endDate}
+            minDate={startDate}
+          />
+        </LocalizationProvider>
+        <FormControl>
+          <FormLabel id="active-radio-label">Active Flag</FormLabel>
+          <RadioGroup
+            row
+            aria-labelledby="active-radio-label"
+            name="active-radio"
+            defaultValue={true}
+            value={isActive}
+            onChange={handleActiveChange}
+          >
+            <FormControlLabel value={true} control={<Radio />} label="Yes" />
+            <FormControlLabel value={false} control={<Radio />} label="No" />
+          </RadioGroup>
+        </FormControl>
+      </Box>
+      <Box sx={{ p: 2, flexDirection: "row" }}>
+        <FormControl>
+          <RadioGroup row name="base-temp-radio">
+            <FormControlLabel
+              value="base"
+              control={
+                <Checkbox checked={baseLimit} onChange={baseLimitChange} />
+              }
+              label="Base Limit"
+            />
+            <FormControlLabel
+              value="temp"
+              control={
+                <Checkbox checked={tempLimit} onChange={tempLimitChange} />
+              }
+              label="Temp Limit"
+            />
+          </RadioGroup>
+        </FormControl>
+      </Box>
+    </AddLimitCard>
   );
 };
 

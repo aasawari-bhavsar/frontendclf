@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router-dom";
 import {
   AddBusinessSegment,
   AddCountry,
+  AddSector,
+  AddSubSector,
   BasicChecks,
   BusinessSegmentCheck,
   Error,
@@ -22,6 +24,8 @@ const CLFRoutes = () => {
         <Route path="limit-masters" element={<LimitMasters />} />
         <Route path="add-business-segment" element={<AddBusinessSegment />} />
         <Route path="add-country" element={<AddCountry />} />
+        <Route path="add-sector" element={<AddSector />} />
+        <Route path="add-sub-sector" element={<AddSubSector />} />
         <Route path="*" element={<Error />} />
       </Routes>
     </>
