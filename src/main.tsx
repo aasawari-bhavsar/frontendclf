@@ -1,3 +1,9 @@
+import {
+  AuthenticationResult,
+  EventMessage,
+  EventType,
+  PublicClientApplication,
+} from "@azure/msal-browser";
 import "@fontsource/roboto/300.css";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
@@ -8,15 +14,9 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import App from "./App.tsx";
+import { msalConfig } from "./auth";
 import { store } from "./store";
 import { theme } from "./styles";
-import {
-  PublicClientApplication,
-  EventType,
-  EventMessage,
-  AuthenticationResult,
-} from "@azure/msal-browser";
-import { msalConfig } from "./authConfig";
 
 export const msalInstance = new PublicClientApplication(msalConfig);
 
@@ -26,12 +26,29 @@ if (accounts.length > 0) {
 }
 
 msalInstance.addEventCallback((event: EventMessage) => {
+  // set active account after redirect
   if (event.eventType === EventType.LOGIN_SUCCESS && event.payload) {
     const payload = event.payload as AuthenticationResult;
     const account = payload.account;
     msalInstance.setActiveAccount(account);
   }
 });
+
+// handle auth redired/do all initial setup for msal
+msalInstance
+  .handleRedirectPromise()
+  .then((authResult) => {
+    // Check if user signed in
+    const account = msalInstance.getActiveAccount();
+    if (!account) {
+      // redirect anonymous user to login page
+      msalInstance.loginRedirect();
+    }
+  })
+  .catch((err) => {
+    // TODO: Handle errors
+    console.log(err);
+  });
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

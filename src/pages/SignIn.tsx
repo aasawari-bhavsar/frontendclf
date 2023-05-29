@@ -1,76 +1,18 @@
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { useMsal } from "@azure/msal-react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import InputAdornment from "@mui/material/InputAdornment";
-import * as React from "react";
-import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { useSnackbar } from "notistack";
-import { useState } from "react";
 import Background from "../assets/media/bg4.jpg";
 import Logo from "../assets/media/logos/default-light.svg";
-import { useAppDispatch, useDocumentTitle } from "../hooks";
-import { login } from "../store";
-import { useMsal } from "@azure/msal-react";
-import { loginRequest } from "../authConfig";
-
-// TODO: Write Unit test
+import { loginRequest } from "../auth";
+import { useDocumentTitle } from "../hooks";
 
 const SignIn = () => {
   useDocumentTitle("Sign In");
   const { instance } = useMsal();
 
-  const [showPassword, setShowPassword] = useState(false);
-
-  const dispatch = useAppDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-
-  const handleClickShowPassword = () => setShowPassword((show) => !show);
-
-  const handleMouseDownPassword = (
-    event: React.MouseEvent<HTMLButtonElement>
-  ) => {
-    event.preventDefault();
-  };
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get("email"),
-      password: data.get("password"),
-    });
-    enqueueSnackbar("Logged in Successfully!", {
-      variant: "success",
-      autoHideDuration: 2000,
-    });
-    localStorage.setItem("name", "Shubham Singh");
-    localStorage.setItem("email", "shubham@yodaplus.com");
-    localStorage.setItem("accessToken", "qwer3");
-    localStorage.setItem("refreshToken", "12344");
-
-    const authData = {
-      name: "Shubham Singh",
-      email: "shubham@yodaplus.com",
-      accessToken: "qwer3",
-      refreshToken: "12344",
-      isLoggedIn: true,
-    };
-    dispatch(login(authData));
-  };
-
-  // React.useEffect(() => {
-  //   instance.loginPopup(loginRequest);
-  // }, [instance])
-
   const handleLogin = () => {
-    // if (loginType === "popup") {
-    instance.loginPopup(loginRequest);
-    // } else if (loginType === "redirect") {
     instance.loginRedirect(loginRequest);
-    // }
   };
 
   return (
@@ -138,44 +80,7 @@ const SignIn = () => {
             </Typography>
           </Box>
 
-          {/* <TextField
-            variant="outlined"
-            placeholder="Email"
-            size="small"
-            sx={{ width: "100%", mb: 3 }}
-            required
-            id="email"
-            name="email"
-            autoComplete="email"
-            autoFocus
-            type="email"
-          />
-          <TextField
-            placeholder="Password"
-            type={showPassword ? "text" : "password"}
-            size="small"
-            sx={{ width: "100%", mb: 5 }}
-            required
-            name="password"
-            id="password"
-            autoComplete="current-password"
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    aria-label="toggle password visibility"
-                    onClick={handleClickShowPassword}
-                    onMouseDown={handleMouseDownPassword}
-                    edge="end"
-                  >
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-          /> */}
           <Button
-            // type="submit"
             variant="contained"
             size="medium"
             onClick={handleLogin}

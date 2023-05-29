@@ -16,8 +16,8 @@ type AppProps = {
 };
 
 const App = ({ pca }: AppProps) => {
+  console.log(pca.getActiveAccount());
   const { header, subheader } = useAppSelector((state) => state.nav);
-  // const { isLoggedIn } = useAppSelector((state) => state.auth);
 
   return (
     <MsalProvider instance={pca}>

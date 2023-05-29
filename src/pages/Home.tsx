@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import * as React from "react";
 import { useAppDispatch, useDocumentTitle } from "../hooks";
 import { setHeader } from "../store";
-import { callMsGraph } from "../graphcall";
+import { callMsGraph } from "../auth";
 
 export default function Home() {
   useDocumentTitle("Home");
