@@ -8,9 +8,9 @@ const theme = createTheme({
     secondary: {
       main: "#3f51b5",
     },
-    error:{
+    error: {
       main: "#F1416C",
-      light: "#FFC5D2"
+      light: "#FFC5D2",
     },
     warning: {
       main: "#FFC700",
@@ -19,7 +19,7 @@ const theme = createTheme({
     },
     success: {
       light: "#9EE9A3",
-      main: "#66bb6a"
+      main: "#66bb6a",
     },
     background: {
       default: "#EEEEEE",
@@ -31,7 +31,7 @@ const theme = createTheme({
         paper: {
           backgroundColor: "#004D71",
           color: "white",
-          border: 0
+          border: 0,
         },
       },
     },
@@ -40,19 +40,19 @@ const theme = createTheme({
         primary: {
           fontSize: "0.8rem",
         },
-      }
+      },
     },
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          fontSize: "0.8rem",
+          fontSize: "0.9rem",
         },
       },
     },
     MuiSelect: {
       styleOverrides: {
         select: {
-          fontSize: "0.8rem",
+          fontSize: "0.9rem",
         },
       },
     },

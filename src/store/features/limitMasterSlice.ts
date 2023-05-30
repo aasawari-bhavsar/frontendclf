@@ -1,14 +1,34 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
+import * as dayjs from "dayjs";
+import { LimitNamesData } from "../../pages/LimitMasters/types";
 
 type LimitMasterState = {
   selectedTab: number;
+  limitName: string;
+  limitType: string;
+  limitNames: LimitNamesData[];
+  startDate: dayjs.Dayjs;
+  endDate: dayjs.Dayjs;
+  endDateDisabled: boolean;
+  isActive: boolean;
+  baseLimit: boolean;
+  tempLimit: boolean;
 };
 
 // Define the initial state using that type
 const initialState: LimitMasterState = {
   selectedTab: 0,
+  limitName: "",
+  limitType: "",
+  limitNames: [],
+  startDate: dayjs(),
+  endDate: dayjs(),
+  endDateDisabled: true,
+  isActive: true,
+  baseLimit: true,
+  tempLimit: false,
 };
 
 export const limitMasterSlice = createSlice({
@@ -16,13 +36,57 @@ export const limitMasterSlice = createSlice({
   // `createSlice` will infer the state type from the `initialState` argument
   initialState,
   reducers: {
-    setSelectedTab: (state, action: PayloadAction<LimitMasterState>) => {
+    setSelectedTab: (state, action: PayloadAction<{ selectedTab: number }>) => {
       state.selectedTab = action.payload.selectedTab;
+    },
+    setLimitName: (state, action: PayloadAction<{ limitName: string }>) => {
+      state.limitName = action.payload.limitName;
+    },
+    setLimitType: (state, action: PayloadAction<{ limitType: string }>) => {
+      state.limitType = action.payload.limitType;
+    },
+    setIsActive: (state, action: PayloadAction<{ isActive: boolean }>) => {
+      state.isActive = action.payload.isActive;
+    },
+    setBaseLimit: (state, action: PayloadAction<{ value: boolean }>) => {
+      state.baseLimit = action.payload.value;
+      state.tempLimit = !action.payload.value;
+      state.endDateDisabled = action.payload.value === true;
+    },
+    setTempLimit: (state, action: PayloadAction<{ value: boolean }>) => {
+      state.tempLimit = action.payload.value;
+      state.baseLimit = !action.payload.value;
+      state.endDateDisabled = action.payload.value === false;
+    },
+    setStartDate: (
+      state,
+      action: PayloadAction<{ startDate: dayjs.Dayjs }>
+    ) => {
+      state.startDate = action.payload.startDate;
+    },
+    setEndDate: (state, action: PayloadAction<{ endDate: dayjs.Dayjs }>) => {
+      state.endDate = action.payload.endDate;
+    },
+    setLimitNames: (
+      state,
+      action: PayloadAction<{ limitNames: LimitNamesData[] }>
+    ) => {
+      state.limitNames = action.payload.limitNames;
     },
   },
 });
 
-export const { setSelectedTab } = limitMasterSlice.actions;
+export const {
+  setSelectedTab,
+  setStartDate,
+  setEndDate,
+  setLimitName,
+  setLimitType,
+  setBaseLimit,
+  setTempLimit,
+  setIsActive,
+  setLimitNames,
+} = limitMasterSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type
 export const selectLimitMaster = (state: RootState) => state.limitMaster;

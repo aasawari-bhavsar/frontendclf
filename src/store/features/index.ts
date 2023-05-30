@@ -1,15 +1,4 @@
 export {
-  default as navReducer,
-  selectNav,
-  setHeader,
-  setNavOpen,
-} from "./navSlice";
-export {
-  default as loaderReducer,
-  selectLoader,
-  setLoading,
-} from "./loaderSlice";
-export {
   default as basicCheckReducer,
   selectBasicCheck,
   setSelectedDate,
@@ -18,5 +7,24 @@ export {
 export {
   default as limitMasterReducer,
   selectLimitMaster,
+  setEndDate,
+  setIsActive,
+  setLimitName,
+  setLimitType,
   setSelectedTab,
+  setStartDate,
+  setBaseLimit,
+  setTempLimit,
+  setLimitNames,
 } from "./limitMasterSlice";
+export {
+  default as loaderReducer,
+  selectLoader,
+  setLoading,
+} from "./loaderSlice";
+export {
+  default as navReducer,
+  selectNav,
+  setHeader,
+  setNavOpen,
+} from "./navSlice";

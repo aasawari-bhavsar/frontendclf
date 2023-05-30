@@ -50,9 +50,30 @@ type SubSectorType = {
   ClSubSecName: string;
 };
 
-type EconomicGroup = {
+type EconomicGroupType = {
   ClEcoGrpId: number;
   ClEcoGrpName: string;
+};
+
+type ProductDataType = {
+  ClProdId: number;
+  ClProdName: string;
+};
+
+type ProductType = {
+  ClProdTypeId: number;
+  ClProdTypeName: string;
+};
+
+type ClientType = {
+  ClClientId: number;
+  ClClientName: string;
+  ClRating: string;
+};
+
+type ESGCatType = {
+  ClEsgCatId: number;
+  ClEsgCatName: string;
 };
 
 export type {
@@ -62,6 +83,10 @@ export type {
   Countries,
   SIRating,
   SectorType,
-  EconomicGroup,
+  EconomicGroupType,
+  ESGCatType,
   SubSectorType,
+  ProductDataType,
+  ProductType,
+  ClientType,
 };

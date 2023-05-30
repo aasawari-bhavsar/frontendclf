@@ -145,7 +145,7 @@ const BusinessSegment = () => {
       title="Add Business Segment Limit"
       handleSubmit={handleSubmit}
     >
-      <Box sx={{ p: 2, flexDirection: "row", mb: 2 }}>
+      <Box sx={{ p: 2, flexDirection: "row" }}>
         <FormControl>
           <InputLabel id="limit-name-label">Limit Name</InputLabel>
           <Select
@@ -155,7 +155,7 @@ const BusinessSegment = () => {
             value={limitName}
             label="Limit Name"
             onChange={handleChange}
-            sx={{ minWidth: "18rem", maxWidth: "18rem", mr: 2 }}
+            sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
             required
           >
             {limitNames.map((limitName) => (
@@ -174,7 +174,7 @@ const BusinessSegment = () => {
             value={limitType}
             label="Limit Type Parameter"
             onChange={handleChange}
-            sx={{ minWidth: "13rem", maxWidth: "13rem", mr: 2 }}
+            sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
             required
           >
             <MenuItem value="0">Absolute</MenuItem>
@@ -183,12 +183,14 @@ const BusinessSegment = () => {
         </FormControl>
         <TextField
           id="limit-value"
-          sx={{ mr: 2 }}
+          sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
           label="Limit Value"
           variant="outlined"
           name="limit-value"
           required
         />
+      </Box>
+      <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
           <InputLabel id="business-segment-label">Business Segment</InputLabel>
           <Select
@@ -198,7 +200,7 @@ const BusinessSegment = () => {
             value={businessSegment}
             label="Business Segment"
             onChange={handleChange}
-            sx={{ minWidth: "15rem", maxWidth: "15rem", mr: 2 }}
+            sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
             required
           >
             {businessSegments.map((businessSegment) => (
@@ -212,12 +214,12 @@ const BusinessSegment = () => {
           </Select>
         </FormControl>
       </Box>
-      <Box sx={{ p: 2, flexDirection: "row" }}>
+      <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
             label="Effective Start Date"
             defaultValue={dayjs()}
-            sx={{ mr: 2 }}
+            sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
             disablePast
             value={startDate}
             onChange={(value) => setStartDate(dayjs(value))}
@@ -225,7 +227,7 @@ const BusinessSegment = () => {
           <DatePicker
             label="Effective End Date"
             defaultValue={dayjs()}
-            sx={{ mr: 2 }}
+            sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
             disabled={endDateDisabled}
             disablePast
             onChange={(value) => setEndDate(dayjs(value))}
@@ -248,7 +250,7 @@ const BusinessSegment = () => {
           </RadioGroup>
         </FormControl>
       </Box>
-      <Box sx={{ p: 2, flexDirection: "row" }}>
+      <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
           <RadioGroup row name="base-temp-radio">
             <FormControlLabel
