@@ -9,7 +9,6 @@ export {
   AddEconomicGroup,
   AddProduct,
   AddSector,
-  Sample,
   AddSubSector,
   LimitMasters,
 } from "./LimitMasters";

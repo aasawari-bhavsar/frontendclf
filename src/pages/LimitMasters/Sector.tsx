@@ -8,7 +8,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { AddLimitCardNew } from "../../components";
+import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { setHeader, setLimitNames, setLoading } from "../../store";
 import { EconomicGroupType, LimitNamesData, SectorType } from "./types";
@@ -91,7 +91,7 @@ const Sector = () => {
   }, []);
 
   return (
-    <AddLimitCardNew title="Add Sector Limit" handleSubmit={handleSubmit}>
+    <AddLimitCard title="Add Sector Limit" handleSubmit={handleSubmit}>
       <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
           <InputLabel id="sector-label">Sector</InputLabel>
@@ -146,7 +146,7 @@ const Sector = () => {
           </Select>
         </FormControl>
       </Box>
-    </AddLimitCardNew>
+    </AddLimitCard>
   );
 };
 

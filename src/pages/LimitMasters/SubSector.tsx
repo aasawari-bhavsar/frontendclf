@@ -6,7 +6,7 @@ import Select, { SelectChangeEvent } from "@mui/material/Select";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { AddLimitCardNew } from "../../components";
+import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { setHeader, setLimitNames, setLoading } from "../../store";
 import { LimitNamesData, SubSectorType } from "./types";
@@ -75,7 +75,7 @@ const SubSector = () => {
   }, []);
 
   return (
-    <AddLimitCardNew title="Add Sub-Sector Limit" handleSubmit={handleSubmit}>
+    <AddLimitCard title="Add Sub-Sector Limit" handleSubmit={handleSubmit}>
       <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
           <InputLabel id="subsector-label">Sub-Sector</InputLabel>
@@ -100,7 +100,7 @@ const SubSector = () => {
           </Select>
         </FormControl>
       </Box>
-    </AddLimitCardNew>
+    </AddLimitCard>
   );
 };
 

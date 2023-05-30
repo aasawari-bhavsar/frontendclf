@@ -1,9 +1,33 @@
 import { Box, Button } from "@mui/material";
+import Checkbox from "@mui/material/Checkbox";
 import Divider from "@mui/material/Divider";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormLabel from "@mui/material/FormLabel";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import Select, { SelectChangeEvent } from "@mui/material/Select";
+import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import * as dayjs from "dayjs";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { CardBody, LoadingIndicator } from "./";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import {
+  setBaseLimit,
+  setEndDate,
+  setIsActive,
+  setLimitName,
+  setLimitType,
+  setStartDate,
+  setTempLimit,
+} from "../store";
+import { CardBody, LoadingIndicator } from ".";
 
 type AddLimitCardProps = {
   title: string;
@@ -12,7 +36,21 @@ type AddLimitCardProps = {
 };
 
 const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
+  const {
+    limitName,
+    limitNames,
+    endDateDisabled,
+    limitType,
+    startDate,
+    isActive,
+    endDate,
+    baseLimit,
+    tempLimit,
+  } = useAppSelector((state) => state.limitMaster);
+
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
   return (
     <CardBody withHeader={false}>
       <Typography
@@ -24,7 +62,145 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
       </Typography>
       <Divider />
       <Box component="form" onSubmit={handleSubmit}>
-        <Box sx={{ p: 2 }}>{children}</Box>
+        <Box sx={{ p: 2 }}>
+          <Box sx={{ p: 2, flexDirection: "row" }}>
+            <FormControl>
+              <InputLabel id="limit-name-label">Limit Name</InputLabel>
+              <Select
+                labelId="limit-name-label"
+                id="limit-name-select"
+                name="limit-name-select"
+                value={limitName}
+                label="Limit Name"
+                onChange={(event) =>
+                  dispatch(
+                    setLimitName({ limitName: event.target.value as string })
+                  )
+                }
+                sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
+                required
+              >
+                {limitNames.map((limitName) => (
+                  <MenuItem
+                    key={limitName.ClLimitId}
+                    value={limitName.ClLimitId}
+                  >
+                    {limitName.ClLimitName}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl>
+              <InputLabel id="limit-type-label">
+                Limit Type Parameter
+              </InputLabel>
+              <Select
+                labelId="limit-type-label"
+                id="limit-type-select"
+                name="limit-type-select"
+                value={limitType}
+                label="Limit Type Parameter"
+                onChange={(event) =>
+                  dispatch(
+                    setLimitType({ limitType: event.target.value as string })
+                  )
+                }
+                sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
+                required
+              >
+                <MenuItem value="0">Absolute</MenuItem>
+                <MenuItem value="1">Percentage</MenuItem>
+              </Select>
+            </FormControl>
+            <TextField
+              id="limit-value"
+              sx={{ mr: 2, minWidth: "22rem" }}
+              label="Limit Value"
+              variant="outlined"
+              name="limit-value"
+              required
+            />
+          </Box>
+          {children}
+          <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DatePicker
+                label="Effective Start Date"
+                defaultValue={dayjs()}
+                sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
+                disablePast
+                value={startDate}
+                onChange={(value) =>
+                  dispatch(setStartDate({ startDate: dayjs(value) }))
+                }
+              />
+              <DatePicker
+                label="Effective End Date"
+                defaultValue={dayjs()}
+                sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
+                disabled={endDateDisabled}
+                disablePast
+                onChange={(value) =>
+                  dispatch(setEndDate({ endDate: dayjs(value) }))
+                }
+                value={endDate}
+                minDate={startDate}
+              />
+            </LocalizationProvider>
+            <FormControl>
+              <FormLabel id="active-radio-label">Active Flag</FormLabel>
+              <RadioGroup
+                row
+                aria-labelledby="active-radio-label"
+                name="active-radio"
+                defaultValue={true}
+                value={isActive}
+                onChange={() => dispatch(setIsActive({ isActive: !isActive }))}
+              >
+                <FormControlLabel
+                  value={true}
+                  control={<Radio />}
+                  label="Yes"
+                />
+                <FormControlLabel
+                  value={false}
+                  control={<Radio />}
+                  label="No"
+                />
+              </RadioGroup>
+            </FormControl>
+          </Box>
+          <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
+            <FormControl>
+              <RadioGroup row name="base-temp-radio">
+                <FormControlLabel
+                  value="base"
+                  control={
+                    <Checkbox
+                      checked={baseLimit}
+                      onChange={(event) =>
+                        dispatch(setBaseLimit({ value: event.target.checked }))
+                      }
+                    />
+                  }
+                  label="Base Limit"
+                />
+                <FormControlLabel
+                  value="temp"
+                  control={
+                    <Checkbox
+                      checked={tempLimit}
+                      onChange={(event) =>
+                        dispatch(setTempLimit({ value: event.target.checked }))
+                      }
+                    />
+                  }
+                  label="Temp Limit"
+                />
+              </RadioGroup>
+            </FormControl>
+          </Box>
+        </Box>
         <Divider />
         <Box sx={{ p: 2, display: "flex", justifyContent: "flex-end" }}>
           <Box sx={{ mr: 2 }}>

@@ -11,7 +11,6 @@ import {
   BusinessSegmentCheck,
   Error,
   Home,
-  Sample,
   LimitMasters,
 } from "./pages";
 
@@ -33,7 +32,6 @@ const CLFRoutes = () => {
         <Route path="add-economic-group" element={<AddEconomicGroup />} />
         <Route path="add-product" element={<AddProduct />} />
         <Route path="add-client" element={<AddClient />} />
-        <Route path="add-sample" element={<Sample />} />
         <Route path="*" element={<Error />} />
       </Routes>
     </>

@@ -7,7 +7,7 @@ import TextField from "@mui/material/TextField";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
-import { AddLimitCardNew } from "../../components";
+import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { setHeader, setLimitNames, setLoading } from "../../store";
 import {
@@ -119,7 +119,7 @@ const Client = () => {
   }, []);
 
   return (
-    <AddLimitCardNew title="Add Client Limit" handleSubmit={handleSubmit}>
+    <AddLimitCard title="Add Client Limit" handleSubmit={handleSubmit}>
       <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
           <InputLabel id="client-label">Client</InputLabel>
@@ -194,7 +194,7 @@ const Client = () => {
           </Select>
         </FormControl>
       </Box>
-    </AddLimitCardNew>
+    </AddLimitCard>
   );
 };
 
