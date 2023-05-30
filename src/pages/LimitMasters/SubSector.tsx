@@ -8,7 +8,12 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader, setLimitNames, setLoading } from "../../store";
+import {
+  setHeader,
+  setLimitNames,
+  setLoading,
+  resetAddLimitMaster,
+} from "../../store";
 import { LimitNamesData, SubSectorType } from "./types";
 
 const SubSector = () => {
@@ -28,6 +33,7 @@ const SubSector = () => {
     dispatch(setLoading({ isLoading: false }));
     enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
     navigate("/limit-masters");
+    dispatch(resetAddLimitMaster());
   };
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -72,7 +78,7 @@ const SubSector = () => {
       { ClSubSecId: 10, ClSubSecName: "Thermo/Biomass" },
     ];
     setSubsectors(subsectors);
-  }, []);
+  }, [dispatch]);
 
   return (
     <AddLimitCard title="Add Sub-Sector Limit" handleSubmit={handleSubmit}>

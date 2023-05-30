@@ -129,9 +129,13 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                 defaultValue={dayjs()}
                 sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
                 disablePast
-                value={startDate}
+                value={dayjs(startDate)}
                 onChange={(value) =>
-                  dispatch(setStartDate({ startDate: dayjs(value) }))
+                  dispatch(
+                    setStartDate({
+                      startDate: dayjs(value).format("YYYY-MM-DD"),
+                    })
+                  )
                 }
               />
               <DatePicker
@@ -141,10 +145,12 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                 disabled={endDateDisabled}
                 disablePast
                 onChange={(value) =>
-                  dispatch(setEndDate({ endDate: dayjs(value) }))
+                  dispatch(
+                    setEndDate({ endDate: dayjs(value).format("YYYY-MM-DD") })
+                  )
                 }
-                value={endDate}
-                minDate={startDate}
+                value={dayjs(endDate)}
+                minDate={dayjs(startDate)}
               />
             </LocalizationProvider>
             <FormControl>

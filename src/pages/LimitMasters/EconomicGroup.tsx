@@ -8,7 +8,12 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader, setLimitNames, setLoading } from "../../store";
+import {
+  setHeader,
+  setLimitNames,
+  setLoading,
+  resetAddLimitMaster,
+} from "../../store";
 import { EconomicGroupType, LimitNamesData } from "./types";
 
 const EconomicGroup = () => {
@@ -35,6 +40,7 @@ const EconomicGroup = () => {
     dispatch(setLoading({ isLoading: false }));
     enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
     navigate("/limit-masters");
+    dispatch(resetAddLimitMaster());
   };
 
   React.useEffect(() => {
@@ -67,7 +73,7 @@ const EconomicGroup = () => {
       { ClEcoGrpId: 6, ClEcoGrpName: "COPEVAL" },
     ];
     setEcoGroups(ecoGroups);
-  }, []);
+  }, [dispatch]);
 
   return (
     <AddLimitCard title="Add Economic Group Limit" handleSubmit={handleSubmit}>

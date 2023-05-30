@@ -13,8 +13,14 @@ import {
   getDataMaster,
   getlimitTypes,
 } from "../../services";
-import { setHeader, setLimitNames, setLoading } from "../../store";
+import {
+  setHeader,
+  setLimitNames,
+  setLoading,
+  resetAddLimitMaster,
+} from "../../store";
 import { BusinessSegments } from "./types";
+import dayjs from "dayjs";
 
 const BusinessSegment = () => {
   const [businessSegment, setBusinessSegment] = React.useState<string>("");
@@ -55,9 +61,11 @@ const BusinessSegment = () => {
       limitTypeParameter: parseInt(limitType),
       limitValue: parseInt(data.get("limit-value") as string),
       businessSegment: parseInt(businessSegment),
-      EffectiveFromDate: startDate.format("YYYY-MM-DD"),
+      EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
-      EffectiveTillDate: endDateDisabled ? null : endDate.format("YYYY-MM-DD"),
+      EffectiveTillDate: endDateDisabled
+        ? null
+        : dayjs(endDate).format("YYYY-MM-DD"),
       businessSegmentSpecificRule: null,
       userId: 1,
       isActive: isActive ? 1 : 0,
@@ -72,6 +80,7 @@ const BusinessSegment = () => {
         if (actionCode === 201) {
           enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
           navigate("/limit-masters");
+          dispatch(resetAddLimitMaster());
         } else {
           let msg = "";
           msg += baseLimit ? "Base Limit For " : "Temp Limit For ";

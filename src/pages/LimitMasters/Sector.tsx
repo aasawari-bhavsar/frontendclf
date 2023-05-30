@@ -10,7 +10,12 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader, setLimitNames, setLoading } from "../../store";
+import {
+  setHeader,
+  setLimitNames,
+  setLoading,
+  resetAddLimitMaster,
+} from "../../store";
 import { EconomicGroupType, LimitNamesData, SectorType } from "./types";
 
 const Sector = () => {
@@ -32,6 +37,7 @@ const Sector = () => {
     dispatch(setLoading({ isLoading: false }));
     enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
     navigate("/limit-masters");
+    dispatch(resetAddLimitMaster());
   };
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -88,7 +94,7 @@ const Sector = () => {
       { ClSecId: 10, ClSecName: "Services, Dist., Retail" },
     ];
     setSectors(sectors);
-  }, []);
+  }, [dispatch]);
 
   return (
     <AddLimitCard title="Add Sector Limit" handleSubmit={handleSubmit}>

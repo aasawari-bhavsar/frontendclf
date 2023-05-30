@@ -9,7 +9,12 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader, setLimitNames, setLoading } from "../../store";
+import {
+  setHeader,
+  setLimitNames,
+  setLoading,
+  resetAddLimitMaster,
+} from "../../store";
 import {
   ClientType,
   ESGCatType,
@@ -39,6 +44,7 @@ const Client = () => {
     dispatch(setLoading({ isLoading: false }));
     enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
     navigate("/limit-masters");
+    dispatch(resetAddLimitMaster());
   };
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -116,7 +122,7 @@ const Client = () => {
       },
     ];
     setClients(client);
-  }, []);
+  }, [dispatch]);
 
   return (
     <AddLimitCard title="Add Client Limit" handleSubmit={handleSubmit}>

@@ -9,8 +9,8 @@ type LimitMasterState = {
   limitName: string;
   limitType: string;
   limitNames: LimitNamesData[];
-  startDate: dayjs.Dayjs;
-  endDate: dayjs.Dayjs;
+  startDate: string;
+  endDate: string;
   endDateDisabled: boolean;
   isActive: boolean;
   baseLimit: boolean;
@@ -23,8 +23,8 @@ const initialState: LimitMasterState = {
   limitName: "",
   limitType: "",
   limitNames: [],
-  startDate: dayjs(),
-  endDate: dayjs(),
+  startDate: dayjs().format("YYYY-MM-DD"),
+  endDate: dayjs().format("YYYY-MM-DD"),
   endDateDisabled: true,
   isActive: true,
   baseLimit: true,
@@ -58,13 +58,10 @@ export const limitMasterSlice = createSlice({
       state.baseLimit = !action.payload.value;
       state.endDateDisabled = action.payload.value === false;
     },
-    setStartDate: (
-      state,
-      action: PayloadAction<{ startDate: dayjs.Dayjs }>
-    ) => {
+    setStartDate: (state, action: PayloadAction<{ startDate: string }>) => {
       state.startDate = action.payload.startDate;
     },
-    setEndDate: (state, action: PayloadAction<{ endDate: dayjs.Dayjs }>) => {
+    setEndDate: (state, action: PayloadAction<{ endDate: string }>) => {
       state.endDate = action.payload.endDate;
     },
     setLimitNames: (
@@ -73,6 +70,7 @@ export const limitMasterSlice = createSlice({
     ) => {
       state.limitNames = action.payload.limitNames;
     },
+    resetAddLimitMaster: () => initialState,
   },
 });
 
@@ -86,6 +84,7 @@ export const {
   setTempLimit,
   setIsActive,
   setLimitNames,
+  resetAddLimitMaster,
 } = limitMasterSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type

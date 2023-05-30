@@ -10,7 +10,12 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
-import { setHeader, setLimitNames, setLoading } from "../../store";
+import {
+  setHeader,
+  setLimitNames,
+  setLoading,
+  resetAddLimitMaster,
+} from "../../store";
 import { Countries, LimitNamesData, SIRating } from "./types";
 
 const Country = () => {
@@ -32,6 +37,7 @@ const Country = () => {
     dispatch(setLoading({ isLoading: false }));
     enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
     navigate("/limit-masters");
+    dispatch(resetAddLimitMaster());
   };
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -88,7 +94,7 @@ const Country = () => {
       { clCountryId: 10, clCountryName: "Bahrain" },
     ];
     setCountries(countries);
-  }, []);
+  }, [dispatch]);
 
   return (
     <AddLimitCard title="Add Country Limit" handleSubmit={handleSubmit}>
