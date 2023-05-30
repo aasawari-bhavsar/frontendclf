@@ -57,6 +57,12 @@ export default function LimitMasters() {
       addMasterRoute: "/add-sub-sector",
     },
     {
+      title: "Economic Group",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-economic-group",
+    },
+    {
       title: "Business Segment",
       rows: businessSegmentRows,
       columns: businessSegmentColumns,

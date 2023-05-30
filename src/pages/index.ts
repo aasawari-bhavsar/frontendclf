@@ -5,6 +5,7 @@ export { default as LimitGroups } from "./LimitGroups";
 export {
   AddBusinessSegment,
   AddCountry,
+  AddEconomicGroup,
   AddSector,
   AddSubSector,
   LimitMasters,
