@@ -37,6 +37,7 @@ const BusinessSegment = () => {
     endDate,
     baseLimit,
     tempLimit,
+    limitValue,
   } = useAppSelector((state) => state.limitMaster);
 
   const navigate = useNavigate();
@@ -55,11 +56,10 @@ const BusinessSegment = () => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     dispatch(setLoading({ isLoading: true }));
-    const data = new FormData(event.currentTarget);
     const payload = {
       limitTypeId: parseInt(limitName),
       limitTypeParameter: parseInt(limitType),
-      limitValue: parseInt(data.get("limit-value") as string),
+      limitValue: parseInt(limitValue),
       businessSegment: parseInt(businessSegment),
       EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 

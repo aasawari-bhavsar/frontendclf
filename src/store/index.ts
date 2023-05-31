@@ -21,6 +21,7 @@ export {
   setBaseLimit,
   setTempLimit,
   setLimitNames,
+  setLimitValue,
   resetAddLimitMaster,
 } from "./features";
 export { store } from "./store";

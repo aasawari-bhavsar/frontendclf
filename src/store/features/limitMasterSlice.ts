@@ -1,13 +1,14 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import type { RootState } from "../store";
 import * as dayjs from "dayjs";
 import { LimitNamesData } from "../../pages/LimitMasters/types";
+import type { RootState } from "../store";
 
 type LimitMasterState = {
   selectedTab: number;
   limitName: string;
   limitType: string;
+  limitValue: string;
   limitNames: LimitNamesData[];
   startDate: string;
   endDate: string;
@@ -22,6 +23,7 @@ const initialState: LimitMasterState = {
   selectedTab: 0,
   limitName: "",
   limitType: "",
+  limitValue: "",
   limitNames: [],
   startDate: dayjs().format("YYYY-MM-DD"),
   endDate: dayjs().format("YYYY-MM-DD"),
@@ -44,6 +46,9 @@ export const limitMasterSlice = createSlice({
     },
     setLimitType: (state, action: PayloadAction<{ limitType: string }>) => {
       state.limitType = action.payload.limitType;
+    },
+    setLimitValue: (state, action: PayloadAction<{ limitValue: string }>) => {
+      state.limitValue = action.payload.limitValue;
     },
     setIsActive: (state, action: PayloadAction<{ isActive: boolean }>) => {
       state.isActive = action.payload.isActive;
@@ -70,7 +75,18 @@ export const limitMasterSlice = createSlice({
     ) => {
       state.limitNames = action.payload.limitNames;
     },
-    resetAddLimitMaster: () => initialState,
+    resetAddLimitMaster: (state) => {
+      state.limitName = "";
+      state.limitType = "";
+      state.limitValue = "";
+      state.limitNames = [];
+      state.startDate = dayjs().format("YYYY-MM-DD");
+      state.endDate = dayjs().format("YYYY-MM-DD");
+      state.endDateDisabled = true;
+      state.isActive = true;
+      state.baseLimit = true;
+      state.tempLimit = false;
+    },
   },
 });
 
@@ -85,6 +101,7 @@ export const {
   setIsActive,
   setLimitNames,
   resetAddLimitMaster,
+  setLimitValue,
 } = limitMasterSlice.actions;
 
 // Other code such as selectors can use the imported `RootState` type

@@ -26,6 +26,7 @@ import {
   setLimitType,
   setStartDate,
   setTempLimit,
+  setLimitValue,
 } from "../store";
 import { CardBody, LoadingIndicator } from ".";
 
@@ -46,10 +47,25 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
     endDate,
     baseLimit,
     tempLimit,
+    limitValue,
   } = useAppSelector((state) => state.limitMaster);
 
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+
+  const handleLimitTypeChange = (event: SelectChangeEvent<string>) => {
+    if ((event.target.value as string) === "1" && parseInt(limitValue) > 100) {
+      dispatch(setLimitValue({ limitValue: "100" }));
+    }
+    dispatch(setLimitType({ limitType: event.target.value as string }));
+  };
+
+  const handleLimitValueChange = (value: string) => {
+    if (limitType === "1" && parseInt(value) > 100) {
+      return;
+    }
+    dispatch(setLimitValue({ limitValue: value }));
+  };
 
   return (
     <CardBody withHeader={false}>
@@ -100,11 +116,7 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                 name="limit-type-select"
                 value={limitType}
                 label="Limit Type Parameter"
-                onChange={(event) =>
-                  dispatch(
-                    setLimitType({ limitType: event.target.value as string })
-                  )
-                }
+                onChange={handleLimitTypeChange}
                 sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
                 required
               >
@@ -118,6 +130,11 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
               label="Limit Value"
               variant="outlined"
               name="limit-value"
+              value={limitValue}
+              type="number"
+              onChange={(event) =>
+                handleLimitValueChange(event.target.value as string)
+              }
               required
             />
           </Box>
@@ -189,7 +206,7 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                       }
                     />
                   }
-                  label="Base Limit"
+                  label="Permanent Limit"
                 />
                 <FormControlLabel
                   value="temp"

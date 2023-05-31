@@ -70,13 +70,6 @@ const theme = createTheme({
         },
       },
     },
-    // MuiRadio: {
-    //   styleOverrides: {
-    //     root: {
-    //       fontSize: "0.8rem",
-    //     },
-    //   },
-    // },
   },
 });
 

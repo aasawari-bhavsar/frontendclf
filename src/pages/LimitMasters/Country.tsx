@@ -11,10 +11,10 @@ import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import {
+  resetAddLimitMaster,
   setHeader,
   setLimitNames,
   setLoading,
-  resetAddLimitMaster,
 } from "../../store";
 import { Countries, LimitNamesData, SIRating } from "./types";
 
@@ -108,7 +108,11 @@ const Country = () => {
             value={country}
             label="Country"
             onChange={handleChange}
-            sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
+            sx={{
+              minWidth: "22rem",
+              maxWidth: "22rem",
+              mr: 2,
+            }}
             required
           >
             {countries.map((country) => (
