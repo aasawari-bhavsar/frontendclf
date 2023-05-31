@@ -9,9 +9,10 @@ import {
   LoadingIndicator,
 } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
-import { getBasicCheck } from "../../services";
-import { setHeader, setLoading } from "../../store";
+import { getBasicCheck, getBasicChecksList } from "../../services";
+import { setHeader, setLoading, setStats } from "../../store";
 import { businessSegmentcolumns } from "./constants";
+import { checkDataType } from "./types";
 
 const BusinessSegment = () => {
   useDocumentTitle("Business Segment Limit");
@@ -26,7 +27,22 @@ const BusinessSegment = () => {
   const { selectedDate } = useAppSelector((state) => state.basicCheck);
 
   React.useEffect(() => {
+    let data: checkDataType;
     dispatch(setLoading({ isLoading: true }));
+    getBasicChecksList(selectedDate)
+      .then((res) => {
+        data = res.data;
+        const stats = {
+          totalAlert: data.totalAlert,
+          totalBreach: data.totalBreach,
+          totalChecks: data.totalChecks,
+          totalPassed: data.totalPassed,
+        };
+        dispatch(setStats(stats));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
     getBasicCheck("businessSegment", selectedDate)
       .then((res) => {
         const data = res.data;
