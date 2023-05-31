@@ -11,7 +11,7 @@ import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import avatar from "../assets/media/logos/300-1.jpg";
-import { useAppDispatch, useAppSelector } from "../hooks";
+import { useAppSelector } from "../hooks";
 
 type HeaderProps = {
   title: string;
@@ -27,7 +27,6 @@ const Header = (props: HeaderProps) => {
 
   const { isOpen } = useAppSelector((state) => state.nav);
 
-  const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {

@@ -9,7 +9,8 @@ import {
   TabPanel,
 } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
-import { setHeader, setSelectedTab } from "../../store";
+import { getLimitMasterDetails } from "../../services";
+import { setHeader, setLoading, setSelectedTab } from "../../store";
 import { businessSegmentColumns } from "./constants";
 import { ResponseType } from "./types";
 
@@ -82,19 +83,19 @@ export default function LimitMasters() {
     },
   ];
 
-  // React.useEffect(() => {
-  //   dispatch(setLoading({ isLoading: true }));
-  //   getLimitMasterDetails("segmentLimit").then((res) => {
-  //     const data = res.data.map((element: any, index: number) => {
-  //       return {
-  //         ...element,
-  //         id: index,
-  //       };
-  //     });
-  //     setBusinessSegmentRows(data);
-  //     dispatch(setLoading({ isLoading: false }));
-  //   });
-  // }, [dispatch]);
+  React.useEffect(() => {
+    dispatch(setLoading({ isLoading: true }));
+    getLimitMasterDetails("segmentLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+      setBusinessSegmentRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
+  }, [dispatch]);
 
   React.useEffect(() => {
     const navData = {
