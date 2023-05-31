@@ -1,11 +1,11 @@
 import Box from "@mui/material/Box";
 
-interface CardBodyProps {
+type CardBodyProps = {
   children?: React.ReactNode;
   withHeader: boolean;
-}
+};
 
-const CardBody: React.FC<CardBodyProps> = (props) => {
+const CardBody = (props: CardBodyProps) => {
   const { children, withHeader } = props;
   return (
     <Box

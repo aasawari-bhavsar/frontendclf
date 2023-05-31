@@ -1,11 +1,11 @@
 import Typography from "@mui/material/Typography";
 
-interface MenuItemHeaderProps {
+type MenuItemHeaderProps = {
   open: boolean;
   title: string;
-}
+};
 
-const MenuItemHeader: React.FC<MenuItemHeaderProps> = (props) => {
+const MenuItemHeader = (props: MenuItemHeaderProps) => {
   return (
     <Typography
       sx={{

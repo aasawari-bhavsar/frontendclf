@@ -2,12 +2,17 @@ import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import * as React from "react";
-import { CardBody, LimitMaster, TabPanel, LoadingIndicator } from "../../components";
-import { useAppDispatch, useDocumentTitle } from "../../hooks";
+import {
+  CardBody,
+  LimitMaster,
+  LoadingIndicator,
+  TabPanel,
+} from "../../components";
+import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
-import { setHeader, setLoading } from "../../store";
+import { setHeader, setLoading, setSelectedTab } from "../../store";
 import { businessSegmentColumns } from "./constants";
-import { responseType } from "./types";
+import { ResponseType } from "./types";
 
 const a11yProps = (index: number) => {
   return {
@@ -17,21 +22,59 @@ const a11yProps = (index: number) => {
 };
 
 export default function LimitMasters() {
-  const [value, setValue] = React.useState(0);
+  // const [value, setValue] = React.useState(0);
+  const { selectedTab } = useAppSelector((state) => state.limitMaster);
 
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
-    responseType[]
+    ResponseType[]
   >([]);
 
   useDocumentTitle("Limit Masters");
+  const dispatch = useAppDispatch();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     const name = event.target;
     console.log(name);
-    setValue(newValue);
+    dispatch(setSelectedTab({ selectedTab: newValue }));
   };
 
   const screens = [
+    {
+      title: "Countries",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-country",
+    },
+    {
+      title: "Sector",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-sector",
+    },
+    {
+      title: "Sub-Sector",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-sub-sector",
+    },
+    {
+      title: "Economic Group",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-economic-group",
+    },
+    {
+      title: "Client",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-client",
+    },
+    {
+      title: "Product",
+      rows: businessSegmentRows,
+      columns: [],
+      addMasterRoute: "/add-product",
+    },
     {
       title: "Business Segment",
       rows: businessSegmentRows,
@@ -39,16 +82,6 @@ export default function LimitMasters() {
       addMasterRoute: "/add-business-segment",
     },
   ];
-
-  const dispatch = useAppDispatch();
-
-  const navData = {
-    selected: "limit-masters",
-    header: "Limit Masters",
-    subheader: "Limit Management - Limit Masters",
-  };
-
-  dispatch(setHeader(navData));
 
   React.useEffect(() => {
     dispatch(setLoading({ isLoading: true }));
@@ -59,17 +92,26 @@ export default function LimitMasters() {
           id: index,
         };
       });
-
       setBusinessSegmentRows(data);
       dispatch(setLoading({ isLoading: false }));
     });
+  }, [dispatch]);
+
+  React.useEffect(() => {
+    const navData = {
+      selected: "limit-masters",
+      header: "Limit Masters",
+      subheader: "Limit Management - Limit Masters",
+    };
+
+    dispatch(setHeader(navData));
   }, [dispatch]);
 
   return (
     <CardBody withHeader={false}>
       <Paper elevation={1}>
         <Tabs
-          value={value}
+          value={selectedTab}
           onChange={handleChange}
           variant="scrollable"
           scrollButtons="auto"
@@ -86,7 +128,7 @@ export default function LimitMasters() {
         </Tabs>
       </Paper>
       {screens.map((screen, index) => (
-        <TabPanel key={index} value={value} index={index}>
+        <TabPanel key={index} value={selectedTab} index={index}>
           <LimitMaster
             title={screen.title}
             rows={screen.rows}

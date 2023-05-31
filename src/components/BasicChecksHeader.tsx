@@ -7,10 +7,10 @@ import * as dayjs from "dayjs";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import { setSelectedDate } from "../store";
 
-const BasicChecksHeader: React.FC = () => {
-
-  const { selectedDate, totalAlert, totalBreach, totalChecks } =
-    useAppSelector((state) => state.basicCheck);
+const BasicChecksHeader = () => {
+  const { selectedDate, totalAlert, totalBreach, totalChecks } = useAppSelector(
+    (state) => state.basicCheck
+  );
   const dispatch = useAppDispatch();
 
   return (

@@ -1,12 +1,12 @@
 import Box from "@mui/material/Box";
 
-interface TabPanelProps {
+type TabPanelProps = {
   children?: React.ReactNode;
   index: number;
   value: number;
-}
+};
 
-const TabPanel: React.FC<TabPanelProps> = (props) => {
+const TabPanel = (props: TabPanelProps) => {
   const { children, value, index, ...other } = props;
 
   return (

@@ -2,14 +2,13 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 
-interface AuthState {
+type AuthState = {
   name: string;
   email: string;
-  accessToken: string|null;
-  refreshToken: string|null;
+  accessToken: string | null;
+  refreshToken: string | null;
   isLoggedIn: boolean;
-}
-
+};
 
 // Define the initial state using that type
 const initialState: AuthState = {
@@ -17,7 +16,9 @@ const initialState: AuthState = {
   email: "",
   accessToken: localStorage.getItem("accessToken"),
   refreshToken: localStorage.getItem("refreshToken"),
-  isLoggedIn: localStorage.getItem("accessToken") !== null && localStorage.getItem("accessToken") !== "",
+  isLoggedIn:
+    localStorage.getItem("accessToken") !== null &&
+    localStorage.getItem("accessToken") !== "",
 };
 
 export const authSlice = createSlice({

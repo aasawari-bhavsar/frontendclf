@@ -2,32 +2,30 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 
-interface NavState {
+type NavState = {
   selected: string;
   header: string;
   subheader: string;
   isOpen: boolean;
-}
+};
 
-
-interface HeaderState {
+type HeaderState = {
   selected: string;
   header: string;
   subheader: string;
-}
+};
 
-interface NavChangeState {
+type NavChangeState = {
   isOpen: boolean;
-}
+};
 
 // Define the initial state using that type
 const initialState: NavState = {
   selected: "home",
   header: "Home",
   subheader: "",
-  isOpen: true
+  isOpen: true,
 };
-
 
 export const navSlice = createSlice({
   name: "nav",

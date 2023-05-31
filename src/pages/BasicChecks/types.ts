@@ -1,22 +1,22 @@
-interface checkType {
+type CheckType = {
   alertCount: number;
   breachCount: number;
   lastRunDate: string;
   successCount: number;
-}
+};
 
-interface checkDataType {
-  businessSegmentLimit: checkType;
-  clientLimit: checkType;
-  countryLimit: checkType;
-  economicGroupLimit: checkType;
-  productLimit: checkType;
-  sectorLimit: checkType;
-  subSectorLimit: checkType;
+type CheckDataType = {
+  businessSegmentLimit: CheckType;
+  clientLimit: CheckType;
+  countryLimit: CheckType;
+  economicGroupLimit: CheckType;
+  productLimit: CheckType;
+  sectorLimit: CheckType;
+  subSectorLimit: CheckType;
   totalAlert: number;
   totalBreach: number;
   totalChecks: number;
   totalPassed: number;
-}
+};
 
-export type { checkType, checkDataType };
+export type { CheckType, CheckDataType };

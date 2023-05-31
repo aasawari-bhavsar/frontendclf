@@ -3,16 +3,17 @@ import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import * as React from "react";
 import { useNavigate } from "react-router-dom";
 
-interface LimitMasterProps {
+type LimitMasterProps = {
   title: string;
   rows: any[];
   columns: GridColDef[];
   addMasterRoute: string;
-}
+};
 
-const LimitMaster: React.FC<LimitMasterProps> = (props) => {
+const LimitMasterComponent = (props: LimitMasterProps) => {
   const { title, rows, columns, addMasterRoute } = props;
   const navigate = useNavigate();
   return (
@@ -55,5 +56,7 @@ const LimitMaster: React.FC<LimitMasterProps> = (props) => {
     </Box>
   );
 };
+
+const LimitMaster = React.memo(LimitMasterComponent);
 
 export default LimitMaster;

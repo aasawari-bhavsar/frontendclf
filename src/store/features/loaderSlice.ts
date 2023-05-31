@@ -2,14 +2,13 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 
-
-interface LoaderState {
+type LoaderState = {
   isLoading: boolean;
-}
+};
 
 // Define the initial state using that type
 const initialState: LoaderState = {
-    isLoading: false,
+  isLoading: false,
 };
 
 export const loaderSlice = createSlice({

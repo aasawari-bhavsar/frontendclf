@@ -10,15 +10,15 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
 import * as React from "react";
-import { useAppDispatch, useAppSelector } from "../hooks";
-import { logout } from "../store";
+import avatar from "../assets/media/logos/300-1.jpg";
+import { useAppSelector } from "../hooks";
 
-interface HeaderProps {
+type HeaderProps = {
   title: string;
   detail: string;
-}
+};
 
-const Header: React.FC<HeaderProps> = (props) => {
+const Header = (props: HeaderProps) => {
   const { title, detail } = props;
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
@@ -27,7 +27,6 @@ const Header: React.FC<HeaderProps> = (props) => {
 
   const { isOpen } = useAppSelector((state) => state.nav);
 
-  const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -44,7 +43,6 @@ const Header: React.FC<HeaderProps> = (props) => {
       variant: "success",
       autoHideDuration: 2000,
     });
-    dispatch(logout());
   };
 
   return (
@@ -56,7 +54,6 @@ const Header: React.FC<HeaderProps> = (props) => {
           position: "fixed",
           top: 0,
           zIndex: 100,
-          // maxWidth: "94%"
           width: isOpen ? "85%" : "94%",
         }}
       >
@@ -79,7 +76,7 @@ const Header: React.FC<HeaderProps> = (props) => {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src="../assets/media/logos/300-1.jpg" />
+                <Avatar alt="Remy Sharp" src={avatar} />
               </IconButton>
             </Tooltip>
             <Menu

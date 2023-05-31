@@ -2,7 +2,7 @@ import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 
-const Footer: React.FC = () => {
+const Footer = () => {
   return (
     <Box sx={{ width: "100%" }}>
       <Paper

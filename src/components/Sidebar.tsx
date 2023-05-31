@@ -15,14 +15,13 @@ import MuiDrawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
 import List from "@mui/material/List";
 import { CSSObject, Theme, styled } from "@mui/material/styles";
-import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import Logo from "../assets/media/logos/default-light.svg";
 import SmallLogo from "../assets/media/logos/default-small.svg";
+import { useAppDispatch, useAppSelector } from "../hooks";
+import { setNavOpen } from "../store";
 import MenuItem from "./MenuItem";
 import MenuItemHeader from "./MenuItemHeader";
-import { useAppSelector, useAppDispatch } from "../hooks";
-import { setNavOpen } from "../store";
 
 const drawerWidth = 240;
 
@@ -73,15 +72,15 @@ const Drawer = styled(MuiDrawer, {
   }),
 }));
 
-const Sidebar: React.FC = () => {
-  const {isOpen} = useAppSelector((state) => state.nav)
+const Sidebar = () => {
+  const { isOpen } = useAppSelector((state) => state.nav);
   const navigate = useNavigate();
 
   const dispatch = useAppDispatch();
 
   const setOpen = (value: boolean) => {
-    dispatch(setNavOpen({isOpen:value}))
-  }
+    dispatch(setNavOpen({ isOpen: value }));
+  };
 
   return (
     <Box sx={{ display: "flex" }}>

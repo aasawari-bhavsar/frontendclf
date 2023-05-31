@@ -6,12 +6,10 @@ import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { useSnackbar } from "notistack";
 import { useState } from "react";
 import Background from "../assets/media/bg4.jpg";
 import Logo from "../assets/media/logos/default-light.svg";
-import { useAppDispatch, useDocumentTitle } from "../hooks";
-import { login } from "../store";
+import { useDocumentTitle } from "../hooks";
 
 // TODO: Write Unit test
 
@@ -20,41 +18,12 @@ const SignIn = () => {
 
   const [showPassword, setShowPassword] = useState(false);
 
-  const dispatch = useAppDispatch();
-  const { enqueueSnackbar } = useSnackbar();
-
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
   const handleMouseDownPassword = (
     event: React.MouseEvent<HTMLButtonElement>
   ) => {
     event.preventDefault();
-  };
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get("email"),
-      password: data.get("password"),
-    });
-    enqueueSnackbar("Logged in Successfully!", {
-      variant: "success",
-      autoHideDuration: 2000,
-    });
-    localStorage.setItem("name", "Shubham Singh");
-    localStorage.setItem("email", "shubham@yodaplus.com");
-    localStorage.setItem("accessToken", "qwer3");
-    localStorage.setItem("refreshToken", "12344");
-
-    const authData = {
-      name: "Shubham Singh",
-      email: "shubham@yodaplus.com",
-      accessToken: "qwer3",
-      refreshToken: "12344",
-      isLoggedIn: true,
-    };
-    dispatch(login(authData));
   };
 
   return (
@@ -103,8 +72,6 @@ const SignIn = () => {
         }}
       >
         <Box
-          component="form"
-          onSubmit={handleSubmit}
           sx={{
             alignItems: "stretch",
           }}
