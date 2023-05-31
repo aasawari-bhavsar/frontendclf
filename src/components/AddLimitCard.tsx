@@ -1,5 +1,4 @@
 import { Box, Button } from "@mui/material";
-import Checkbox from "@mui/material/Checkbox";
 import Divider from "@mui/material/Divider";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -17,6 +16,7 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import * as dayjs from "dayjs";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
+import { CardBody, LoadingIndicator } from ".";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import {
   setBaseLimit,
@@ -24,11 +24,9 @@ import {
   setIsActive,
   setLimitName,
   setLimitType,
-  setStartDate,
-  setTempLimit,
   setLimitValue,
+  setStartDate,
 } from "../store";
-import { CardBody, LoadingIndicator } from ".";
 
 type AddLimitCardProps = {
   title: string;
@@ -46,7 +44,6 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
     isActive,
     endDate,
     baseLimit,
-    tempLimit,
     limitValue,
   } = useAppSelector((state) => state.limitMaster);
 
@@ -195,29 +192,22 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
           </Box>
           <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
             <FormControl>
-              <RadioGroup row name="base-temp-radio">
+              <RadioGroup
+                row
+                aria-labelledby="base-radio-label"
+                name="base-radio"
+                defaultValue={true}
+                value={baseLimit}
+                onChange={() => dispatch(setBaseLimit({ value: !baseLimit }))}
+              >
                 <FormControlLabel
-                  value="base"
-                  control={
-                    <Checkbox
-                      checked={baseLimit}
-                      onChange={(event) =>
-                        dispatch(setBaseLimit({ value: event.target.checked }))
-                      }
-                    />
-                  }
-                  label="Permanent Limit"
+                  value={true}
+                  control={<Radio />}
+                  label="Base Limit"
                 />
                 <FormControlLabel
-                  value="temp"
-                  control={
-                    <Checkbox
-                      checked={tempLimit}
-                      onChange={(event) =>
-                        dispatch(setTempLimit({ value: event.target.checked }))
-                      }
-                    />
-                  }
+                  value={false}
+                  control={<Radio />}
                   label="Temp Limit"
                 />
               </RadioGroup>

@@ -19,7 +19,6 @@ export {
   setStartDate,
   setStats,
   setBaseLimit,
-  setTempLimit,
   setLimitNames,
   setLimitValue,
   resetAddLimitMaster,

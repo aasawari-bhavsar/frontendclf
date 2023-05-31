@@ -15,7 +15,6 @@ type LimitMasterState = {
   endDateDisabled: boolean;
   isActive: boolean;
   baseLimit: boolean;
-  tempLimit: boolean;
 };
 
 // Define the initial state using that type
@@ -30,7 +29,6 @@ const initialState: LimitMasterState = {
   endDateDisabled: true,
   isActive: true,
   baseLimit: true,
-  tempLimit: false,
 };
 
 export const limitMasterSlice = createSlice({
@@ -55,13 +53,7 @@ export const limitMasterSlice = createSlice({
     },
     setBaseLimit: (state, action: PayloadAction<{ value: boolean }>) => {
       state.baseLimit = action.payload.value;
-      state.tempLimit = !action.payload.value;
       state.endDateDisabled = action.payload.value === true;
-    },
-    setTempLimit: (state, action: PayloadAction<{ value: boolean }>) => {
-      state.tempLimit = action.payload.value;
-      state.baseLimit = !action.payload.value;
-      state.endDateDisabled = action.payload.value === false;
     },
     setStartDate: (state, action: PayloadAction<{ startDate: string }>) => {
       state.startDate = action.payload.startDate;
@@ -85,7 +77,6 @@ export const limitMasterSlice = createSlice({
       state.endDateDisabled = true;
       state.isActive = true;
       state.baseLimit = true;
-      state.tempLimit = false;
     },
   },
 });
@@ -97,7 +88,6 @@ export const {
   setLimitName,
   setLimitType,
   setBaseLimit,
-  setTempLimit,
   setIsActive,
   setLimitNames,
   resetAddLimitMaster,

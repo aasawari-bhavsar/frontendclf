@@ -36,7 +36,6 @@ const BusinessSegment = () => {
     isActive,
     endDate,
     baseLimit,
-    tempLimit,
     limitValue,
   } = useAppSelector((state) => state.limitMaster);
 
@@ -70,7 +69,7 @@ const BusinessSegment = () => {
       userId: 1,
       isActive: isActive ? 1 : 0,
       isBaseLimit: baseLimit ? 1 : 0,
-      isTempLimit: tempLimit ? 1 : 0,
+      isTempLimit: !baseLimit ? 1 : 0,
     };
 
     addBusinessSegment(payload).then((res) => {

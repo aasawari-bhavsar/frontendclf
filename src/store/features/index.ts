@@ -17,7 +17,6 @@ export {
   setLimitValue,
   setSelectedTab,
   setStartDate,
-  setTempLimit,
 } from "./limitMasterSlice";
 export {
   default as loaderReducer,
