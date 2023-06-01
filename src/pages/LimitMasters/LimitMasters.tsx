@@ -39,42 +39,42 @@ export default function LimitMasters() {
   };
 
   const screens = [
-    {
-      title: "Countries",
-      rows: businessSegmentRows,
-      columns: [],
-      addMasterRoute: "/add-country",
-    },
-    {
-      title: "Sector",
-      rows: businessSegmentRows,
-      columns: [],
-      addMasterRoute: "/add-sector",
-    },
-    {
-      title: "Sub-Sector",
-      rows: businessSegmentRows,
-      columns: [],
-      addMasterRoute: "/add-sub-sector",
-    },
-    {
-      title: "Economic Group",
-      rows: businessSegmentRows,
-      columns: [],
-      addMasterRoute: "/add-economic-group",
-    },
-    {
-      title: "Client",
-      rows: businessSegmentRows,
-      columns: [],
-      addMasterRoute: "/add-client",
-    },
-    {
-      title: "Product",
-      rows: businessSegmentRows,
-      columns: [],
-      addMasterRoute: "/add-product",
-    },
+    // {
+    //   title: "Countries",
+    //   rows: businessSegmentRows,
+    //   columns: [],
+    //   addMasterRoute: "/add-country",
+    // },
+    // {
+    //   title: "Sector",
+    //   rows: businessSegmentRows,
+    //   columns: [],
+    //   addMasterRoute: "/add-sector",
+    // },
+    // {
+    //   title: "Sub-Sector",
+    //   rows: businessSegmentRows,
+    //   columns: [],
+    //   addMasterRoute: "/add-sub-sector",
+    // },
+    // {
+    //   title: "Economic Group",
+    //   rows: businessSegmentRows,
+    //   columns: [],
+    //   addMasterRoute: "/add-economic-group",
+    // },
+    // {
+    //   title: "Client",
+    //   rows: businessSegmentRows,
+    //   columns: [],
+    //   addMasterRoute: "/add-client",
+    // },
+    // {
+    //   title: "Product",
+    //   rows: businessSegmentRows,
+    //   columns: [],
+    //   addMasterRoute: "/add-product",
+    // },
     {
       title: "Business Segment",
       rows: businessSegmentRows,

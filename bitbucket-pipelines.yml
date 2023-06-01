@@ -25,7 +25,6 @@ pipelines:
           script:
             - pipe: microsoft/azure-static-web-apps-deploy:main
               variables:
-                BUILD_TIMEOUT_IN_MIN: 30
                 SKIP_APP_BUILD: "true"
                 APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
                 OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"

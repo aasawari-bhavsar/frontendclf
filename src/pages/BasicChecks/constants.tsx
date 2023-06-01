@@ -128,14 +128,14 @@ export const businessSegmentcolumns: GridColDef[] = [
   { field: "limitCode", headerName: "Business Segment Code", minWidth: 200 },
   {
     field: "economicCapitalLimit",
-    headerName: "EC Limit",
+    headerName: "EC Limit*",
     width: 150,
     valueGetter: (params: GridValueGetterParams) =>
       convertToMillion(params.row.economicCapitalLimit),
   },
   {
     field: "economicCapital ",
-    headerName: "EC Utilization",
+    headerName: "EC Utilization*",
     width: 150,
     valueGetter: (params: GridValueGetterParams) =>
       convertToMillion(params.row.economicCapital),
@@ -166,7 +166,7 @@ export const businessSegmentcolumns: GridColDef[] = [
   },
   {
     field: "headroom",
-    headerName: "Headroom",
+    headerName: "Headroom*",
     width: 120,
     valueGetter: (params: GridValueGetterParams) =>
       convertToMillion(params.row.headroom),

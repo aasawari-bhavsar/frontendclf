@@ -14,7 +14,7 @@ export const businessSegmentColumns: GridColDef[] = [
     headerName: "Limit Value",
     valueGetter: (params: GridValueGetterParams) =>
       params.row.limitTypeParameter === 0
-        ? convertToMillion(params.row.limitValue)
+        ? "USD " + convertToMillion(params.row.limitValue) + "M"
         : params.row.limitValue,
   },
   { field: "segmentName", headerName: "Business Segment", width: 200 },
