@@ -1,6 +1,6 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import * as dayjs from "dayjs";
+import dayjs from "dayjs";
 import { LimitNamesData } from "../../pages/LimitMasters/types";
 import type { RootState } from "../store";
 

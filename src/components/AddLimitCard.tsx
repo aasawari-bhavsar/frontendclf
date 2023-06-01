@@ -13,7 +13,7 @@ import Typography from "@mui/material/Typography";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import * as dayjs from "dayjs";
+import dayjs from "dayjs";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { CardBody, LoadingIndicator } from ".";
