@@ -1,7 +1,7 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
-import * as dayjs from "dayjs";
+import dayjs from "dayjs";
 
 type BasicCheckState = {
   selectedDate: string;
