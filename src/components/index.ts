@@ -10,3 +10,4 @@ export { default as TabPanel } from "./TabPanel";
 export { default as LimitCard } from "./LimitCard";
 export { default as LoadingIndicator } from "./LoadingIndicator";
 export { default as AddLimitCard } from "./AddLimitCard";
+export { default as Master } from "./Master";

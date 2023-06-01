@@ -5,6 +5,7 @@ import {
   AddCountry,
   AddEconomicGroup,
   AddProduct,
+  DataMaster,
   AddSector,
   AddSubSector,
   BasicChecks,
@@ -19,11 +20,15 @@ const CLFRoutes = () => {
     <>
       <Routes>
         <Route path="/" element={<Home />} />
+
+        {/* Basic checks routes */}
         <Route path="basic-checks" element={<BasicChecks />} />
         <Route
           path="business-segment-limit-details"
           element={<BusinessSegmentCheck />}
         />
+
+        {/* Limit Master Routes */}
         <Route path="limit-masters" element={<LimitMasters />} />
         <Route path="add-business-segment" element={<AddBusinessSegment />} />
         <Route path="add-country" element={<AddCountry />} />
@@ -32,6 +37,11 @@ const CLFRoutes = () => {
         <Route path="add-economic-group" element={<AddEconomicGroup />} />
         <Route path="add-product" element={<AddProduct />} />
         <Route path="add-client" element={<AddClient />} />
+
+        {/* Data Master Routes */}
+        <Route path="data-master" element={<DataMaster />} />
+
+        {/* 404 Page Route */}
         <Route path="*" element={<Error />} />
       </Routes>
     </>

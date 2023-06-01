@@ -2,12 +2,7 @@ import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import * as React from "react";
-import {
-  CardBody,
-  LimitMaster,
-  LoadingIndicator,
-  TabPanel,
-} from "../../components";
+import { CardBody, Master, LoadingIndicator, TabPanel } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
@@ -22,7 +17,6 @@ const a11yProps = (index: number) => {
 };
 
 export default function LimitMasters() {
-  // const [value, setValue] = React.useState(0);
   const { selectedTab } = useAppSelector((state) => state.limitMaster);
 
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
@@ -115,7 +109,6 @@ export default function LimitMasters() {
           onChange={handleChange}
           variant="scrollable"
           scrollButtons="auto"
-          aria-label="scrollable auto tabs example"
         >
           {screens.map((screen, index) => (
             <Tab
@@ -129,7 +122,7 @@ export default function LimitMasters() {
       </Paper>
       {screens.map((screen, index) => (
         <TabPanel key={index} value={selectedTab} index={index}>
-          <LimitMaster
+          <Master
             title={screen.title}
             rows={screen.rows}
             columns={screen.columns}
