@@ -7,6 +7,7 @@ import {
   CardBody,
   LimitCard,
   LoadingIndicator,
+  Footnote,
 } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getBasicCheck, getBasicChecksList } from "../../services";
@@ -100,6 +101,7 @@ const BusinessSegment = () => {
           pageSizeOptions={[5, 10]}
           rowSelection={false}
         />
+        <Footnote />
       </CardBody>
       <LoadingIndicator />
     </Box>

@@ -203,7 +203,7 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                 <FormControlLabel
                   value={true}
                   control={<Radio />}
-                  label="Base Limit"
+                  label="Permanent Limit"
                 />
                 <FormControlLabel
                   value={false}
