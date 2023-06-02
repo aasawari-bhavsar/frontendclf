@@ -22,7 +22,6 @@ const a11yProps = (index: number) => {
 };
 
 export default function LimitMasters() {
-  // const [value, setValue] = React.useState(0);
   const { selectedTab } = useAppSelector((state) => state.limitMaster);
 
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
