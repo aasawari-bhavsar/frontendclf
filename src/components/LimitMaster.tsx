@@ -42,7 +42,13 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
         </Button>
       </Stack>
       <DataGrid
-        sx={{ p: 2, mt: 2 }}
+        sx={{
+          p: 2,
+          mt: 2,
+          "& .limit-master-row-active": {
+            backgroundColor: "#E5F9DB",
+          },
+        }}
         rows={rows}
         columns={columns}
         initialState={{
@@ -50,6 +56,11 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
             paginationModel: { page: 0, pageSize: 10 },
           },
         }}
+        getRowClassName={(params) =>
+          `limit-master-row-${
+            params.row.isActive === 1 ? "active" : "inactive"
+          }`
+        }
         pageSizeOptions={[5, 10]}
         rowSelection={false}
       />
