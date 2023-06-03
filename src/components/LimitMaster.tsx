@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -42,7 +42,13 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
         </Button>
       </Stack>
       <DataGrid
-        sx={{ p: 2, mt: 2 }}
+        sx={{
+          p: 2,
+          mt: 2,
+          "& .limit-master-row-active": {
+            backgroundColor: "#E5F9DB",
+          },
+        }}
         rows={rows}
         columns={columns}
         initialState={{
@@ -50,8 +56,14 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
             paginationModel: { page: 0, pageSize: 10 },
           },
         }}
+        getRowClassName={(params) =>
+          `limit-master-row-${
+            params.row.isActive === 1 ? "active" : "inactive"
+          }`
+        }
         pageSizeOptions={[5, 10]}
         rowSelection={false}
+        slots={{ toolbar: GridToolbar }}
       />
     </Box>
   );

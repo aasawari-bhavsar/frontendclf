@@ -6,7 +6,9 @@ export const getlimitTypes = (limitGroupId: number) => {
 
   return axios.get(url, {
     headers: {
+      "Content-Type": "application/json",
       "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
     },
   });
 };
@@ -16,7 +18,9 @@ export const getDataMaster = (type: string) => {
 
   return axios.get(url, {
     headers: {
+      "Content-Type": "application/json",
       "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
     },
   });
 };
@@ -26,7 +30,9 @@ export const getLimitMasterDetails = (type: string) => {
 
   return axios.get(url, {
     headers: {
+      "Content-Type": "application/json",
       "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
     },
   });
 };
@@ -51,7 +57,9 @@ export const addBusinessSegment = (payload: BusinessSegmentPayload) => {
     JSON.stringify(payload),
     {
       headers: {
+        "Content-Type": "application/json",
         "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+        "Ocp-Apim-Trace": "True",
       },
     }
   );
