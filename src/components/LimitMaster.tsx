@@ -2,7 +2,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -63,6 +63,7 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
         }
         pageSizeOptions={[5, 10]}
         rowSelection={false}
+        slots={{ toolbar: GridToolbar }}
       />
     </Box>
   );

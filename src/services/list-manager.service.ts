@@ -7,6 +7,7 @@ export const getBasicChecksList = (runDate: string) => {
     headers: {
       "Content-Type": "application/json",
       "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
     },
   });
 };
@@ -18,6 +19,7 @@ export const getBasicCheck = (limit: string, runDate: string) => {
     headers: {
       "Content-Type": "application/json",
       "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
     },
   });
 };
