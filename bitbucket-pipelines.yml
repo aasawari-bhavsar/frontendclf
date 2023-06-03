@@ -18,6 +18,7 @@ pipelines:
           script:
             - npm run build
             - rm -rf node_modules
+            - cp staticwebapp.config.json build            
           artifacts:
             - build/**
       - step:
