@@ -7,12 +7,13 @@ import {
   CardBody,
   LimitCard,
   LoadingIndicator,
+  Footnote,
 } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getBasicCheck, getBasicChecksList } from "../../services";
 import { setHeader, setLoading, setStats } from "../../store";
 import { businessSegmentcolumns } from "./constants";
-import { checkDataType } from "./types";
+import { CheckDataType } from "./types";
 
 const BusinessSegment = () => {
   useDocumentTitle("Business Segment Limit");
@@ -27,7 +28,7 @@ const BusinessSegment = () => {
   const { selectedDate } = useAppSelector((state) => state.basicCheck);
 
   React.useEffect(() => {
-    let data: checkDataType;
+    let data: CheckDataType;
     dispatch(setLoading({ isLoading: true }));
     getBasicChecksList(selectedDate)
       .then((res) => {
@@ -100,6 +101,7 @@ const BusinessSegment = () => {
           pageSizeOptions={[5, 10]}
           rowSelection={false}
         />
+        <Footnote />
       </CardBody>
       <LoadingIndicator />
     </Box>

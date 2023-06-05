@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import * as dayjs from "dayjs";
+import dayjs from "dayjs";
 import { Provider } from "react-redux";
 import { store } from "../../store";
 // To Test

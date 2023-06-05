@@ -42,7 +42,7 @@ test("Renders AddLimitCard Component", async () => {
 
   const tempLimit = screen.getByLabelText("Temp Limit");
 
-  expect(screen.getByLabelText("Base Limit")).toBeInTheDocument();
+  expect(screen.getByLabelText("Permanent Limit")).toBeInTheDocument();
   expect(tempLimit).toBeInTheDocument();
 
   fireEvent.click(tempLimit);
