@@ -1,0 +1,32 @@
+image: node:16.14.0
+
+pipelines:
+  custom:
+    main:
+      - step:
+          name: Install Dependencies
+          caches:
+            - node
+          script:
+            - rm -rf node_modules
+            - npm install -g typescript
+            - npm install
+          artifacts:
+            - node_modules/**
+      - step:
+          name: Test Build and Delete Node Modules
+          script:
+            - npm run build
+            - rm -rf node_modules
+            - cp staticwebapp.config.json build            
+          artifacts:
+            - build/**
+      - step:
+          name: Deploy to Azure Static Web Apps
+          script:
+            - pipe: microsoft/azure-static-web-apps-deploy:main
+              variables:
+                SKIP_APP_BUILD: "true"
+                APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                API_TOKEN: $deployment_token

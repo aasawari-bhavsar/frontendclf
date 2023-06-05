@@ -16,7 +16,6 @@ type AppProps = {
 };
 
 const App = ({ pca }: AppProps) => {
-  console.log(pca.getActiveAccount());
   const { header, subheader } = useAppSelector((state) => state.nav);
 
   return (

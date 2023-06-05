@@ -3,7 +3,7 @@ import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
-import * as dayjs from "dayjs";
+import dayjs from "dayjs";
 import { useNavigate } from "react-router-dom";
 import { useAppSelector } from "../hooks";
 

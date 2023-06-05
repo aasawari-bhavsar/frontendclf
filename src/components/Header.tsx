@@ -11,8 +11,7 @@ import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import avatar from "../assets/media/logos/300-1.jpg";
-import { useAppDispatch, useAppSelector } from "../hooks";
-import { logout } from "../store";
+import { useAppSelector } from "../hooks";
 import { useMsal } from "@azure/msal-react";
 
 type HeaderProps = {
@@ -29,7 +28,6 @@ const Header = (props: HeaderProps) => {
 
   const { isOpen } = useAppSelector((state) => state.nav);
 
-  const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
   const { instance } = useMsal();
 
@@ -47,7 +45,6 @@ const Header = (props: HeaderProps) => {
       variant: "success",
       autoHideDuration: 2000,
     });
-    // dispatch(logout());
     instance.logoutPopup({
       mainWindowRedirectUri: "/",
     });

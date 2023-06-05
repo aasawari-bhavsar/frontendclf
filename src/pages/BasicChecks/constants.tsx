@@ -15,7 +15,6 @@ import {
 } from "@mui/x-data-grid";
 import { convertToMillion } from "../../utils";
 
-
 export const limits = [
   {
     title: "Country",
@@ -121,7 +120,7 @@ export const initialState = {
   totalAlert: 0,
   totalBreach: 0,
   totalChecks: 0,
-  totalPassed: 0
+  totalPassed: 0,
 };
 
 export const businessSegmentcolumns: GridColDef[] = [
@@ -129,21 +128,21 @@ export const businessSegmentcolumns: GridColDef[] = [
   { field: "limitCode", headerName: "Business Segment Code", minWidth: 200 },
   {
     field: "economicCapitalLimit",
-    headerName: "EC Limit",
+    headerName: "EC Limit*",
     width: 150,
     valueGetter: (params: GridValueGetterParams) =>
       convertToMillion(params.row.economicCapitalLimit),
   },
   {
     field: "economicCapital ",
-    headerName: "EC Utilisation",
+    headerName: "EC Utilization*",
     width: 150,
     valueGetter: (params: GridValueGetterParams) =>
       convertToMillion(params.row.economicCapital),
   },
   {
     field: "limitUtilization",
-    headerName: "Limit Utilisation",
+    headerName: "Limit Utilization",
     align: "right",
     width: 150,
     renderCell: (params: GridRenderCellParams) => (
@@ -167,7 +166,7 @@ export const businessSegmentcolumns: GridColDef[] = [
   },
   {
     field: "headroom",
-    headerName: "Headroom",
+    headerName: "Headroom*",
     width: 120,
     valueGetter: (params: GridValueGetterParams) =>
       convertToMillion(params.row.headroom),

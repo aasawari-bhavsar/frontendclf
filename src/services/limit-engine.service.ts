@@ -4,19 +4,37 @@ import { LIMIT_ENGINE_URL } from "./constants";
 export const getlimitTypes = (limitGroupId: number) => {
   const url = LIMIT_ENGINE_URL + `/api/limitTypes?limitGroupId=${limitGroupId}`;
 
-  return axios.get(url);
+  return axios.get(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
+    },
+  });
 };
 
 export const getDataMaster = (type: string) => {
   const url = LIMIT_ENGINE_URL + `/api/dataMaster/${type}`;
 
-  return axios.get(url);
+  return axios.get(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
+    },
+  });
 };
 
 export const getLimitMasterDetails = (type: string) => {
   const url = LIMIT_ENGINE_URL + `/api/limitMasterDetails/${type}`;
 
-  return axios.get(url);
+  return axios.get(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
+    },
+  });
 };
 
 export type BusinessSegmentPayload = {
@@ -36,6 +54,13 @@ export type BusinessSegmentPayload = {
 export const addBusinessSegment = (payload: BusinessSegmentPayload) => {
   return axios.post(
     LIMIT_ENGINE_URL + "/api/limitMaster/businessSegments",
-    JSON.stringify(payload)
+    JSON.stringify(payload),
+    {
+      headers: {
+        "Content-Type": "application/json",
+        "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+        "Ocp-Apim-Trace": "True",
+      },
+    }
   );
 };
