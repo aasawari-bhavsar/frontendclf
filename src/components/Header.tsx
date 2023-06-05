@@ -18,12 +18,26 @@ type HeaderProps = {
   detail: string;
 };
 
+const useWindowWidth = () => {
+  const [width, setWidth] = React.useState(0);
+  React.useLayoutEffect(() => {
+    function updateWidth() {
+      setWidth(window.innerWidth);
+    }
+    window.addEventListener("resize", updateWidth);
+    updateWidth();
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
+  return width;
+};
+
 const Header = (props: HeaderProps) => {
   const { title, detail } = props;
 
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(
     null
   );
+  const width = useWindowWidth();
 
   const { isOpen } = useAppSelector((state) => state.nav);
 
@@ -54,10 +68,15 @@ const Header = (props: HeaderProps) => {
           position: "fixed",
           top: 0,
           zIndex: 100,
-          width: isOpen ? "85%" : "94%",
         }}
       >
-        <Toolbar>
+        <Toolbar
+          sx={{
+            "&.MuiToolbar-root": {
+              width: isOpen ? `${width * 0.0531}rem` : `${width * 0.0587}rem`,
+            },
+          }}
+        >
           <Typography
             variant="body1"
             component="div"
