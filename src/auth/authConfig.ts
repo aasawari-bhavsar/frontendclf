@@ -1,4 +1,4 @@
-import { Configuration, PopupRequest } from "@azure/msal-browser";
+import { Configuration, RedirectRequest } from "@azure/msal-browser";
 
 // Config object to be passed to Msal on creation
 export const msalConfig: Configuration = {
@@ -15,7 +15,7 @@ export const msalConfig: Configuration = {
 };
 
 // Add here scopes for id token to be used at MS Identity Platform endpoints.
-export const loginRequest: PopupRequest = {
+export const loginRequest: RedirectRequest = {
   scopes: ["User.Read"],
 };
 
