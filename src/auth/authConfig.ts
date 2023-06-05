@@ -3,9 +3,9 @@ import { Configuration, PopupRequest } from "@azure/msal-browser";
 // Config object to be passed to Msal on creation
 export const msalConfig: Configuration = {
   auth: {
-    clientId: "3a3266b3-3271-4868-b378-285a1ca55312",
+    clientId: "70626132-da06-400e-b61a-f926b52af317",
     authority:
-      "https://login.microsoftonline.com/fc0105cd-98a5-407d-82c1-3db6f5e30109",
+      "https://login.microsoftonline.com/9dfb1a05-5f1d-449a-8960-62abcb479e7d",
     redirectUri: "http://localhost:5173",
     // postLogoutRedirectUri: "/",
   },

@@ -47,7 +47,7 @@ msalInstance
   })
   .catch((err) => {
     // TODO: Handle errors
-    console.log(err);
+    console.log("Error", err);
   });
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
