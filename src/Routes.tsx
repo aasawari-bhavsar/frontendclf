@@ -13,6 +13,7 @@ import {
   Error,
   Home,
   LimitMasters,
+  LimitGroups,
 } from "./pages";
 
 const CLFRoutes = () => {
@@ -27,6 +28,9 @@ const CLFRoutes = () => {
           path="business-segment-limit-details"
           element={<BusinessSegmentCheck />}
         />
+
+        {/* Data Master Routes */}
+        <Route path="limit-groups" element={<LimitGroups />} />
 
         {/* Limit Master Routes */}
         <Route path="limit-masters" element={<LimitMasters />} />

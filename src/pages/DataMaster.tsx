@@ -1,18 +1,12 @@
 import Paper from "@mui/material/Paper";
 import React from "react";
-import { CardBody, LoadingIndicator, TabPanel, Master } from "../components";
+import { CardBody, LoadingIndicator, Master, TabPanel } from "../components";
 import { useAppDispatch, useDocumentTitle } from "../hooks";
 import { setHeader } from "../store";
 
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
-
-const a11yProps = (index: number) => {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-};
+import { a11yProps } from "../utils";
 
 const DataMaster = () => {
   const [selected, setSelected] = React.useState(0);

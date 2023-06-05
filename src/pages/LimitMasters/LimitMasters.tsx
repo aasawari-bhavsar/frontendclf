@@ -8,13 +8,7 @@ import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
 import { businessSegmentColumns } from "./constants";
 import { ResponseType } from "./types";
-
-const a11yProps = (index: number) => {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-};
+import { a11yProps } from "../../utils";
 
 export default function LimitMasters() {
   const { selectedTab } = useAppSelector((state) => state.limitMaster);
