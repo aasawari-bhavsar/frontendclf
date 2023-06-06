@@ -184,6 +184,20 @@ const LimitGroups = () => {
           handleChange={handleChange}
           columns={columns}
           rows={rows}
+          checkType="Weekly Check on Portfolio"
+          startDate="Mar 1 2022"
+          endDate="Apr 1 2023"
+        />
+        <AccordionTable
+          title="Limit Group 2"
+          limits={5}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+          checkType="Daily Check on Transactions"
+          startDate="Mar 1 2022"
+          endDate="Apr 1 2023"
         />
       </TabPanel>
     </CardBody>

@@ -14,10 +14,23 @@ type AccordionTableProps = {
   ) => (event: React.SyntheticEvent, isExpanded: boolean) => void;
   columns: GridColDef[];
   rows: any[];
+  checkType?: string;
+  startDate?: string;
+  endDate?: string;
 };
 
 const AccordionTable = (props: AccordionTableProps) => {
-  const { title, limits, expanded, rows, handleChange, columns } = props;
+  const {
+    title,
+    limits,
+    expanded,
+    rows,
+    handleChange,
+    columns,
+    checkType = "",
+    startDate = "",
+    endDate = "",
+  } = props;
   return (
     <Accordion
       expanded={expanded === title}
@@ -27,7 +40,7 @@ const AccordionTable = (props: AccordionTableProps) => {
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
         <Typography
           sx={{
-            width: "43%",
+            width: "40%",
             flexShrink: 0,
             fontSize: "1.1rem",
             fontWeight: 425,
@@ -35,9 +48,26 @@ const AccordionTable = (props: AccordionTableProps) => {
         >
           {title}
         </Typography>
-        <Typography sx={{ color: "text.secondary", fontWeight: 500 }}>
+        <Typography sx={{ color: "text.secondary", fontWeight: 500, mr: 12 }}>
           {limits} Limits
         </Typography>
+        {startDate !== "" ? (
+          <>
+            <Typography
+              sx={{
+                color: "text.secondary",
+                fontWeight: 500,
+                mr: 5,
+                width: "20%",
+              }}
+            >
+              {checkType}
+            </Typography>
+            <Typography sx={{ color: "text.secondary", fontWeight: 500 }}>
+              {startDate} - {endDate}
+            </Typography>
+          </>
+        ) : null}
       </AccordionSummary>
       <AccordionDetails>
         <DataGrid
