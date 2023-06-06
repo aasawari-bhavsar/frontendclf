@@ -1,64 +1,49 @@
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
 import * as React from "react";
-import { useNavigate } from "react-router-dom";
 
 type MasterProps = {
-  title?: string;
+  idCol: string;
   rows: any[];
   columns: GridColDef[];
-  addMasterRoute?: string;
 };
 
-const MasterComponent = (props: MasterProps) => {
-  const { title = "", rows, columns, addMasterRoute = "/" } = props;
-  const navigate = useNavigate();
+const DataMasterComponent = (props: MasterProps) => {
+  const { idCol, rows, columns } = props;
+
   return (
     <Box>
-      {title !== "" ? (
-        <Stack
-          direction="row"
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <Typography
-            variant="subtitle1"
-            sx={{ alignSelf: "flex-start", fontWeight: "bold" }}
-          >
-            {title}
-          </Typography>
-          <Button
-            variant="outlined"
-            name="add-master-btn"
-            sx={{ alignSelf: "flex-end", fontSize: "0.7rem" }}
-            onClick={() => navigate(addMasterRoute)}
-          >
-            + {title}
-          </Button>
-        </Stack>
-      ) : null}
       <DataGrid
+        disableColumnFilter
+        disableColumnSelector
+        disableDensitySelector
         sx={{ p: 2, mt: 2 }}
         rows={rows}
         columns={columns}
+        getRowId={(row) =>
+          idCol === "clCountryId" ? row?.clCountryId : row.id
+        }
         initialState={{
           pagination: {
             paginationModel: { page: 0, pageSize: 10 },
           },
         }}
-        pageSizeOptions={[5, 10]}
+        pageSizeOptions={[5, 10, 50, 100]}
         rowSelection={false}
+        slots={{ toolbar: GridToolbar }}
+        slotProps={{
+          toolbar: {
+            showQuickFilter: true,
+            quickFilterProps: { debounceMs: 500 },
+            // csvOptions: { disableToolbarButton: true },
+            // printOptions: { disableToolbarButton: true },
+          },
+        }}
       />
     </Box>
   );
 };
 
-const Master = React.memo(MasterComponent);
+const DataMaster = React.memo(DataMasterComponent);
 
-export default Master;
+export default DataMaster;

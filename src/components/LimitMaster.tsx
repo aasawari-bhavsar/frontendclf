@@ -52,15 +52,15 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
         }}
         rows={rows}
         columns={columns}
+        disableColumnSelector
+        disableDensitySelector
         initialState={{
           pagination: {
             paginationModel: { page: 0, pageSize: 10 },
           },
         }}
         getRowClassName={(params) =>
-          `limit-master-row-${
-            params.row.isActive ? "active" : "inactive"
-          }`
+          `limit-master-row-${params.row.isActive ? "active" : "inactive"}`
         }
         pageSizeOptions={[5, 10]}
         rowSelection={false}

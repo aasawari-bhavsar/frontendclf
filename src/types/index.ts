@@ -1,4 +1,5 @@
 export type CountriesType = {
+  id?: number;
   clCountryId: number;
   clCountryName: string;
   clCountryIsoCode: string;
