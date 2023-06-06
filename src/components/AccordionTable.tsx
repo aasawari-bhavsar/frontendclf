@@ -22,7 +22,7 @@ const AccordionTable = (props: AccordionTableProps) => {
     <Accordion
       expanded={expanded === title}
       onChange={handleChange(title)}
-      sx={{ my: 0.8, p: 1 }}
+      sx={{ my: 0.8, p: 1, borderRadius: 1, boxShadow: 2 }}
     >
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
         <Typography

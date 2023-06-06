@@ -5,6 +5,15 @@ export {
   setStats,
 } from "./basicCheckSlice";
 export {
+  default as dataMasterReducer,
+  selectDataMaster,
+  setClients,
+  setCountries,
+  setProducts,
+  setSectors,
+  setselectedMaster,
+} from "./dataMasterSlice";
+export {
   default as limitMasterReducer,
   resetAddLimitMaster,
   selectLimitMaster,

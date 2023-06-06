@@ -12,3 +12,4 @@ export { default as LoadingIndicator } from "./LoadingIndicator";
 export { default as AddLimitCard } from "./AddLimitCard";
 export { default as Master } from "./Master";
 export { default as Footnote } from "./Footnote";
+export { default as AccordionTable } from "./AccordionTable";

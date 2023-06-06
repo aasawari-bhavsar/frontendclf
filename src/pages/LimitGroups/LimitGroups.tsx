@@ -1,19 +1,15 @@
-import * as React from "react";
-import Accordion from "@mui/material/Accordion";
 import Box from "@mui/material/Box";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import Typography from "@mui/material/Typography";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Button from "@mui/material/Button";
-import { CardBody, TabPanel } from "../components";
-import Tab from "@mui/material/Tab";
 import Paper from "@mui/material/Paper";
+import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
-import { a11yProps } from "../utils";
-import { useAppDispatch, useDocumentTitle } from "../hooks";
-import { setHeader } from "../store";
-import { DataGrid, GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
+import Typography from "@mui/material/Typography";
+import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
+import * as React from "react";
+import { AccordionTable, CardBody, TabPanel } from "../../components";
+import { useAppDispatch, useDocumentTitle } from "../../hooks";
+import { setHeader } from "../../store";
+import { a11yProps } from "../../utils";
 
 export const columns: GridColDef[] = [
   {
@@ -139,45 +135,56 @@ const LimitGroups = () => {
         </Button>
       </Paper>
       <TabPanel key={0} value={selected} index={0}>
-        <Accordion
-          expanded={expanded === "panel1"}
-          onChange={handleChange("panel1")}
-          sx={{ my: 0.8, p: 1 }}
-        >
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            aria-controls="panel1bh-content"
-            id="panel1bh-header"
-          >
-            <Typography
-              sx={{
-                width: "43%",
-                flexShrink: 0,
-                fontSize: "1.1rem",
-                fontWeight: 425,
-              }}
-            >
-              Country and Sector Limits
-            </Typography>
-            <Typography sx={{ color: "text.secondary", fontWeight: 500 }}>
-              7 Limits
-            </Typography>
-          </AccordionSummary>
-          <AccordionDetails>
-            <DataGrid
-              sx={{
-                p: 2,
-                mt: 2,
-                "& .MuiDataGrid-footerContainer": {
-                  display: "none",
-                },
-              }}
-              rows={rows}
-              columns={columns}
-              rowSelection={false}
-            />
-          </AccordionDetails>
-        </Accordion>
+        <AccordionTable
+          title="Country and Sector Limit"
+          limits={7}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+        />
+        <AccordionTable
+          title="Client Limit"
+          limits={6}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+        />
+        <AccordionTable
+          title="Rating Limit"
+          limits={7}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+        />
+        <AccordionTable
+          title="Business Limit"
+          limits={7}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+        />
+        <AccordionTable
+          title="Product Limit"
+          limits={6}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+        />
+      </TabPanel>
+      <TabPanel key={1} value={selected} index={1}>
+        <AccordionTable
+          title="Limit Group 1"
+          limits={7}
+          expanded={expanded}
+          handleChange={handleChange}
+          columns={columns}
+          rows={rows}
+        />
       </TabPanel>
     </CardBody>
   );

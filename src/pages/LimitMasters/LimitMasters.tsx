@@ -2,7 +2,12 @@ import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import * as React from "react";
-import { CardBody, Master, LoadingIndicator, TabPanel } from "../../components";
+import {
+  CardBody,
+  LimitMaster,
+  LoadingIndicator,
+  TabPanel,
+} from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
@@ -116,7 +121,7 @@ export default function LimitMasters() {
       </Paper>
       {screens.map((screen, index) => (
         <TabPanel key={index} value={selectedTab} index={index}>
-          <Master
+          <LimitMaster
             title={screen.title}
             rows={screen.rows}
             columns={screen.columns}
