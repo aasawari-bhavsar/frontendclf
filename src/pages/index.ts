@@ -12,5 +12,5 @@ export {
   AddSubSector,
   LimitMasters,
 } from "./LimitMasters";
-export { default as DataMaster } from "./DataMaster";
+export { default as DataMaster } from "./DataMaster/DataMaster";
 export { default as SignIn } from "./SignIn";

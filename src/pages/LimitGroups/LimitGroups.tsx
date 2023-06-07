@@ -11,7 +11,7 @@ import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { setHeader } from "../../store";
 import { a11yProps } from "../../utils";
 
-export const columns: GridColDef[] = [
+const columns: GridColDef[] = [
   {
     field: "limitName",
     headerName: "Limit Name Description",
@@ -82,6 +82,7 @@ const LimitGroups = () => {
 
   const handleChange =
     (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+      console.log(event);
       setExpanded(isExpanded ? panel : false);
     };
 

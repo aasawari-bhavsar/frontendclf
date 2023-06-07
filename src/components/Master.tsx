@@ -21,7 +21,13 @@ const DataMasterComponent = (props: MasterProps) => {
         rows={rows}
         columns={columns}
         getRowId={(row) =>
-          idCol === "clCountryId" ? row?.clCountryId : row.id
+          idCol === "clCountryId"
+            ? row?.clCountryId
+            : idCol === "clProdid"
+            ? row?.clProdid
+            : idCol === "clClientId"
+            ? row?.clClientId
+            : row.id
         }
         initialState={{
           pagination: {

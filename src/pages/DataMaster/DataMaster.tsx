@@ -1,32 +1,21 @@
 import Paper from "@mui/material/Paper";
 import React from "react";
-import { CardBody, LoadingIndicator, Master, TabPanel } from "../components";
-import { useAppDispatch, useDocumentTitle } from "../hooks";
-import { setHeader, setLoading } from "../store";
-import { CountriesType } from "../types";
-import { getDataMaster } from "../services";
+import { CardBody, LoadingIndicator, Master, TabPanel } from "../../components";
+import { useAppDispatch, useDocumentTitle } from "../../hooks";
+import { getDataMaster } from "../../services";
+import { setHeader, setLoading } from "../../store";
+import { ClientType, CountriesType, ProductType } from "./types";
 
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
-import { a11yProps } from "../utils";
-import { GridColDef } from "@mui/x-data-grid";
-
-export const countriesColumns: GridColDef[] = [
-  { field: "clCountryName", headerName: "Country Name", width: 225 },
-  { field: "clCountryIsoCode", headerName: "ISO Code", width: 100 },
-  { field: "clCountryFCRating", headerName: "FC Rating", width: 100 },
-  { field: "clCountryLCRating", headerName: "LC Rating", width: 100 },
-  { field: "clSIRatingType", headerName: "SI Rating Type", width: 175 },
-  {
-    field: "clTransOrgRatingType",
-    headerName: "Trans Org Rating Type",
-    width: 175,
-  },
-];
+import { a11yProps } from "../../utils";
+import { clientColumns, countriesColumns, productColumns } from "./constants";
 
 const DataMaster = () => {
   const [selected, setSelected] = React.useState(0);
   const [countries, setCountries] = React.useState<CountriesType[]>([]);
+  const [clients, setClients] = React.useState<ClientType[]>([]);
+  const [products, setProducts] = React.useState<ProductType[]>([]);
 
   useDocumentTitle("Data Master");
 
@@ -50,27 +39,53 @@ const DataMaster = () => {
 
   const masters = [
     {
-      title: "Country",
+      title: "Countries",
       idCol: "clCountryId",
       columns: countriesColumns,
       rows: countries,
     },
     { title: "Sector", idCol: "id", columns: [], rows: [] },
-    { title: "Client", idCol: "id", columns: [], rows: [] },
-    { title: "Product", idCol: "id", columns: [], rows: [] },
+    {
+      title: "Client",
+      idCol: "clClientId",
+      columns: clientColumns,
+      rows: clients,
+    },
+    {
+      title: "Product",
+      idCol: "clProdid",
+      columns: productColumns,
+      rows: products,
+    },
   ];
 
   React.useEffect(() => {
     dispatch(setLoading({ isLoading: true }));
     getDataMaster("countries")
       .then((res) => {
-        // console.log(res.data);
         setCountries(res.data);
         dispatch(setLoading({ isLoading: false }));
       })
       .catch((err) => {
         console.log(err);
       });
+    getDataMaster("products")
+      .then((res) => {
+        setProducts(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    getDataMaster("clients")
+      .then((res) => {
+        setClients(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    dispatch(setLoading({ isLoading: false }));
   }, [dispatch]);
 
   return (
