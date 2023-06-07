@@ -51,14 +51,14 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
   const dispatch = useAppDispatch();
 
   const handleLimitTypeChange = (event: SelectChangeEvent<string>) => {
-    if ((event.target.value as string) === "1" && parseInt(limitValue) > 100) {
-      dispatch(setLimitValue({ limitValue: "100" }));
+    if ((event.target.value as string) === "1" && parseInt(limitValue) > 99) {
+      dispatch(setLimitValue({ limitValue: "99" }));
     }
     dispatch(setLimitType({ limitType: event.target.value as string }));
   };
 
   const handleLimitValueChange = (value: string) => {
-    if (limitType === "1" && parseInt(value) > 100) {
+    if (limitType === "1" && parseInt(value) > 99) {
       return;
     }
     dispatch(setLimitValue({ limitValue: value }));
