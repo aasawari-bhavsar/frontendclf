@@ -18,6 +18,7 @@ const CardBody = (props: CardBodyProps) => {
         borderRadius: 2,
         boxShadow: 1,
         borderColor: "grey.500",
+        minWidth: "75rem",
       }}
     >
       {children}

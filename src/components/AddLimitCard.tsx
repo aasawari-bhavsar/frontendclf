@@ -123,7 +123,7 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
             </FormControl>
             <TextField
               id="limit-value"
-              sx={{ mr: 2, minWidth: "22rem" }}
+              sx={{ minWidth: "22rem" }}
               label="Limit Value"
               variant="outlined"
               name="limit-value"
