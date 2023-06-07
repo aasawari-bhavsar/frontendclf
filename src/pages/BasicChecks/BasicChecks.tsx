@@ -26,7 +26,6 @@ export default function BasicChecks() {
     dispatch(setLoading({ isLoading: true }));
     getBasicChecksList(selectedDate)
       .then((res) => {
-        console.log(res);
         data = res.data;
         const stats = {
           totalAlert: data.totalAlert,

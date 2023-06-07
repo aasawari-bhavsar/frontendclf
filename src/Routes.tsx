@@ -5,7 +5,7 @@ import {
   AddCountry,
   AddEconomicGroup,
   AddProduct,
-  DataMaster,
+  DataMasters,
   AddSector,
   AddSubSector,
   BasicChecks,
@@ -43,7 +43,7 @@ const CLFRoutes = () => {
         <Route path="add-client" element={<AddClient />} />
 
         {/* Data Master Routes */}
-        <Route path="data-master" element={<DataMaster />} />
+        <Route path="data-master" element={<DataMasters />} />
 
         {/* 404 Page Route */}
         <Route path="*" element={<Error />} />

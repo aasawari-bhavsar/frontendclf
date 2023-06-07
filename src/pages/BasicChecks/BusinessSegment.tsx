@@ -47,7 +47,6 @@ const BusinessSegment = () => {
     getBasicCheck("businessSegment", selectedDate)
       .then((res) => {
         const data = res.data;
-        console.log(data);
         setAlertCount(data.alertCount);
         setBreachCount(data.breachCount);
         setSuccessCount(data.successCount);

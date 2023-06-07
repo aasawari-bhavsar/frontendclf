@@ -97,7 +97,6 @@ const BusinessSegment = () => {
           enqueueSnackbar(msg, { variant: "warning" });
         }
       } else {
-        console.log("error");
         dispatch(setLoading({ isLoading: false }));
         enqueueSnackbar("Error Adding Limit !", { variant: "error" });
       }

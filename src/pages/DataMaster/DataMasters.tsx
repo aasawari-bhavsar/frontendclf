@@ -1,17 +1,21 @@
 import Paper from "@mui/material/Paper";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
 import React from "react";
-import { CardBody, LoadingIndicator, Master, TabPanel } from "../../components";
+import {
+  CardBody,
+  DataMaster,
+  LoadingIndicator,
+  TabPanel,
+} from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { getDataMaster } from "../../services";
 import { setHeader, setLoading } from "../../store";
-import { ClientType, CountriesType, ProductType } from "./types";
-
-import Tab from "@mui/material/Tab";
-import Tabs from "@mui/material/Tabs";
 import { a11yProps } from "../../utils";
 import { clientColumns, countriesColumns, productColumns } from "./constants";
+import { ClientType, CountriesType, ProductType } from "./types";
 
-const DataMaster = () => {
+const DataMasters = () => {
   const [selected, setSelected] = React.useState(0);
   const [countries, setCountries] = React.useState<CountriesType[]>([]);
   const [clients, setClients] = React.useState<ClientType[]>([]);
@@ -109,7 +113,7 @@ const DataMaster = () => {
       </Paper>
       {masters.map((master, index) => (
         <TabPanel key={index} value={selected} index={index}>
-          <Master
+          <DataMaster
             idCol={master.idCol}
             rows={master.rows}
             columns={master.columns}
@@ -121,4 +125,4 @@ const DataMaster = () => {
   );
 };
 
-export default DataMaster;
+export default DataMasters;

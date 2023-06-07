@@ -1,1 +1,1 @@
-export { default as DataMaster } from "./DataMaster";
+export { default as DataMasters } from "./DataMasters";

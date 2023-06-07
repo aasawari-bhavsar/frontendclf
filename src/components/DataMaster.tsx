@@ -41,8 +41,6 @@ const DataMasterComponent = (props: MasterProps) => {
           toolbar: {
             showQuickFilter: true,
             quickFilterProps: { debounceMs: 500 },
-            // csvOptions: { disableToolbarButton: true },
-            // printOptions: { disableToolbarButton: true },
           },
         }}
       />
