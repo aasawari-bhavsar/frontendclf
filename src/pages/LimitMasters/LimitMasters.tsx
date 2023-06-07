@@ -26,8 +26,7 @@ export default function LimitMasters() {
   const dispatch = useAppDispatch();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    const name = event.target;
-    console.log(name);
+    event.preventDefault();
     dispatch(setSelectedTab({ selectedTab: newValue }));
   };
 

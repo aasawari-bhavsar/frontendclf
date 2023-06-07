@@ -26,8 +26,7 @@ const DataMasters = () => {
   const dispatch = useAppDispatch();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    const name = event.target;
-    console.log(name);
+    event.preventDefault();
     setSelected(newValue);
   };
 

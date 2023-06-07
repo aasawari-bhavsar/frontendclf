@@ -75,14 +75,13 @@ const LimitGroups = () => {
   const dispatch = useAppDispatch();
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
-    const name = event.target;
-    console.log(name);
+    event.preventDefault();
     setSelected(newValue);
   };
 
   const handleChange =
     (panel: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
-      console.log(event);
+      event.preventDefault();
       setExpanded(isExpanded ? panel : false);
     };
 
