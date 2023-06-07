@@ -49,6 +49,9 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
           "& .limit-master-row-active": {
             backgroundColor: "#E5F9DB",
           },
+          "& .limit-master-row-active:hover": {
+            backgroundColor: "#b5e48c",
+          },
         }}
         rows={rows}
         columns={columns}
@@ -58,9 +61,7 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
           },
         }}
         getRowClassName={(params) =>
-          `limit-master-row-${
-            params.row.isActive ? "active" : "inactive"
-          }`
+          `limit-master-row-${params.row.isActive ? "active" : "inactive"}`
         }
         pageSizeOptions={[5, 10]}
         rowSelection={false}
