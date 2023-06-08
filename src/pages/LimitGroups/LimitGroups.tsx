@@ -9,6 +9,7 @@ import * as React from "react";
 import { AccordionTable, CardBody, TabPanel } from "../../components";
 import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { setHeader } from "../../store";
+import { useNavigate } from "react-router-dom";
 import { a11yProps } from "../../utils";
 
 const columns: GridColDef[] = [
@@ -73,6 +74,7 @@ const LimitGroups = () => {
   const [expanded, setExpanded] = React.useState<string | false>(false);
 
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     event.preventDefault();
@@ -130,6 +132,7 @@ const LimitGroups = () => {
         <Button
           variant="outlined"
           sx={{ alignSelf: "flex-end", fontSize: "0.7rem", mb: 1, mr: 1.5 }}
+          onClick={() => navigate("/add-limit-group")}
         >
           + New Group
         </Button>

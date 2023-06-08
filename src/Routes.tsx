@@ -11,6 +11,7 @@ import {
   BasicChecks,
   BusinessSegmentCheck,
   Error,
+  AddLimitGroup,
   Home,
   LimitMasters,
   LimitGroups,
@@ -29,8 +30,9 @@ const CLFRoutes = () => {
           element={<BusinessSegmentCheck />}
         />
 
-        {/* Data Master Routes */}
+        {/* Limit Groups Routes */}
         <Route path="limit-groups" element={<LimitGroups />} />
+        <Route path="add-limit-group" element={<AddLimitGroup />} />
 
         {/* Limit Master Routes */}
         <Route path="limit-masters" element={<LimitMasters />} />

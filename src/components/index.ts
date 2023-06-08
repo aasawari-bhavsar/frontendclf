@@ -13,3 +13,4 @@ export { default as AddLimitCard } from "./AddLimitCard";
 export { default as DataMaster } from "./DataMaster";
 export { default as Footnote } from "./Footnote";
 export { default as AccordionTable } from "./AccordionTable";
+export { default as AddLimitGroupCard } from "./AddLimitGroupCard";
