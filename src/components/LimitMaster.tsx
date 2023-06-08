@@ -16,6 +16,7 @@ type LimitMasterProps = {
 const LimitMasterComponent = (props: LimitMasterProps) => {
   const { title, rows, columns, addMasterRoute } = props;
   const navigate = useNavigate();
+  console.log(rows);
   return (
     <Box>
       <Stack
@@ -48,6 +49,9 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
           "& .limit-master-row-active": {
             backgroundColor: "#E5F9DB",
           },
+          "& .limit-master-row-active:hover": {
+            backgroundColor: "#b5e48c",
+          },
         }}
         rows={rows}
         columns={columns}
@@ -57,9 +61,7 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
           },
         }}
         getRowClassName={(params) =>
-          `limit-master-row-${
-            params.row.isActive === 1 ? "active" : "inactive"
-          }`
+          `limit-master-row-${params.row.isActive ? "active" : "inactive"}`
         }
         pageSizeOptions={[5, 10]}
         rowSelection={false}

@@ -30,6 +30,7 @@ const LimitCard = (props: LimitCardProps) => {
     <Card
       variant="outlined"
       sx={{
+        minWidth: "50rem",
         borderRadius: 2,
         borderBottomLeftRadius: active ? 0 : null,
         borderBottomRightRadius: active ? 0 : null,

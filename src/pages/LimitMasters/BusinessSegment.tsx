@@ -81,7 +81,7 @@ const BusinessSegment = () => {
           navigate("/limit-masters");
           dispatch(resetAddLimitMaster());
         } else if (actionCode === 406) {
-          let msg = "Base Limit For ";
+          let msg = "Permanent Limit For ";
           const busSegObj = businessSegments.filter(
             (seg) => seg.clBusSegId === parseInt(businessSegment)
           );
@@ -89,7 +89,7 @@ const BusinessSegment = () => {
           enqueueSnackbar(msg, { variant: "warning" });
         } else {
           let msg = "";
-          msg += baseLimit ? "Base Limit For " : "Temp Limit For ";
+          msg += baseLimit ? "Permanent Limit For " : "Temp Limit For ";
           const busSegObj = businessSegments.filter(
             (seg) => seg.clBusSegId === parseInt(businessSegment)
           );
