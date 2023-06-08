@@ -1,7 +1,6 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
-import dayjs from "dayjs";
 
 type DataMasterState = {
   selectedMaster: number;
