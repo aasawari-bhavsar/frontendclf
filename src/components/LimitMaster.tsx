@@ -49,6 +49,9 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
           "& .limit-master-row-active": {
             backgroundColor: "#E5F9DB",
           },
+          "& .limit-master-row-active:hover": {
+            backgroundColor: "#b5e48c",
+          },
         }}
         rows={rows}
         columns={columns}
