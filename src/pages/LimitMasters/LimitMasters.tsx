@@ -13,6 +13,7 @@ import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
 import { businessSegmentColumns } from "./constants";
 import { ResponseType } from "./types";
+import { useSnackbar } from "notistack";
 
 const a11yProps = (index: number) => {
   return {
@@ -30,6 +31,7 @@ export default function LimitMasters() {
 
   useDocumentTitle("Limit Masters");
   const dispatch = useAppDispatch();
+  const { enqueueSnackbar } = useSnackbar();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     const name = event.target;
@@ -84,17 +86,23 @@ export default function LimitMasters() {
 
   React.useEffect(() => {
     dispatch(setLoading({ isLoading: true }));
-    getLimitMasterDetails("segmentLimit").then((res) => {
-      const data = res.data.map((element: any, index: number) => {
-        return {
-          ...element,
-          id: index,
-        };
+    getLimitMasterDetails("segmentLimit")
+      .then((res) => {
+        const data = res.data.map((element: any, index: number) => {
+          return {
+            ...element,
+            id: index,
+          };
+        });
+        setBusinessSegmentRows(data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+        enqueueSnackbar("Error Fetching Data !", { variant: "error" });
+        dispatch(setLoading({ isLoading: false }));
       });
-      setBusinessSegmentRows(data);
-      dispatch(setLoading({ isLoading: false }));
-    });
-  }, [dispatch]);
+  }, [dispatch, enqueueSnackbar]);
 
   React.useEffect(() => {
     const navData = {

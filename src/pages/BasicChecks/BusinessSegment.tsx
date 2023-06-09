@@ -14,6 +14,7 @@ import { getBasicCheck, getBasicChecksList } from "../../services";
 import { setHeader, setLoading, setStats } from "../../store";
 import { businessSegmentcolumns } from "./constants";
 import { CheckDataType } from "./types";
+import { useSnackbar } from "notistack";
 
 const BusinessSegment = () => {
   useDocumentTitle("Business Segment Limit");
@@ -24,6 +25,7 @@ const BusinessSegment = () => {
   const [records, setRecords] = React.useState([]);
 
   const dispatch = useAppDispatch();
+  const { enqueueSnackbar } = useSnackbar();
 
   const { selectedDate } = useAppSelector((state) => state.basicCheck);
 
@@ -43,6 +45,7 @@ const BusinessSegment = () => {
       })
       .catch((err) => {
         console.log(err);
+        enqueueSnackbar("Error Fetching Stats !", { variant: "error" });
       });
     getBasicCheck("businessSegment", selectedDate)
       .then((res) => {
@@ -62,9 +65,10 @@ const BusinessSegment = () => {
       })
       .catch((err) => {
         console.log(err);
+        enqueueSnackbar("Error Fetching Data !", { variant: "error" });
         dispatch(setLoading({ isLoading: false }));
       });
-  }, [selectedDate, dispatch]);
+  }, [selectedDate, dispatch, enqueueSnackbar]);
 
   React.useEffect(() => {
     const navData = {

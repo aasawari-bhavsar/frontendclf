@@ -5,7 +5,6 @@ import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import Groups3OutlinedIcon from "@mui/icons-material/Groups3Outlined";
 import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import MediationIcon from "@mui/icons-material/Mediation";
-import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import SignalCellularAltIcon from "@mui/icons-material/SignalCellularAlt";
 import Box from "@mui/material/Box";
 import {
@@ -13,6 +12,7 @@ import {
   GridRenderCellParams,
   GridValueGetterParams,
 } from "@mui/x-data-grid";
+import { BreachActions } from "../../components";
 import { convertToMillion } from "../../utils";
 
 export const limits = [
@@ -178,7 +178,7 @@ export const businessSegmentcolumns: GridColDef[] = [
     align: "center",
     renderCell: (params: GridRenderCellParams) => {
       const node =
-        params.row.limitUtilization > 100 ? <MoreHorizIcon /> : <Box></Box>;
+        params.row.limitUtilization > 100 ? <BreachActions /> : <Box></Box>;
       return node;
     },
   },

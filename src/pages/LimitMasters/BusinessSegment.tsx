@@ -72,12 +72,14 @@ const BusinessSegment = () => {
       isTempLimit: !baseLimit ? 1 : 0,
     };
 
-    addBusinessSegment(payload).then((res) => {
-      if (res.status === 200) {
+    addBusinessSegment(payload)
+      .then((res) => {
         const actionCode = parseInt(res.data.result.statusCode);
         dispatch(setLoading({ isLoading: false }));
         if (actionCode === 201) {
-          enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
+          enqueueSnackbar("Rule Added Successfully !", {
+            variant: "success",
+          });
           navigate("/limit-masters");
           dispatch(resetAddLimitMaster());
         } else if (actionCode === 406) {
@@ -96,12 +98,11 @@ const BusinessSegment = () => {
           msg += busSegObj[0].clBusSegName + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
         }
-      } else {
-        console.log("error");
+      })
+      .catch(() => {
         dispatch(setLoading({ isLoading: false }));
         enqueueSnackbar("Error Adding Limit !", { variant: "error" });
-      }
-    });
+      });
   };
 
   React.useEffect(() => {

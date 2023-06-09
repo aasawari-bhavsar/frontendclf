@@ -11,6 +11,7 @@ import { getBasicChecksList } from "../../services";
 import { setHeader, setLoading, setStats } from "../../store";
 import { initialState } from "./constants";
 import { CheckDataType } from "./types";
+import { useSnackbar } from "notistack";
 
 export default function BasicChecks() {
   const { selectedDate } = useAppSelector((state) => state.basicCheck);
@@ -18,6 +19,7 @@ export default function BasicChecks() {
   useDocumentTitle("Basic Checks");
 
   const dispatch = useAppDispatch();
+  const { enqueueSnackbar } = useSnackbar();
 
   const [listData, setListData] = React.useState<CheckDataType>(initialState);
 
@@ -40,9 +42,10 @@ export default function BasicChecks() {
       })
       .catch((err) => {
         console.log(err);
+        enqueueSnackbar("Error Fetching Data !", { variant: "error" });
         dispatch(setLoading({ isLoading: false }));
       });
-  }, [selectedDate, dispatch]);
+  }, [selectedDate, dispatch, enqueueSnackbar]);
 
   React.useEffect(() => {
     const navData = {
