@@ -83,9 +83,9 @@ const BusinessSegment = () => {
         } else if (actionCode === 406) {
           let msg = "Permanent Limit For ";
           const busSegObj = businessSegments.filter(
-            (seg) => seg.clBusSegId === parseInt(businessSegment)
+            (seg) => seg.id === parseInt(businessSegment)
           );
-          msg += busSegObj[0].clBusSegName + " Does Not Exist !";
+          msg += busSegObj[0].name + " Does Not Exist !";
           enqueueSnackbar(msg, { variant: "warning" });
         } else {
           let msg = "";
@@ -93,7 +93,7 @@ const BusinessSegment = () => {
           const busSegObj = businessSegments.filter(
             (seg) => seg.clBusSegId === parseInt(businessSegment)
           );
-          msg += busSegObj[0].clBusSegName + " Already Exists !";
+          msg += busSegObj[0].name + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
         }
       } else {
@@ -147,11 +147,8 @@ const BusinessSegment = () => {
             required
           >
             {businessSegments.map((businessSegment) => (
-              <MenuItem
-                key={businessSegment.clBusSegId}
-                value={businessSegment.clBusSegId}
-              >
-                {businessSegment.clBusSegName}
+              <MenuItem key={businessSegment.id} value={businessSegment.id}>
+                {businessSegment.name}
               </MenuItem>
             ))}
           </Select>

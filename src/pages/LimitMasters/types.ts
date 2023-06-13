@@ -16,18 +16,29 @@ type ResponseType = {
 };
 
 type LimitNamesData = {
-  ClLimitId: number;
-  ClLimitName: string;
+  clLimitId: number;
+  clLimitName: string;
+  clLimitCode?: string;
+  clLimitDesc?: string;
+  clLimitGrpId?: number;
+  clLimitIsActive?: boolean;
+  clLimitLongTermValue?: string;
+  clLimitObligorNetWorthFlg?: boolean;
+  clLimitOnAllocatedFlg?: boolean;
+  clLimitOnIDBNetworthFlg?: boolean;
+  clLimitOnTotalExposureFlg?: boolean;
+  clLimitOnTotalProjectCostFlg?: boolean;
+  clLimitShortTermValue?: string;
+  clLimitTotalEquityExposureFlg?: boolean;
+  clLimitTotalExpandedAssetsFlg?: boolean;
 };
 
 type BusinessSegments = {
-  clBusSegId: number;
-  clBusSegName: string;
-  clBusSegCode: string;
   clBusSegDesc: string;
-  cl_Client: any[];
-  cl_SegmentDateWiseEC: any[];
-  cl_SegmentLimit: any[];
+  clBusSegId: number;
+  code: string;
+  id: number;
+  name: string;
 };
 
 type Countries = {

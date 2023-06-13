@@ -74,12 +74,12 @@ const Client = () => {
 
   React.useEffect(() => {
     const limitNames: LimitNamesData[] = [
-      { ClLimitId: 1, ClLimitName: "5.1.1 EC Country Limit" },
-      { ClLimitId: 2, ClLimitName: "5.1.2 Long-term Risk Country Limit" },
-      { ClLimitId: 3, ClLimitName: "5.1.3 Nominal Country Limit" },
-      { ClLimitId: 4, ClLimitName: "5.1.4 EC Sector Limit" },
-      { ClLimitId: 5, ClLimitName: "5.1.5 EC Sub-Sector Limit" },
-      { ClLimitId: 6, ClLimitName: "5.1.6 Country/Sector EC Limit" },
+      { clLimitId: 1, clLimitName: "5.1.1 EC Country Limit" },
+      { clLimitId: 2, clLimitName: "5.1.2 Long-term Risk Country Limit" },
+      { clLimitId: 3, clLimitName: "5.1.3 Nominal Country Limit" },
+      { clLimitId: 4, clLimitName: "5.1.4 EC Sector Limit" },
+      { clLimitId: 5, clLimitName: "5.1.5 EC Sub-Sector Limit" },
+      { clLimitId: 6, clLimitName: "5.1.6 Country/Sector EC Limit" },
     ];
     dispatch(setLimitNames({ limitNames: limitNames }));
     const ecoGroups: EconomicGroupType[] = [
