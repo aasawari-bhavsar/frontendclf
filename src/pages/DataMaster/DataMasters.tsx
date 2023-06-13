@@ -43,20 +43,17 @@ const DataMasters = () => {
   const masters = [
     {
       title: "Countries",
-      idCol: "clCountryId",
       columns: countriesColumns,
       rows: countries,
     },
-    { title: "Sector", idCol: "id", columns: [], rows: [] },
+    { title: "Sector", columns: [], rows: [] },
     {
       title: "Client",
-      idCol: "clClientId",
       columns: clientColumns,
       rows: clients,
     },
     {
       title: "Product",
-      idCol: "clProdid",
       columns: productColumns,
       rows: products,
     },
@@ -112,11 +109,7 @@ const DataMasters = () => {
       </Paper>
       {masters.map((master, index) => (
         <TabPanel key={index} value={selected} index={index}>
-          <DataMaster
-            idCol={master.idCol}
-            rows={master.rows}
-            columns={master.columns}
-          />
+          <DataMaster rows={master.rows} columns={master.columns} />
         </TabPanel>
       ))}
       <LoadingIndicator />

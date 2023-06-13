@@ -1,25 +1,54 @@
-import { GridColDef } from "@mui/x-data-grid";
+import { GridColDef, GridValueGetterParams } from "@mui/x-data-grid";
 
 export const countriesColumns: GridColDef[] = [
-  { field: "clCountryName", headerName: "Country Name", width: 225 },
-  { field: "clCountryIsoCode", headerName: "ISO Code", width: 100 },
+  { field: "name", headerName: "Country Name", width: 225 },
+  { field: "code", headerName: "ISO Code", width: 100 },
   { field: "clCountryFCRating", headerName: "FC Rating", width: 100 },
   { field: "clCountryLCRating", headerName: "LC Rating", width: 100 },
-  { field: "clSIRatingType", headerName: "SI Rating Type", width: 175 },
+  {
+    field: "clSIRatingType",
+    headerName: "SI Rating Type",
+    width: 215,
+    valueGetter: (params: GridValueGetterParams) =>
+      params.row.clSIRatingType.clSIRatingTypeName,
+  },
   {
     field: "clTransOrgRatingType",
     headerName: "Trans Org Rating Type",
     width: 175,
+    valueGetter: (params: GridValueGetterParams) =>
+      params.row.clTransOrgRatingType.clTransOrgRatingTypeName,
   },
 ];
 
 export const clientColumns: GridColDef[] = [
-  { field: "clClientName", headerName: "Client Name", width: 225 },
-  { field: "clRating", headerName: "Rating", width: 80 },
-  { field: "clEcoGrp", headerName: "Economic Group", width: 125 },
-  { field: "clSec", headerName: "Sector Name", width: 125 },
-  { field: "clSubSec", headerName: "Sub Sector Name", width: 150 },
-  { field: "clCountry", headerName: "Country", width: 125 },
+  { field: "name", headerName: "Client Name", width: 250 },
+  { field: "clRating", headerName: "Rating", width: 100 },
+  {
+    field: "clEcoGroup",
+    headerName: "Economic Group",
+    width: 200,
+    valueGetter: (params: GridValueGetterParams) => params.row.clEcoGroup.name,
+  },
+  {
+    field: "clSector",
+    headerName: "Sector Name",
+    width: 175,
+    valueGetter: (params: GridValueGetterParams) => params.row.clSector.name,
+  },
+  {
+    field: "clSubSector",
+    headerName: "Sub Sector Name",
+    width: 175,
+    valueGetter: (params: GridValueGetterParams) =>
+      params.row.clSubSector.clSubSecName,
+  },
+  {
+    field: "clCountry",
+    headerName: "Country",
+    width: 150,
+    valueGetter: (params: GridValueGetterParams) => params.row.clCountry.name,
+  },
 ];
 
 export const productColumns: GridColDef[] = [

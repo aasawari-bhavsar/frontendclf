@@ -3,13 +3,12 @@ import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
 import * as React from "react";
 
 type MasterProps = {
-  idCol: string;
   rows: any[];
   columns: GridColDef[];
 };
 
 const DataMasterComponent = (props: MasterProps) => {
-  const { idCol, rows, columns } = props;
+  const { rows, columns } = props;
 
   return (
     <Box>
@@ -20,15 +19,6 @@ const DataMasterComponent = (props: MasterProps) => {
         sx={{ p: 2, mt: 2 }}
         rows={rows}
         columns={columns}
-        getRowId={(row) =>
-          idCol === "clCountryId"
-            ? row?.clCountryId
-            : idCol === "clProdid"
-            ? row?.clProdid
-            : idCol === "clClientId"
-            ? row?.clClientId
-            : row.id
-        }
         initialState={{
           pagination: {
             paginationModel: { page: 0, pageSize: 10 },

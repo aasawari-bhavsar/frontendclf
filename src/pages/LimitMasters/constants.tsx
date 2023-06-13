@@ -17,7 +17,7 @@ export const businessSegmentColumns: GridColDef[] = [
         ? "USD " + convertToMillion(params.row.limitValue) + "M"
         : params.row.limitValue,
   },
-  { field: "segmentName", headerName: "Business Segment", width: 200 },
+  { field: "dataMasterName", headerName: "Business Segment", width: 200 },
   {
     field: "effectiveFromDate",
     headerName: "Effective From",
@@ -46,5 +46,5 @@ export const businessSegmentColumns: GridColDef[] = [
     },
     width: 140,
   },
-  { field: "businessSegmentSpecificRule", headerName: "Rule" },
+  { field: "limitSpecificRule", headerName: "Rule" },
 ];
