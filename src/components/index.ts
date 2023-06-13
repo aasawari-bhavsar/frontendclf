@@ -12,3 +12,4 @@ export { default as LoadingIndicator } from "./LoadingIndicator";
 export { default as AddLimitCard } from "./AddLimitCard";
 export { default as Footnote } from "./Footnote";
 export { default as BreachActions } from "./BreachActions";
+export { default as ApprovalActions } from "./ApprovalActions";
