@@ -57,3 +57,15 @@ export const productColumns: GridColDef[] = [
   { field: "clProdCode", headerName: "Product Code", width: 175 },
   { field: "clProdCategory", headerName: "Product Category", width: 175 },
 ];
+
+export const sectorColumns: GridColDef[] = [
+  { field: "name", headerName: "Sector Name", width: 300 },
+  { field: "code", headerName: "Sector Code", width: 200 },
+  {
+    field: "clEcoGrpType",
+    headerName: "Economic Group Type",
+    width: 275,
+    valueGetter: (params: GridValueGetterParams) =>
+      params.row.clEcoGrpType.clEcoGrpTypeName,
+  },
+];

@@ -1,18 +1,18 @@
 type ResponseType = {
   id?: number;
-  limitTypeId: number;
-  limitName: string;
-  limitTypeParameter: number;
-  limitValue: number;
-  businessSegment: number;
-  segmentName: string;
+  dataMasterId: string;
+  dataMasterName: string;
   effectiveFromDate: string;
-  effectiveTillDate?: string;
-  businessSegmentSpecificRule?: string;
-  userId: number;
+  effectiveTillDate: string;
   isActive: boolean;
   isBaseLimit: boolean;
   isTempLimit: boolean;
+  limitName: string;
+  limitSpecificRule?: string;
+  limitTypeId: number;
+  limitTypeParameter: number;
+  limitValue: number;
+  userId: number;
 };
 
 type LimitNamesData = {
@@ -42,13 +42,27 @@ type BusinessSegments = {
 };
 
 type Countries = {
+  id: number;
   clCountryId: number;
-  clCountryName: string;
+  name: string;
+  code: string;
+  clCountryFCRating: string;
+  clCountryLCRating: string;
+  clSIRatingTypeId: number;
+  clTransOrgRatingTypeId: number;
+  clSIRatingType: {
+    clSIRatingTypeId: number;
+    clSIRatingTypeName: string;
+  };
+  clTransOrgRatingType: {
+    clTransOrgRatingTypeId: number;
+    clTransOrgRatingTypeName: string;
+  };
 };
 
 type SIRating = {
-  ClSIRatingTypeId: number;
-  ClSIRatingTypeName: string;
+  clSIRatingTypeId: number;
+  clSIRatingTypeName: string;
 };
 
 type SectorType = {

@@ -12,12 +12,18 @@ import { useAppDispatch, useDocumentTitle } from "../../hooks";
 import { getDataMaster } from "../../services";
 import { setHeader, setLoading } from "../../store";
 import { a11yProps } from "../../utils";
-import { clientColumns, countriesColumns, productColumns } from "./constants";
-import { ClientType, CountriesType, ProductType } from "./types";
+import {
+  clientColumns,
+  countriesColumns,
+  productColumns,
+  sectorColumns,
+} from "./constants";
+import { ClientType, CountriesType, ProductType, SectorType } from "./types";
 
 const DataMasters = () => {
   const [selected, setSelected] = React.useState(0);
   const [countries, setCountries] = React.useState<CountriesType[]>([]);
+  const [sectors, setSectors] = React.useState<SectorType[]>([]);
   const [clients, setClients] = React.useState<ClientType[]>([]);
   const [products, setProducts] = React.useState<ProductType[]>([]);
 
@@ -46,7 +52,7 @@ const DataMasters = () => {
       columns: countriesColumns,
       rows: countries,
     },
-    { title: "Sector", columns: [], rows: [] },
+    { title: "Sector", columns: sectorColumns, rows: sectors },
     {
       title: "Client",
       columns: clientColumns,
@@ -64,6 +70,14 @@ const DataMasters = () => {
     getDataMaster("countries")
       .then((res) => {
         setCountries(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    getDataMaster("sectors")
+      .then((res) => {
+        setSectors(res.data);
         dispatch(setLoading({ isLoading: false }));
       })
       .catch((err) => {

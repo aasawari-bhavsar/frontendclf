@@ -55,8 +55,6 @@ const LimitMasterComponent = (props: LimitMasterProps) => {
         }}
         rows={rows}
         columns={columns}
-        disableColumnSelector
-        disableDensitySelector
         initialState={{
           pagination: {
             paginationModel: { page: 0, pageSize: 10 },

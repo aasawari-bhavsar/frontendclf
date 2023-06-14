@@ -16,7 +16,8 @@ import {
   setLimitNames,
   setLoading,
 } from "../../store";
-import { Countries, LimitNamesData, SIRating } from "./types";
+import { Countries, SIRating } from "./types";
+import { getlimitTypes, getDataMaster, getSiRatings } from "../../services";
 
 const Country = () => {
   const [country, setCountry] = React.useState<string>("");
@@ -60,40 +61,26 @@ const Country = () => {
   }, [dispatch]);
 
   React.useEffect(() => {
-    const limitNames: LimitNamesData[] = [
-      { clLimitId: 1, clLimitName: "5.1.1 EC Country Limit" },
-      { clLimitId: 2, clLimitName: "5.1.2 Long-term Risk Country Limit" },
-      { clLimitId: 3, clLimitName: "5.1.3 Nominal Country Limit" },
-      { clLimitId: 4, clLimitName: "5.1.4 EC Sector Limit" },
-      { clLimitId: 5, clLimitName: "5.1.5 EC Sub-Sector Limit" },
-      { clLimitId: 6, clLimitName: "5.1.6 Country/Sector EC Limit" },
-    ];
-    dispatch(setLimitNames({ limitNames: limitNames }));
-
-    const siratings: SIRating[] = [
-      { ClSIRatingTypeId: 1, ClSIRatingTypeName: "Low rated S&I countries" },
-      {
-        ClSIRatingTypeId: 2,
-        ClSIRatingTypeName: "Non low rated S&I countries",
-      },
-      { ClSIRatingTypeId: 3, ClSIRatingTypeName: "Others" },
-    ];
-    setSiRatings(siratings);
-
-    const countries: Countries[] = [
-      { clCountryId: 0, clCountryName: "All" },
-      { clCountryId: 1, clCountryName: "Brazil" },
-      { clCountryId: 2, clCountryName: "Argentina" },
-      { clCountryId: 3, clCountryName: "Colombia" },
-      { clCountryId: 4, clCountryName: "Mexico" },
-      { clCountryId: 5, clCountryName: "Albania" },
-      { clCountryId: 6, clCountryName: "Australia" },
-      { clCountryId: 7, clCountryName: "Austria" },
-      { clCountryId: 8, clCountryName: "Azerbaijan" },
-      { clCountryId: 9, clCountryName: "Bahamas" },
-      { clCountryId: 10, clCountryName: "Bahrain" },
-    ];
-    setCountries(countries);
+    dispatch(setLoading({ isLoading: true }));
+    getlimitTypes(1).then((res) =>
+      dispatch(setLimitNames({ limitNames: res.data }))
+    );
+    getDataMaster("countries")
+      .then((res) => {
+        setCountries(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    getSiRatings()
+      .then((res) => {
+        setSiRatings(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }, [dispatch]);
 
   return (
@@ -112,12 +99,22 @@ const Country = () => {
               minWidth: "22rem",
               maxWidth: "22rem",
               mr: 2,
+              "& .MuiSelect-iconOutlined": {
+                display: country ? "none" : "",
+              },
             }}
-            required
+            endAdornment={
+              <IconButton
+                sx={{ display: country ? "" : "none" }}
+                onClick={() => setCountry("")}
+              >
+                <ClearIcon />
+              </IconButton>
+            }
           >
             {countries.map((country) => (
-              <MenuItem key={country.clCountryId} value={country.clCountryName}>
-                {country.clCountryName}
+              <MenuItem key={country.id} value={country.name}>
+                {country.name}
               </MenuItem>
             ))}
           </Select>
@@ -150,10 +147,10 @@ const Country = () => {
           >
             {siRatings.map((siRating) => (
               <MenuItem
-                key={siRating.ClSIRatingTypeId}
-                value={siRating.ClSIRatingTypeId}
+                key={siRating.clSIRatingTypeId}
+                value={siRating.clSIRatingTypeId}
               >
-                {siRating.ClSIRatingTypeName}
+                {siRating.clSIRatingTypeName}
               </MenuItem>
             ))}
           </Select>

@@ -11,13 +11,13 @@ import {
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
-import { businessSegmentColumns } from "./constants";
+import { businessSegmentColumns, countryColumns } from "./constants";
 import { ResponseType } from "./types";
 import { a11yProps } from "../../utils";
 
 export default function LimitMasters() {
   const { selectedTab } = useAppSelector((state) => state.limitMaster);
-
+  const [countryRows, setCountryRows] = React.useState<ResponseType[]>([]);
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
     ResponseType[]
   >([]);
@@ -31,12 +31,12 @@ export default function LimitMasters() {
   };
 
   const screens = [
-    // {
-    //   title: "Countries",
-    //   rows: businessSegmentRows,
-    //   columns: [],
-    //   addMasterRoute: "/add-country",
-    // },
+    {
+      title: "Countries",
+      rows: countryRows,
+      columns: countryColumns,
+      addMasterRoute: "/add-country",
+    },
     // {
     //   title: "Sector",
     //   rows: businessSegmentRows,
@@ -85,6 +85,16 @@ export default function LimitMasters() {
         };
       });
       setBusinessSegmentRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
+    getLimitMasterDetails("countryLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+      setCountryRows(data);
       dispatch(setLoading({ isLoading: false }));
     });
   }, [dispatch]);

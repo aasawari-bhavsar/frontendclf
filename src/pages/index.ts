@@ -1,4 +1,4 @@
-export { BasicChecks, BusinessSegmentCheck } from "./BasicChecks";
+export { BasicChecks, BusinessSegmentCheck, CountryCheck } from "./BasicChecks";
 export { default as Error } from "./Error";
 export { default as Home } from "./Home";
 export { LimitGroups, AddLimitGroup } from "./LimitGroups";

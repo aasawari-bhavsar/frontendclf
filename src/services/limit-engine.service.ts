@@ -37,6 +37,18 @@ export const getLimitMasterDetails = (type: string) => {
   });
 };
 
+export const getSiRatings = () => {
+  const url = LIMIT_ENGINE_URL + "/api/siratings";
+
+  return axios.get(url, {
+    headers: {
+      "Content-Type": "application/json",
+      "Ocp-Apim-Subscription-Key": "d399c673a5ef4cdba4f35b7ec42a5f5a",
+      "Ocp-Apim-Trace": "True",
+    },
+  });
+};
+
 export type BusinessSegmentPayload = {
   limitTypeId: number;
   limitTypeParameter: number;

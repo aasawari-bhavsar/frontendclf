@@ -8,7 +8,7 @@ import { DataMaster } from "..";
 test("Renders DataMaster Component with Table", async () => {
   // Setup
   const dummyColumns: GridColDef[] = [];
-  render(<DataMaster idCol="id" rows={[]} columns={dummyColumns} />);
+  render(<DataMaster rows={[]} columns={dummyColumns} />);
 
   // Pre Expecations
   expect(screen.getByRole("grid")).toBeInTheDocument();
