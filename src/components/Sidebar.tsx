@@ -161,6 +161,7 @@ const Sidebar = () => {
             icon={<ReportProblemOutlinedIcon />}
           />
         </List>
+        <Divider />
         <List>
           <MenuItemHeader open={isOpen} title="COMMUNICATIONS" />
           <MenuItem

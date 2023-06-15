@@ -16,7 +16,7 @@ type LimitMasterProps = {
 const LimitMasterComponent = (props: LimitMasterProps) => {
   const { title, rows, columns, addMasterRoute } = props;
   const navigate = useNavigate();
-  console.log(rows);
+
   return (
     <Box>
       <Stack

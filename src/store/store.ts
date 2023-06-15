@@ -4,6 +4,7 @@ import {
   loaderReducer,
   basicCheckReducer,
   limitMasterReducer,
+  dataMasterReducer,
 } from "./features";
 // ...
 
@@ -13,6 +14,7 @@ export const store = configureStore({
     loader: loaderReducer,
     basicCheck: basicCheckReducer,
     limitMaster: limitMasterReducer,
+    dataMaster: dataMasterReducer,
   },
 });
 

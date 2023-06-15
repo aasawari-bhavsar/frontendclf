@@ -11,19 +11,13 @@ import {
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
-import { businessSegmentColumns } from "./constants";
+import { businessSegmentColumns, countryColumns } from "./constants";
 import { ResponseType } from "./types";
-
-const a11yProps = (index: number) => {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-};
+import { a11yProps } from "../../utils";
 
 export default function LimitMasters() {
   const { selectedTab } = useAppSelector((state) => state.limitMaster);
-
+  const [countryRows, setCountryRows] = React.useState<ResponseType[]>([]);
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
     ResponseType[]
   >([]);
@@ -32,18 +26,17 @@ export default function LimitMasters() {
   const dispatch = useAppDispatch();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    const name = event.target;
-    console.log(name);
+    event.preventDefault();
     dispatch(setSelectedTab({ selectedTab: newValue }));
   };
 
   const screens = [
-    // {
-    //   title: "Countries",
-    //   rows: businessSegmentRows,
-    //   columns: [],
-    //   addMasterRoute: "/add-country",
-    // },
+    {
+      title: "Countries",
+      rows: countryRows,
+      columns: countryColumns,
+      addMasterRoute: "/add-country",
+    },
     // {
     //   title: "Sector",
     //   rows: businessSegmentRows,
@@ -83,17 +76,27 @@ export default function LimitMasters() {
   ];
 
   React.useEffect(() => {
-    // dispatch(setLoading({ isLoading: true }));
-    // getLimitMasterDetails("segmentLimit").then((res) => {
-    //   const data = res.data.map((element: any, index: number) => {
-    //     return {
-    //       ...element,
-    //       id: index,
-    //     };
-    //   });
-    //   setBusinessSegmentRows(data);
-    //   dispatch(setLoading({ isLoading: false }));
-    // });
+    dispatch(setLoading({ isLoading: true }));
+    getLimitMasterDetails("segmentLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+      setBusinessSegmentRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
+    getLimitMasterDetails("countryLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+      setCountryRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
   }, [dispatch]);
 
   React.useEffect(() => {
@@ -114,7 +117,6 @@ export default function LimitMasters() {
           onChange={handleChange}
           variant="scrollable"
           scrollButtons="auto"
-          aria-label="scrollable auto tabs example"
         >
           {screens.map((screen, index) => (
             <Tab

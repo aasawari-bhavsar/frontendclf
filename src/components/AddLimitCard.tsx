@@ -1,4 +1,5 @@
-import { Box, Button } from "@mui/material";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -95,10 +96,10 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
               >
                 {limitNames.map((limitName) => (
                   <MenuItem
-                    key={limitName.ClLimitId}
-                    value={limitName.ClLimitId}
+                    key={limitName.clLimitId}
+                    value={limitName.clLimitId}
                   >
-                    {limitName.ClLimitName}
+                    {limitName.clLimitName}
                   </MenuItem>
                 ))}
               </Select>
@@ -117,8 +118,12 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                 sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
                 required
               >
-                <MenuItem value="0">Absolute</MenuItem>
-                <MenuItem value="1">Percentage</MenuItem>
+                <MenuItem key={0} value="0">
+                  Absolute
+                </MenuItem>
+                <MenuItem key={1} value="1">
+                  Percentage
+                </MenuItem>
               </Select>
             </FormControl>
             <TextField
