@@ -1,1 +1,1 @@
-export { convertToMillion } from "./common";
+export { convertToMillion, a11yProps } from "./common";

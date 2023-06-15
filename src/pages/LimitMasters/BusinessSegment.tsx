@@ -8,11 +8,7 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
-import {
-  addBusinessSegment,
-  getDataMaster,
-  getlimitTypes,
-} from "../../services";
+import { addLimitMaster, getDataMaster, getlimitTypes } from "../../services";
 import {
   setHeader,
   setLimitNames,
@@ -59,22 +55,22 @@ const BusinessSegment = () => {
       limitTypeId: parseInt(limitName),
       limitTypeParameter: parseInt(limitType),
       limitValue: parseInt(limitValue),
-      businessSegment: parseInt(businessSegment),
+      dataMasterId: parseInt(businessSegment),
       EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
       EffectiveTillDate: endDateDisabled
         ? null
         : dayjs(endDate).format("YYYY-MM-DD"),
-      businessSegmentSpecificRule: null,
+      limitSpecificRule: null,
       userId: 1,
       isActive: isActive ? 1 : 0,
       isBaseLimit: baseLimit ? 1 : 0,
       isTempLimit: !baseLimit ? 1 : 0,
     };
 
-    addBusinessSegment(payload).then((res) => {
+    addLimitMaster("segmentLimit", payload).then((res) => {
       if (res.status === 200) {
-        const actionCode = parseInt(res.data.result.statusCode);
+        const actionCode = parseInt(res.data.statusCode);
         dispatch(setLoading({ isLoading: false }));
         if (actionCode === 201) {
           enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
@@ -83,9 +79,9 @@ const BusinessSegment = () => {
         } else if (actionCode === 406) {
           let msg = "Permanent Limit For ";
           const busSegObj = businessSegments.filter(
-            (seg) => seg.clBusSegId === parseInt(businessSegment)
+            (seg) => seg.id === parseInt(businessSegment)
           );
-          msg += busSegObj[0].clBusSegName + " Does Not Exist !";
+          msg += busSegObj[0].name + " Does Not Exist !";
           enqueueSnackbar(msg, { variant: "warning" });
         } else {
           let msg = "";
@@ -93,11 +89,10 @@ const BusinessSegment = () => {
           const busSegObj = businessSegments.filter(
             (seg) => seg.clBusSegId === parseInt(businessSegment)
           );
-          msg += busSegObj[0].clBusSegName + " Already Exists !";
+          msg += busSegObj[0].name + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
         }
       } else {
-        console.log("error");
         dispatch(setLoading({ isLoading: false }));
         enqueueSnackbar("Error Adding Limit !", { variant: "error" });
       }
@@ -148,11 +143,8 @@ const BusinessSegment = () => {
             required
           >
             {businessSegments.map((businessSegment) => (
-              <MenuItem
-                key={businessSegment.clBusSegId}
-                value={businessSegment.clBusSegId}
-              >
-                {businessSegment.clBusSegName}
+              <MenuItem key={businessSegment.id} value={businessSegment.id}>
+                {businessSegment.name}
               </MenuItem>
             ))}
           </Select>

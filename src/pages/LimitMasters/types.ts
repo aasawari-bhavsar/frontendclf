@@ -1,43 +1,68 @@
 type ResponseType = {
   id?: number;
-  limitTypeId: number;
-  limitName: string;
-  limitTypeParameter: number;
-  limitValue: number;
-  businessSegment: number;
-  segmentName: string;
+  dataMasterId: string;
+  dataMasterName: string;
   effectiveFromDate: string;
-  effectiveTillDate?: string;
-  businessSegmentSpecificRule?: string;
-  userId: number;
+  effectiveTillDate: string;
   isActive: boolean;
   isBaseLimit: boolean;
   isTempLimit: boolean;
+  limitName: string;
+  limitSpecificRule?: string;
+  limitTypeId: number;
+  limitTypeParameter: number;
+  limitValue: number;
+  userId: number;
 };
 
 type LimitNamesData = {
-  ClLimitId: number;
-  ClLimitName: string;
+  clLimitId: number;
+  clLimitName: string;
+  clLimitCode?: string;
+  clLimitDesc?: string;
+  clLimitGrpId?: number;
+  clLimitIsActive?: boolean;
+  clLimitLongTermValue?: string;
+  clLimitObligorNetWorthFlg?: boolean;
+  clLimitOnAllocatedFlg?: boolean;
+  clLimitOnIDBNetworthFlg?: boolean;
+  clLimitOnTotalExposureFlg?: boolean;
+  clLimitOnTotalProjectCostFlg?: boolean;
+  clLimitShortTermValue?: string;
+  clLimitTotalEquityExposureFlg?: boolean;
+  clLimitTotalExpandedAssetsFlg?: boolean;
 };
 
 type BusinessSegments = {
-  clBusSegId: number;
-  clBusSegName: string;
-  clBusSegCode: string;
   clBusSegDesc: string;
-  cl_Client: any[];
-  cl_SegmentDateWiseEC: any[];
-  cl_SegmentLimit: any[];
+  clBusSegId: number;
+  code: string;
+  id: number;
+  name: string;
 };
 
 type Countries = {
+  id: number;
   clCountryId: number;
-  clCountryName: string;
+  name: string;
+  code: string;
+  clCountryFCRating: string;
+  clCountryLCRating: string;
+  clSIRatingTypeId: number;
+  clTransOrgRatingTypeId: number;
+  clSIRatingType: {
+    clSIRatingTypeId: number;
+    clSIRatingTypeName: string;
+  };
+  clTransOrgRatingType: {
+    clTransOrgRatingTypeId: number;
+    clTransOrgRatingTypeName: string;
+  };
 };
 
 type SIRating = {
-  ClSIRatingTypeId: number;
-  ClSIRatingTypeName: string;
+  clSIRatingTypeId: number;
+  clSIRatingTypeName: string;
 };
 
 type SectorType = {

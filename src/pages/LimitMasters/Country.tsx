@@ -9,14 +9,21 @@ import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
-import { useAppDispatch, useDocumentTitle } from "../../hooks";
+import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
+import dayjs from "dayjs";
 import {
   resetAddLimitMaster,
   setHeader,
   setLimitNames,
   setLoading,
 } from "../../store";
-import { Countries, LimitNamesData, SIRating } from "./types";
+import { Countries, SIRating } from "./types";
+import {
+  getlimitTypes,
+  getDataMaster,
+  getSiRatings,
+  addLimitMaster,
+} from "../../services";
 
 const Country = () => {
   const [country, setCountry] = React.useState<string>("");
@@ -28,16 +35,69 @@ const Country = () => {
   const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
+  const {
+    limitName,
+    endDateDisabled,
+    limitType,
+    startDate,
+    isActive,
+    endDate,
+    baseLimit,
+    limitValue,
+  } = useAppSelector((state) => state.limitMaster);
+
   useDocumentTitle("Limit Masters");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     dispatch(setLoading({ isLoading: true }));
+    const payload = {
+      limitTypeId: parseInt(limitName),
+      limitTypeParameter: parseInt(limitType),
+      limitValue: parseInt(limitValue),
+      siRating: parseInt(siRating),
+      dataMasterId: parseInt(country),
+      EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
-    dispatch(setLoading({ isLoading: false }));
-    enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
-    navigate("/limit-masters");
-    dispatch(resetAddLimitMaster());
+      EffectiveTillDate: endDateDisabled
+        ? null
+        : dayjs(endDate).format("YYYY-MM-DD"),
+      limitSpecificRule: null,
+      userId: 1,
+      isActive: isActive ? 1 : 0,
+      isBaseLimit: baseLimit ? 1 : 0,
+      isTempLimit: !baseLimit ? 1 : 0,
+    };
+
+    addLimitMaster("countryLimit", payload).then((res) => {
+      if (res.status === 200) {
+        const actionCode = parseInt(res.data.statusCode);
+        dispatch(setLoading({ isLoading: false }));
+        if (actionCode === 201) {
+          enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
+          navigate("/limit-masters");
+          dispatch(resetAddLimitMaster());
+        } else if (actionCode === 406) {
+          let msg = "Permanent Limit For ";
+          const countryObj = countries.filter(
+            (cnt) => cnt.id === parseInt(country)
+          );
+          msg += countryObj[0].name + " Does Not Exist !";
+          enqueueSnackbar(msg, { variant: "warning" });
+        } else {
+          let msg = "";
+          msg += baseLimit ? "Permanent Limit For " : "Temp Limit For ";
+          const countryObj = countries.filter(
+            (cnt) => cnt.id === parseInt(country)
+          );
+          msg += countryObj[0].name + " Already Exists !";
+          enqueueSnackbar(msg, { variant: "warning" });
+        }
+      } else {
+        dispatch(setLoading({ isLoading: false }));
+        enqueueSnackbar("Error Adding Limit !", { variant: "error" });
+      }
+    });
   };
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -60,40 +120,26 @@ const Country = () => {
   }, [dispatch]);
 
   React.useEffect(() => {
-    const limitNames: LimitNamesData[] = [
-      { ClLimitId: 1, ClLimitName: "5.1.1 EC Country Limit" },
-      { ClLimitId: 2, ClLimitName: "5.1.2 Long-term Risk Country Limit" },
-      { ClLimitId: 3, ClLimitName: "5.1.3 Nominal Country Limit" },
-      { ClLimitId: 4, ClLimitName: "5.1.4 EC Sector Limit" },
-      { ClLimitId: 5, ClLimitName: "5.1.5 EC Sub-Sector Limit" },
-      { ClLimitId: 6, ClLimitName: "5.1.6 Country/Sector EC Limit" },
-    ];
-    dispatch(setLimitNames({ limitNames: limitNames }));
-
-    const siratings: SIRating[] = [
-      { ClSIRatingTypeId: 1, ClSIRatingTypeName: "Low rated S&I countries" },
-      {
-        ClSIRatingTypeId: 2,
-        ClSIRatingTypeName: "Non low rated S&I countries",
-      },
-      { ClSIRatingTypeId: 3, ClSIRatingTypeName: "Others" },
-    ];
-    setSiRatings(siratings);
-
-    const countries: Countries[] = [
-      { clCountryId: 0, clCountryName: "All" },
-      { clCountryId: 1, clCountryName: "Brazil" },
-      { clCountryId: 2, clCountryName: "Argentina" },
-      { clCountryId: 3, clCountryName: "Colombia" },
-      { clCountryId: 4, clCountryName: "Mexico" },
-      { clCountryId: 5, clCountryName: "Albania" },
-      { clCountryId: 6, clCountryName: "Australia" },
-      { clCountryId: 7, clCountryName: "Austria" },
-      { clCountryId: 8, clCountryName: "Azerbaijan" },
-      { clCountryId: 9, clCountryName: "Bahamas" },
-      { clCountryId: 10, clCountryName: "Bahrain" },
-    ];
-    setCountries(countries);
+    dispatch(setLoading({ isLoading: true }));
+    getlimitTypes(1).then((res) =>
+      dispatch(setLimitNames({ limitNames: res.data }))
+    );
+    getDataMaster("countries")
+      .then((res) => {
+        setCountries(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    getSiRatings()
+      .then((res) => {
+        setSiRatings(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }, [dispatch]);
 
   return (
@@ -112,12 +158,22 @@ const Country = () => {
               minWidth: "22rem",
               maxWidth: "22rem",
               mr: 2,
+              "& .MuiSelect-iconOutlined": {
+                display: country ? "none" : "",
+              },
             }}
-            required
+            endAdornment={
+              <IconButton
+                sx={{ display: country ? "" : "none" }}
+                onClick={() => setCountry("")}
+              >
+                <ClearIcon />
+              </IconButton>
+            }
           >
             {countries.map((country) => (
-              <MenuItem key={country.clCountryId} value={country.clCountryName}>
-                {country.clCountryName}
+              <MenuItem key={country.id} value={country.id}>
+                {country.name}
               </MenuItem>
             ))}
           </Select>
@@ -150,10 +206,10 @@ const Country = () => {
           >
             {siRatings.map((siRating) => (
               <MenuItem
-                key={siRating.ClSIRatingTypeId}
-                value={siRating.ClSIRatingTypeId}
+                key={siRating.clSIRatingTypeId}
+                value={siRating.clSIRatingTypeId}
               >
-                {siRating.ClSIRatingTypeName}
+                {siRating.clSIRatingTypeName}
               </MenuItem>
             ))}
           </Select>
