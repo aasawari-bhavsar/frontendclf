@@ -30,23 +30,23 @@ pipelines:
       - step: *install-deps
       - step: *test-and-build
       - step:
-        name: Deploy to Azure Static Web Apps
-        script:
-          - pipe: microsoft/azure-static-web-apps-deploy:main
-            variables:
-              SKIP_APP_BUILD: "true"
-              APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              API_TOKEN: $test_deployment_token
+          name: Deploy to Azure Static Web Apps
+          script:
+            - pipe: microsoft/azure-static-web-apps-deploy:main
+              variables:
+                SKIP_APP_BUILD: "true"
+                APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                API_TOKEN: $test_deployment_token
     dev:
       - step: *install-deps
       - step: *test-and-build
       - step:
-        name: Deploy to Azure Static Web Apps
-        script:
-          - pipe: microsoft/azure-static-web-apps-deploy:main
-            variables:
-              SKIP_APP_BUILD: "true"
-              APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              API_TOKEN: $dev_deployment_token
+          name: Deploy to Azure Static Web Apps
+          script:
+            - pipe: microsoft/azure-static-web-apps-deploy:main
+              variables:
+                SKIP_APP_BUILD: "true"
+                APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                API_TOKEN: $dev_deployment_token
