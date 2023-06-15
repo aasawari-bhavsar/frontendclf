@@ -1,32 +1,52 @@
 image: node:16.14.0
 
-pipelines:
-  custom:
-    main:
-      - step:
-          name: Install Dependencies
-          caches:
+definitions:
+  steps:
+    - step: &install-deps
+        name: Install Dependencies
+        caches:
             - node
-          script:
-            - rm -rf node_modules
-            - npm install -g typescript
-            - npm install
-          artifacts:
+        script:
+          - rm -rf node_modules
+          - npm install -g typescript
+          - npm install
+        artifacts:
             - node_modules/**
+    - step: &test-and-build
+        name: Test Build and Delete Node Modules
+        script:
+          - npm run build
+          - rm -rf node_modules
+          - cp staticwebapp.config.json build            
+        artifacts:
+          - build/**
+
+pipelines:
+  default:
+    - step: *install-deps
+    - step: *test-and-build
+  branches:
+    staging:
+      - step: *install-deps
+      - step: *test-and-build
       - step:
-          name: Test Build and Delete Node Modules
-          script:
-            - npm run build
-            - rm -rf node_modules
-            - cp staticwebapp.config.json build            
-          artifacts:
-            - build/**
+        name: Deploy to Azure Static Web Apps
+        script:
+          - pipe: microsoft/azure-static-web-apps-deploy:main
+            variables:
+              SKIP_APP_BUILD: "true"
+              APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+              OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+              API_TOKEN: $test_deployment_token
+    dev:
+      - step: *install-deps
+      - step: *test-and-build
       - step:
-          name: Deploy to Azure Static Web Apps
-          script:
-            - pipe: microsoft/azure-static-web-apps-deploy:main
-              variables:
-                SKIP_APP_BUILD: "true"
-                APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-                OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-                API_TOKEN: $deployment_token
+        name: Deploy to Azure Static Web Apps
+        script:
+          - pipe: microsoft/azure-static-web-apps-deploy:main
+            variables:
+              SKIP_APP_BUILD: "true"
+              APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+              OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+              API_TOKEN: $dev_deployment_token

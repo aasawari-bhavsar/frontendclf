@@ -49,23 +49,27 @@ export const getSiRatings = () => {
   });
 };
 
-export type BusinessSegmentPayload = {
+export type LimitMasterPayload = {
   limitTypeId: number;
   limitTypeParameter: number;
   limitValue: number;
-  businessSegment: number;
+  dataMasterId: number | null;
   EffectiveFromDate: string;
   EffectiveTillDate?: string | null;
-  businessSegmentSpecificRule?: string | null;
+  limitSpecificRule?: string | null;
   userId: number;
   isActive: number;
   isBaseLimit: number;
   isTempLimit?: number;
+  siRating?: number;
 };
 
-export const addBusinessSegment = (payload: BusinessSegmentPayload) => {
+export const addLimitMaster = (
+  limitName: string,
+  payload: LimitMasterPayload
+) => {
   return axios.post(
-    LIMIT_ENGINE_URL + "/api/limitMaster/businessSegments",
+    LIMIT_ENGINE_URL + `/api/limitMaster/${limitName}`,
     JSON.stringify(payload),
     {
       headers: {

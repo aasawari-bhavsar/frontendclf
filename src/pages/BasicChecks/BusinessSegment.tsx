@@ -44,7 +44,7 @@ const BusinessSegment = () => {
       .catch((err) => {
         console.log(err);
       });
-    getBasicCheck("businessSegment", selectedDate)
+    getBasicCheck("segmentLimit", selectedDate)
       .then((res) => {
         const data = res.data;
         setAlertCount(data.alertCount);

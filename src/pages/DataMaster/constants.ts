@@ -52,9 +52,15 @@ export const clientColumns: GridColDef[] = [
 ];
 
 export const productColumns: GridColDef[] = [
-  { field: "clProdName", headerName: "Product Name", width: 225 },
-  { field: "clProdType", headerName: "Product Type", width: 175 },
-  { field: "clProdCode", headerName: "Product Code", width: 175 },
+  { field: "name", headerName: "Product Name", width: 225 },
+  {
+    field: "clProductType",
+    headerName: "Product Type",
+    width: 175,
+    valueGetter: (params: GridValueGetterParams) =>
+      params.row.clProductType.clProdTypeName,
+  },
+  { field: "code", headerName: "Product Code", width: 175 },
   { field: "clProdCategory", headerName: "Product Category", width: 175 },
 ];
 

@@ -2,8 +2,8 @@ export {
   getlimitTypes,
   getDataMaster,
   getLimitMasterDetails,
-  addBusinessSegment,
+  addLimitMaster,
   getSiRatings,
 } from "./limit-engine.service";
-export type { BusinessSegmentPayload } from "./limit-engine.service";
+export type { LimitMasterPayload } from "./limit-engine.service";
 export { getBasicChecksList, getBasicCheck } from "./list-manager.service";

@@ -99,7 +99,6 @@ const DataMasters = () => {
       .catch((err) => {
         console.log(err);
       });
-    dispatch(setLoading({ isLoading: false }));
   }, [dispatch]);
 
   return (

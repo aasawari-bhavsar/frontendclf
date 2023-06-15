@@ -18,15 +18,18 @@ export type CountriesType = {
 };
 
 export type ProductType = {
+  id: number;
   clProdid: number;
-  clProdName: string;
-  clProdCode: string;
+  name: string;
+  code: string;
   clProdTypeId: number;
   clProdCategory: string;
   clProdDesc: string;
-  clProdType: string;
-  cl_ProductDateWiseEC: [];
-  cl_ProductLimit: [];
+  clProductType: {
+    clProdDesc: string;
+    clProdTypeName: string;
+    clProdTypeid: number;
+  };
 };
 
 export type ClientType = {

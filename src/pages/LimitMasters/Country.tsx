@@ -9,7 +9,8 @@ import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
-import { useAppDispatch, useDocumentTitle } from "../../hooks";
+import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
+import dayjs from "dayjs";
 import {
   resetAddLimitMaster,
   setHeader,
@@ -17,7 +18,12 @@ import {
   setLoading,
 } from "../../store";
 import { Countries, SIRating } from "./types";
-import { getlimitTypes, getDataMaster, getSiRatings } from "../../services";
+import {
+  getlimitTypes,
+  getDataMaster,
+  getSiRatings,
+  addLimitMaster,
+} from "../../services";
 
 const Country = () => {
   const [country, setCountry] = React.useState<string>("");
@@ -29,16 +35,69 @@ const Country = () => {
   const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
+  const {
+    limitName,
+    endDateDisabled,
+    limitType,
+    startDate,
+    isActive,
+    endDate,
+    baseLimit,
+    limitValue,
+  } = useAppSelector((state) => state.limitMaster);
+
   useDocumentTitle("Limit Masters");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     dispatch(setLoading({ isLoading: true }));
+    const payload = {
+      limitTypeId: parseInt(limitName),
+      limitTypeParameter: parseInt(limitType),
+      limitValue: parseInt(limitValue),
+      siRating: parseInt(siRating),
+      dataMasterId: parseInt(country),
+      EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
-    dispatch(setLoading({ isLoading: false }));
-    enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
-    navigate("/limit-masters");
-    dispatch(resetAddLimitMaster());
+      EffectiveTillDate: endDateDisabled
+        ? null
+        : dayjs(endDate).format("YYYY-MM-DD"),
+      limitSpecificRule: null,
+      userId: 1,
+      isActive: isActive ? 1 : 0,
+      isBaseLimit: baseLimit ? 1 : 0,
+      isTempLimit: !baseLimit ? 1 : 0,
+    };
+
+    addLimitMaster("countryLimit", payload).then((res) => {
+      if (res.status === 200) {
+        const actionCode = parseInt(res.data.statusCode);
+        dispatch(setLoading({ isLoading: false }));
+        if (actionCode === 201) {
+          enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
+          navigate("/limit-masters");
+          dispatch(resetAddLimitMaster());
+        } else if (actionCode === 406) {
+          let msg = "Permanent Limit For ";
+          const countryObj = countries.filter(
+            (cnt) => cnt.id === parseInt(country)
+          );
+          msg += countryObj[0].name + " Does Not Exist !";
+          enqueueSnackbar(msg, { variant: "warning" });
+        } else {
+          let msg = "";
+          msg += baseLimit ? "Permanent Limit For " : "Temp Limit For ";
+          const countryObj = countries.filter(
+            (cnt) => cnt.id === parseInt(country)
+          );
+          msg += countryObj[0].name + " Already Exists !";
+          enqueueSnackbar(msg, { variant: "warning" });
+        }
+      } else {
+        dispatch(setLoading({ isLoading: false }));
+        enqueueSnackbar("Error Adding Limit !", { variant: "error" });
+      }
+    });
   };
 
   const handleChange = (event: SelectChangeEvent) => {
@@ -113,7 +172,7 @@ const Country = () => {
             }
           >
             {countries.map((country) => (
-              <MenuItem key={country.id} value={country.name}>
+              <MenuItem key={country.id} value={country.id}>
                 {country.name}
               </MenuItem>
             ))}
