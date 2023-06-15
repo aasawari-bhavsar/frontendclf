@@ -61,7 +61,7 @@ export type LimitMasterPayload = {
   isActive: number;
   isBaseLimit: number;
   isTempLimit?: number;
-  siRating?: number;
+  siRatingTypeId?: number;
 };
 
 export const addLimitMaster = (

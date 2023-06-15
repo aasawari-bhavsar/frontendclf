@@ -12,7 +12,7 @@ import {
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getBasicCheck, getBasicChecksList } from "../../services";
 import { setHeader, setLoading, setStats } from "../../store";
-import { businessSegmentcolumns } from "./constants";
+import { countryColumns } from "./constants";
 import { CheckDataType } from "./types";
 
 const Country = () => {
@@ -44,7 +44,7 @@ const Country = () => {
       .catch((err) => {
         console.log(err);
       });
-    getBasicCheck("businessSegment", selectedDate)
+    getBasicCheck("countryLimit", selectedDate)
       .then((res) => {
         const data = res.data;
         setAlertCount(data.alertCount);
@@ -91,7 +91,7 @@ const Country = () => {
         <DataGrid
           sx={{ p: 2, mt: 2 }}
           rows={records}
-          columns={businessSegmentcolumns}
+          columns={countryColumns}
           initialState={{
             pagination: {
               paginationModel: { page: 0, pageSize: 5 },

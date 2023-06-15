@@ -14,8 +14,6 @@ export async function callMsGraph() {
     account: account,
   });
 
-  console.log("TOKEN STUFF:: ", response);
-
   const headers = new Headers();
   const bearer = `Bearer ${response.accessToken}`;
 

@@ -10,7 +10,6 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 import { ThemeProvider } from "@mui/material/styles";
 import { SnackbarProvider } from "notistack";
-import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 import App from "./App.tsx";
@@ -37,7 +36,7 @@ msalInstance.addEventCallback((event: EventMessage) => {
 // handle auth redired/do all initial setup for msal
 msalInstance
   .handleRedirectPromise()
-  .then((authResult) => {
+  .then(() => {
     // Check if user signed in
     const account = msalInstance.getActiveAccount();
     if (!account) {
@@ -50,17 +49,19 @@ msalInstance
     console.log("Error", err);
   });
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <ThemeProvider theme={theme}>
-        <SnackbarProvider
-          maxSnack={3}
-          anchorOrigin={{ horizontal: "right", vertical: "top" }}
-        >
-          <App pca={msalInstance} />
-        </SnackbarProvider>
-      </ThemeProvider>
-    </Provider>
-  </React.StrictMode>
+const root = ReactDOM.createRoot(
+  document.getElementById("root") as HTMLElement
+);
+
+root.render(
+  <Provider store={store}>
+    <ThemeProvider theme={theme}>
+      <SnackbarProvider
+        maxSnack={3}
+        anchorOrigin={{ horizontal: "right", vertical: "top" }}
+      >
+        <App pca={msalInstance} />
+      </SnackbarProvider>
+    </ThemeProvider>
+  </Provider>
 );

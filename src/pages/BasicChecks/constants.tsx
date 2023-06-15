@@ -183,3 +183,64 @@ export const businessSegmentcolumns: GridColDef[] = [
     },
   },
 ];
+
+export const countryColumns: GridColDef[] = [
+  { field: "limitName", headerName: "Country", width: 220 },
+  { field: "limitCode", headerName: "Country Code", minWidth: 200 },
+  {
+    field: "economicCapitalLimit",
+    headerName: "EC Limit*",
+    width: 150,
+    valueGetter: (params: GridValueGetterParams) =>
+      convertToMillion(params.row.economicCapitalLimit),
+  },
+  {
+    field: "economicCapital ",
+    headerName: "EC Utilization*",
+    width: 150,
+    valueGetter: (params: GridValueGetterParams) =>
+      convertToMillion(params.row.economicCapital),
+  },
+  {
+    field: "limitUtilization",
+    headerName: "Limit Utilization",
+    align: "right",
+    width: 150,
+    renderCell: (params: GridRenderCellParams) => (
+      <Box>
+        {Math.round((params.row.limitUtilization + Number.EPSILON) * 100) / 100}
+        %{" "}
+        <FiberManualRecordIcon
+          sx={{
+            width: "0.94rem",
+            height: "0.94rem",
+            color:
+              params.row.riskLevel === 0
+                ? "#50CD89"
+                : params.row.riskLevel === 1
+                ? "#FFC700"
+                : "#F1416C",
+          }}
+        />
+      </Box>
+    ),
+  },
+  {
+    field: "headroom",
+    headerName: "Headroom*",
+    width: 120,
+    valueGetter: (params: GridValueGetterParams) =>
+      convertToMillion(params.row.headroom),
+  },
+  {
+    field: "action",
+    headerName: "Actions",
+    width: 80,
+    align: "center",
+    renderCell: (params: GridRenderCellParams) => {
+      const node =
+        params.row.limitUtilization > 100 ? <MoreHorizIcon /> : <Box></Box>;
+      return node;
+    },
+  },
+];
