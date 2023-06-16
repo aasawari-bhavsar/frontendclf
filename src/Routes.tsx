@@ -5,17 +5,16 @@ import {
   AddCountry,
   AddEconomicGroup,
   AddProduct,
-  DataMasters,
   AddSector,
   AddSubSector,
   BasicChecks,
   BusinessSegmentCheck,
-  Error,
   CountryCheck,
-  AddLimitGroup,
+  DataMasters,
+  Error,
+  // AddLimitGroup,
   Home,
   LimitMasters,
-  LimitGroups,
 } from "./pages";
 
 const CLFRoutes = () => {
@@ -33,8 +32,8 @@ const CLFRoutes = () => {
         <Route path="country-limit-details" element={<CountryCheck />} />
 
         {/* Limit Groups Routes */}
-        <Route path="limit-groups" element={<LimitGroups />} />
-        <Route path="add-limit-group" element={<AddLimitGroup />} />
+        {/* <Route path="limit-groups" element={<LimitGroups />} />
+        <Route path="add-limit-group" element={<AddLimitGroup />} /> */}
 
         {/* Limit Master Routes */}
         <Route path="limit-masters" element={<LimitMasters />} />

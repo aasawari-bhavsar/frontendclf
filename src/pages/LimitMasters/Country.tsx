@@ -55,7 +55,7 @@ const Country = () => {
       limitTypeId: parseInt(limitName),
       limitTypeParameter: parseInt(limitType),
       limitValue: parseInt(limitValue),
-      siRating: parseInt(siRating),
+      siRatingTypeId: parseInt(siRating),
       dataMasterId: parseInt(country),
       EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
