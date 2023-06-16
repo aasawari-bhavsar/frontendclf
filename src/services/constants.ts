@@ -1,3 +1,2 @@
-export const LIMIT_ENGINE_URL = "https://idbinvestapi-d.iadb.org/clf";
-export const LIMIT_MANAGER_URL = "https://idbinvestapi-d.iadb.org/clf";
-export const LIMIT_DESIGNER_URL = "https://0d74-38-142-223-115.ngrok.io";
+export const LIMIT_ENGINE_URL = import.meta.env.VITE_CLF_API_URL;
+export const LIMIT_MANAGER_URL = import.meta.env.VITE_CLF_API_URL;

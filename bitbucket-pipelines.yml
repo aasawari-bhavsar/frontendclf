@@ -28,7 +28,10 @@ pipelines:
   branches:
     staging:
       - step: *install-deps
-      - step: *test-and-build
+      - step:
+          <<: *test-and-build
+          environment:
+            VITE_CLF_API_URL: $test_api_url
       - step:
           name: Deploy to Azure Static Web Apps
           script:
@@ -40,7 +43,10 @@ pipelines:
                 API_TOKEN: $test_deployment_token
     dev:
       - step: *install-deps
-      - step: *test-and-build
+      - step:
+          <<: *test-and-build
+          environment:
+            VITE_CLF_API_URL: $dev_api_url
       - step:
           name: Deploy to Azure Static Web Apps
           script:
