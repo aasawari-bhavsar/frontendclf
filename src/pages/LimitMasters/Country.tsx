@@ -81,13 +81,20 @@ const Country = () => {
           dispatch(resetAddLimitMaster());
         } else if (actionCode === 406) {
           let msg = "Permanent Limit For ";
-          msg += country?.name + " Does Not Exist !";
+          msg += country
+            ? country.name
+            : "All Countries " + " Does Not Exist !";
           enqueueSnackbar(msg, { variant: "warning" });
-        } else {
+        } else if (actionCode === 409) {
           let msg = "";
           msg += baseLimit ? "Permanent Limit For " : "Temp Limit For ";
-          msg += country?.name + " Already Exists !";
+          msg += country
+            ? country.name
+            : "All Countries " + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
+        } else {
+          dispatch(setLoading({ isLoading: false }));
+          enqueueSnackbar("Error Adding Limit !", { variant: "error" });
         }
       } else {
         dispatch(setLoading({ isLoading: false }));
