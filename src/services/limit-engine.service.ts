@@ -53,7 +53,7 @@ export type LimitMasterPayload = {
   limitTypeId: number;
   limitTypeParameter: number;
   limitValue: number;
-  dataMasterId: number | null;
+  dataMasterId: number | null | undefined;
   EffectiveFromDate: string;
   EffectiveTillDate?: string | null;
   limitSpecificRule?: string | null;
