@@ -1,3 +1,4 @@
+import { useMsal } from "@azure/msal-react";
 import AppBar from "@mui/material/AppBar";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
@@ -10,7 +11,6 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
 import * as React from "react";
-import avatar from "../assets/media/logos/300-1.jpg";
 import { useAppSelector } from "../hooks";
 
 type HeaderProps = {
@@ -42,6 +42,8 @@ const Header = (props: HeaderProps) => {
   const { isOpen } = useAppSelector((state) => state.nav);
 
   const { enqueueSnackbar } = useSnackbar();
+  const { instance } = useMsal();
+  const account = instance.getActiveAccount();
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
@@ -52,10 +54,12 @@ const Header = (props: HeaderProps) => {
   };
 
   const clearCredentials = () => {
-    localStorage.clear();
     enqueueSnackbar("Logged out Successfully!", {
       variant: "success",
       autoHideDuration: 2000,
+    });
+    instance.logoutPopup({
+      mainWindowRedirectUri: "/",
     });
   };
 
@@ -95,7 +99,7 @@ const Header = (props: HeaderProps) => {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar alt="Remy Sharp" src={avatar} />
+                <Avatar>{account?.username?.substring(0, 1)}</Avatar>
               </IconButton>
             </Tooltip>
             <Menu
