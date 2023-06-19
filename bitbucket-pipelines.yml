@@ -28,25 +28,31 @@ pipelines:
   branches:
     staging:
       - step: *install-deps
-      - step: *test-and-build
       - step:
-        name: Deploy to Azure Static Web Apps
-        script:
-          - pipe: microsoft/azure-static-web-apps-deploy:main
-            variables:
-              SKIP_APP_BUILD: "true"
-              APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              API_TOKEN: $test_deployment_token
+          <<: *test-and-build
+          environment:
+            VITE_CLF_API_URL: $test_api_url
+      - step:
+          name: Deploy to Azure Static Web Apps
+          script:
+            - pipe: microsoft/azure-static-web-apps-deploy:main
+              variables:
+                SKIP_APP_BUILD: "true"
+                APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                API_TOKEN: $test_deployment_token
     dev:
       - step: *install-deps
-      - step: *test-and-build
       - step:
-        name: Deploy to Azure Static Web Apps
-        script:
-          - pipe: microsoft/azure-static-web-apps-deploy:main
-            variables:
-              SKIP_APP_BUILD: "true"
-              APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
-              API_TOKEN: $dev_deployment_token
+          <<: *test-and-build
+          environment:
+            VITE_CLF_API_URL: $dev_api_url
+      - step:
+          name: Deploy to Azure Static Web Apps
+          script:
+            - pipe: microsoft/azure-static-web-apps-deploy:main
+              variables:
+                SKIP_APP_BUILD: "true"
+                APP_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                OUTPUT_LOCATION: "$BITBUCKET_CLONE_DIR/build"
+                API_TOKEN: $dev_deployment_token

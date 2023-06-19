@@ -1,16 +1,24 @@
 import ClearIcon from "@mui/icons-material/Clear";
 import { Box } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import FormControl from "@mui/material/FormControl";
 import IconButton from "@mui/material/IconButton";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
+import TextField from "@mui/material/TextField";
+import dayjs from "dayjs";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
-import dayjs from "dayjs";
+import {
+  addLimitMaster,
+  getDataMaster,
+  getSiRatings,
+  getlimitTypes,
+} from "../../services";
 import {
   resetAddLimitMaster,
   setHeader,
@@ -18,17 +26,11 @@ import {
   setLoading,
 } from "../../store";
 import { Countries, SIRating } from "./types";
-import {
-  getlimitTypes,
-  getDataMaster,
-  getSiRatings,
-  addLimitMaster,
-} from "../../services";
 
 const Country = () => {
-  const [country, setCountry] = React.useState<string>("");
   const [siRating, setSiRating] = React.useState<string>("");
   const [countries, setCountries] = React.useState<Countries[]>([]);
+  const [country, setCountry] = React.useState<Countries | null>(countries[0]);
   const [siRatings, setSiRatings] = React.useState<SIRating[]>([]);
 
   const navigate = useNavigate();
@@ -56,7 +58,7 @@ const Country = () => {
       limitTypeParameter: parseInt(limitType),
       limitValue: parseInt(limitValue),
       siRatingTypeId: parseInt(siRating),
-      dataMasterId: parseInt(country),
+      dataMasterId: country?.id,
       EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
       EffectiveTillDate: endDateDisabled
@@ -79,19 +81,20 @@ const Country = () => {
           dispatch(resetAddLimitMaster());
         } else if (actionCode === 406) {
           let msg = "Permanent Limit For ";
-          const countryObj = countries.filter(
-            (cnt) => cnt.id === parseInt(country)
-          );
-          msg += countryObj[0].name + " Does Not Exist !";
+          msg += country
+            ? country.name
+            : "All Countries " + " Does Not Exist !";
           enqueueSnackbar(msg, { variant: "warning" });
-        } else {
+        } else if (actionCode === 409) {
           let msg = "";
           msg += baseLimit ? "Permanent Limit For " : "Temp Limit For ";
-          const countryObj = countries.filter(
-            (cnt) => cnt.id === parseInt(country)
-          );
-          msg += countryObj[0].name + " Already Exists !";
+          msg += country
+            ? country.name
+            : "All Countries " + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
+        } else {
+          dispatch(setLoading({ isLoading: false }));
+          enqueueSnackbar("Error Adding Limit !", { variant: "error" });
         }
       } else {
         dispatch(setLoading({ isLoading: false }));
@@ -102,9 +105,7 @@ const Country = () => {
 
   const handleChange = (event: SelectChangeEvent) => {
     const name = event.target.name;
-    if (name === "country-select") {
-      setCountry(event.target.value as string);
-    } else if (name === "si-rating-select") {
+    if (name === "si-rating-select") {
       setSiRating(event.target.value as string);
     }
   };
@@ -146,37 +147,20 @@ const Country = () => {
     <AddLimitCard title="Add Country Limit" handleSubmit={handleSubmit}>
       <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
-          <InputLabel id="country-label">Country</InputLabel>
-          <Select
-            labelId="country-label"
+          <Autocomplete
             id="country-select"
-            name="country-select"
-            value={country}
-            label="Country"
-            onChange={handleChange}
-            sx={{
-              minWidth: "22rem",
-              maxWidth: "22rem",
-              mr: 2,
-              "& .MuiSelect-iconOutlined": {
-                display: country ? "none" : "",
-              },
+            options={countries}
+            onChange={(
+              event: React.SyntheticEvent,
+              newValue: Countries | null
+            ) => {
+              event.preventDefault();
+              setCountry(newValue);
             }}
-            endAdornment={
-              <IconButton
-                sx={{ display: country ? "" : "none" }}
-                onClick={() => setCountry("")}
-              >
-                <ClearIcon />
-              </IconButton>
-            }
-          >
-            {countries.map((country) => (
-              <MenuItem key={country.id} value={country.id}>
-                {country.name}
-              </MenuItem>
-            ))}
-          </Select>
+            sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
+            getOptionLabel={(option) => option.name}
+            renderInput={(params) => <TextField {...params} label="Country" />}
+          />
         </FormControl>
         <FormControl>
           <InputLabel id="si-rating-label">SI Rating</InputLabel>
