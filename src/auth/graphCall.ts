@@ -1,5 +1,5 @@
-import { loginRequest, graphConfig } from "./authConfig";
 import { msalInstance } from "../main";
+import { graphConfig, loginRequest } from "./authConfig";
 
 export async function callMsGraph() {
   const account = msalInstance.getActiveAccount();

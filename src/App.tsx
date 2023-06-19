@@ -1,15 +1,14 @@
-import Box from "@mui/material/Box";
+import { IPublicClientApplication } from "@azure/msal-browser";
 import {
   AuthenticatedTemplate,
+  MsalProvider,
   UnauthenticatedTemplate,
 } from "@azure/msal-react";
-import { BrowserRouter } from "react-router-dom";
+import Box from "@mui/material/Box";
 import CLFRoutes from "./Routes";
 import { Footer, Header, Sidebar } from "./components";
 import { useAppSelector } from "./hooks";
 import { SignIn } from "./pages";
-import { MsalProvider } from "@azure/msal-react";
-import { IPublicClientApplication } from "@azure/msal-browser";
 
 type AppProps = {
   pca: IPublicClientApplication;
@@ -20,21 +19,19 @@ const App = ({ pca }: AppProps) => {
 
   return (
     <MsalProvider instance={pca}>
-      <BrowserRouter>
-        <AuthenticatedTemplate>
-          <Box sx={{ display: "flex", height: "100vh" }}>
-            <Sidebar />
-            <Box sx={{ flexGrow: 1 }}>
-              <Header title={header} detail={subheader} />
-              <CLFRoutes />
-              <Footer />
-            </Box>
+      <AuthenticatedTemplate>
+        <Box sx={{ display: "flex", height: "100vh" }}>
+          <Sidebar />
+          <Box sx={{ flexGrow: 1 }}>
+            <Header title={header} detail={subheader} />
+            <CLFRoutes />
+            <Footer />
           </Box>
-        </AuthenticatedTemplate>
-        <UnauthenticatedTemplate>
-          <SignIn />
-        </UnauthenticatedTemplate>
-      </BrowserRouter>
+        </Box>
+      </AuthenticatedTemplate>
+      <UnauthenticatedTemplate>
+        <SignIn />
+      </UnauthenticatedTemplate>
     </MsalProvider>
   );
 };

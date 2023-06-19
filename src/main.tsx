@@ -12,6 +12,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import { SnackbarProvider } from "notistack";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import { msalConfig } from "./auth";
 import { store } from "./store";
@@ -49,18 +50,16 @@ msalInstance
     console.log("Error", err);
   });
 
-const root = ReactDOM.createRoot(
-  document.getElementById("root") as HTMLElement
-);
-
-root.render(
+ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <Provider store={store}>
     <ThemeProvider theme={theme}>
       <SnackbarProvider
         maxSnack={3}
         anchorOrigin={{ horizontal: "right", vertical: "top" }}
       >
-        <App pca={msalInstance} />
+        <BrowserRouter>
+          <App pca={msalInstance} />
+        </BrowserRouter>
       </SnackbarProvider>
     </ThemeProvider>
   </Provider>

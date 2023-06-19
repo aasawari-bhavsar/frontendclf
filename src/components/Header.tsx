@@ -12,7 +12,7 @@ import Typography from "@mui/material/Typography";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useAppSelector } from "../hooks";
-import { msalInstance } from "../main";
+// import { msalInstance } from "../main";
 
 type HeaderProps = {
   title: string;
@@ -44,7 +44,7 @@ const Header = (props: HeaderProps) => {
 
   const { enqueueSnackbar } = useSnackbar();
   const { instance } = useMsal();
-  const account = msalInstance.getActiveAccount();
+  // const account = msalInstance.getActiveAccount();
 
   const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorElUser(event.currentTarget);
@@ -55,7 +55,6 @@ const Header = (props: HeaderProps) => {
   };
 
   const clearCredentials = () => {
-    // localStorage.clear();
     enqueueSnackbar("Logged out Successfully!", {
       variant: "success",
       autoHideDuration: 2000,
@@ -101,7 +100,7 @@ const Header = (props: HeaderProps) => {
           <Box sx={{ flexGrow: 0 }}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                <Avatar>{account?.username?.substring(0, 1)}</Avatar>
+                <Avatar>{"S"}</Avatar>
               </IconButton>
             </Tooltip>
             <Menu
