@@ -5,21 +5,13 @@ definitions:
     - step: &install-deps
         name: Install Dependencies
         caches:
-            - node
+          - node
         script:
           - rm -rf node_modules
           - npm install -g typescript
           - npm install
         artifacts:
-            - node_modules/**
-    - step: &test-and-build
-        name: Test Build and Delete Node Modules
-        script:
-          - npm run build
-          - rm -rf node_modules
-          - cp staticwebapp.config.json build            
-        artifacts:
-          - build/**
+          - node_modules/**
 
 pipelines:
   default:
@@ -29,11 +21,15 @@ pipelines:
     staging:
       - step: *install-deps
       - step:
-          <<: *test-and-build
-          environment:
-            CLF_API_URL: $test_api_url
-          variables:
-            CLF_API_URL: $test_api_url
+          name: Test Build and Delete Node Modules
+          script:
+            - export CLF_API_URL=$test_api_url
+            - echo $CLF_API_URL
+            - npm run build
+            - rm -rf node_modules
+            - cp staticwebapp.config.json build
+          artifacts:
+            - build/**
       - step:
           name: Deploy to Azure Static Web Apps
           script:
@@ -46,11 +42,15 @@ pipelines:
     dev:
       - step: *install-deps
       - step:
-          <<: *test-and-build
-          environment:
-            CLF_API_URL: $dev_api_url
-          variables:
-            CLF_API_URL: $test_api_url
+          name: Test Build and Delete Node Modules
+          script:
+            - export CLF_API_URL=$dev_api_url
+            - echo $CLF_API_URL
+            - npm run build
+            - rm -rf node_modules
+            - cp staticwebapp.config.json build
+          artifacts:
+            - build/**
       - step:
           name: Deploy to Azure Static Web Apps
           script:
