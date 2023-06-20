@@ -15,7 +15,7 @@ test("Renders AddLimitCard Component", async () => {
         <AddLimitCard
           title="Test Add Limit"
           handleSubmit={(event: React.FormEvent<HTMLFormElement>) =>
-            console.log(event)
+            event.preventDefault()
           }
         />
       </BrowserRouter>

@@ -3,24 +3,20 @@ import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
+import dayjs from "dayjs";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
+import { addLimitMaster, getDataMaster, getlimitTypes } from "../../services";
 import {
-  addBusinessSegment,
-  getDataMaster,
-  getlimitTypes,
-} from "../../services";
-import {
+  resetAddLimitMaster,
   setHeader,
   setLimitNames,
   setLoading,
-  resetAddLimitMaster,
 } from "../../store";
 import { BusinessSegments } from "./types";
-import dayjs from "dayjs";
 
 const BusinessSegment = () => {
   const [businessSegment, setBusinessSegment] = React.useState<string>("");
@@ -59,35 +55,33 @@ const BusinessSegment = () => {
       limitTypeId: parseInt(limitName),
       limitTypeParameter: parseInt(limitType),
       limitValue: parseInt(limitValue),
-      businessSegment: parseInt(businessSegment),
+      dataMasterId: parseInt(businessSegment),
       EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
       EffectiveTillDate: endDateDisabled
         ? null
         : dayjs(endDate).format("YYYY-MM-DD"),
-      businessSegmentSpecificRule: null,
+      limitSpecificRule: null,
       userId: 1,
       isActive: isActive ? 1 : 0,
       isBaseLimit: baseLimit ? 1 : 0,
       isTempLimit: !baseLimit ? 1 : 0,
     };
 
-    addBusinessSegment(payload)
-      .then((res) => {
-        const actionCode = parseInt(res.data.result.statusCode);
+    addLimitMaster("segmentLimit", payload).then((res) => {
+      if (res.status === 200) {
+        const actionCode = parseInt(res.data.statusCode);
         dispatch(setLoading({ isLoading: false }));
         if (actionCode === 201) {
-          enqueueSnackbar("Rule Added Successfully !", {
-            variant: "success",
-          });
+          enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
           navigate("/limit-masters");
           dispatch(resetAddLimitMaster());
         } else if (actionCode === 406) {
           let msg = "Permanent Limit For ";
           const busSegObj = businessSegments.filter(
-            (seg) => seg.clBusSegId === parseInt(businessSegment)
+            (seg) => seg.id === parseInt(businessSegment)
           );
-          msg += busSegObj[0].clBusSegName + " Does Not Exist !";
+          msg += busSegObj[0].name + " Does Not Exist !";
           enqueueSnackbar(msg, { variant: "warning" });
         } else {
           let msg = "";
@@ -95,14 +89,14 @@ const BusinessSegment = () => {
           const busSegObj = businessSegments.filter(
             (seg) => seg.clBusSegId === parseInt(businessSegment)
           );
-          msg += busSegObj[0].clBusSegName + " Already Exists !";
+          msg += busSegObj[0].name + " Already Exists !";
           enqueueSnackbar(msg, { variant: "warning" });
         }
-      })
-      .catch(() => {
+      } else {
         dispatch(setLoading({ isLoading: false }));
         enqueueSnackbar("Error Adding Limit !", { variant: "error" });
-      });
+      }
+    });
   };
 
   React.useEffect(() => {
@@ -149,11 +143,8 @@ const BusinessSegment = () => {
             required
           >
             {businessSegments.map((businessSegment) => (
-              <MenuItem
-                key={businessSegment.clBusSegId}
-                value={businessSegment.clBusSegId}
-              >
-                {businessSegment.clBusSegName}
+              <MenuItem key={businessSegment.id} value={businessSegment.id}>
+                {businessSegment.name}
               </MenuItem>
             ))}
           </Select>

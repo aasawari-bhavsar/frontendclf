@@ -47,10 +47,9 @@ const BusinessSegment = () => {
         console.log(err);
         enqueueSnackbar("Error Fetching Stats !", { variant: "error" });
       });
-    getBasicCheck("businessSegment", selectedDate)
+    getBasicCheck("segmentLimit", selectedDate)
       .then((res) => {
         const data = res.data;
-        console.log(data);
         setAlertCount(data.alertCount);
         setBreachCount(data.breachCount);
         setSuccessCount(data.successCount);

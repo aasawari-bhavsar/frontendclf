@@ -18,7 +18,7 @@ const TabPanel = (props: TabPanelProps) => {
       {...other}
     >
       {value === index && (
-        <Box sx={{ p: 3 }}>
+        <Box sx={{ p: 3, backgroundColor: "#f8f9fa" }}>
           <Box>{children}</Box>
         </Box>
       )}

@@ -1,50 +1,111 @@
 import ClearIcon from "@mui/icons-material/Clear";
 import { Box } from "@mui/material";
+import Autocomplete from "@mui/material/Autocomplete";
 import FormControl from "@mui/material/FormControl";
 import IconButton from "@mui/material/IconButton";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
+import TextField from "@mui/material/TextField";
+import dayjs from "dayjs";
 import { useSnackbar } from "notistack";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
-import { useAppDispatch, useDocumentTitle } from "../../hooks";
+import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
+import {
+  addLimitMaster,
+  getDataMaster,
+  getSiRatings,
+  getlimitTypes,
+} from "../../services";
 import {
   resetAddLimitMaster,
   setHeader,
   setLimitNames,
   setLoading,
 } from "../../store";
-import { Countries, LimitNamesData, SIRating } from "./types";
+import { Countries, SIRating } from "./types";
 
 const Country = () => {
-  const [country, setCountry] = React.useState<string>("");
   const [siRating, setSiRating] = React.useState<string>("");
   const [countries, setCountries] = React.useState<Countries[]>([]);
+  const [country, setCountry] = React.useState<Countries | null>(countries[0]);
   const [siRatings, setSiRatings] = React.useState<SIRating[]>([]);
 
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
+  const {
+    limitName,
+    endDateDisabled,
+    limitType,
+    startDate,
+    isActive,
+    endDate,
+    baseLimit,
+    limitValue,
+  } = useAppSelector((state) => state.limitMaster);
+
   useDocumentTitle("Limit Masters");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     dispatch(setLoading({ isLoading: true }));
+    const payload = {
+      limitTypeId: parseInt(limitName),
+      limitTypeParameter: parseInt(limitType),
+      limitValue: parseInt(limitValue),
+      siRatingTypeId: parseInt(siRating),
+      dataMasterId: country?.id,
+      EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
-    dispatch(setLoading({ isLoading: false }));
-    enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
-    navigate("/limit-masters");
-    dispatch(resetAddLimitMaster());
+      EffectiveTillDate: endDateDisabled
+        ? null
+        : dayjs(endDate).format("YYYY-MM-DD"),
+      limitSpecificRule: null,
+      userId: 1,
+      isActive: isActive ? 1 : 0,
+      isBaseLimit: baseLimit ? 1 : 0,
+      isTempLimit: !baseLimit ? 1 : 0,
+    };
+
+    addLimitMaster("countryLimit", payload).then((res) => {
+      if (res.status === 200) {
+        const actionCode = parseInt(res.data.statusCode);
+        dispatch(setLoading({ isLoading: false }));
+        if (actionCode === 201) {
+          enqueueSnackbar("Rule Added Successfully !", { variant: "success" });
+          navigate("/limit-masters");
+          dispatch(resetAddLimitMaster());
+        } else if (actionCode === 406) {
+          let msg = "Permanent Limit For ";
+          msg += country
+            ? country.name
+            : "All Countries " + " Does Not Exist !";
+          enqueueSnackbar(msg, { variant: "warning" });
+        } else if (actionCode === 409) {
+          let msg = "";
+          msg += baseLimit ? "Permanent Limit For " : "Temp Limit For ";
+          msg += country
+            ? country.name
+            : "All Countries " + " Already Exists !";
+          enqueueSnackbar(msg, { variant: "warning" });
+        } else {
+          dispatch(setLoading({ isLoading: false }));
+          enqueueSnackbar("Error Adding Limit !", { variant: "error" });
+        }
+      } else {
+        dispatch(setLoading({ isLoading: false }));
+        enqueueSnackbar("Error Adding Limit !", { variant: "error" });
+      }
+    });
   };
 
   const handleChange = (event: SelectChangeEvent) => {
     const name = event.target.name;
-    if (name === "country-select") {
-      setCountry(event.target.value as string);
-    } else if (name === "si-rating-select") {
+    if (name === "si-rating-select") {
       setSiRating(event.target.value as string);
     }
   };
@@ -60,67 +121,46 @@ const Country = () => {
   }, [dispatch]);
 
   React.useEffect(() => {
-    const limitNames: LimitNamesData[] = [
-      { ClLimitId: 1, ClLimitName: "5.1.1 EC Country Limit" },
-      { ClLimitId: 2, ClLimitName: "5.1.2 Long-term Risk Country Limit" },
-      { ClLimitId: 3, ClLimitName: "5.1.3 Nominal Country Limit" },
-      { ClLimitId: 4, ClLimitName: "5.1.4 EC Sector Limit" },
-      { ClLimitId: 5, ClLimitName: "5.1.5 EC Sub-Sector Limit" },
-      { ClLimitId: 6, ClLimitName: "5.1.6 Country/Sector EC Limit" },
-    ];
-    dispatch(setLimitNames({ limitNames: limitNames }));
-
-    const siratings: SIRating[] = [
-      { ClSIRatingTypeId: 1, ClSIRatingTypeName: "Low rated S&I countries" },
-      {
-        ClSIRatingTypeId: 2,
-        ClSIRatingTypeName: "Non low rated S&I countries",
-      },
-      { ClSIRatingTypeId: 3, ClSIRatingTypeName: "Others" },
-    ];
-    setSiRatings(siratings);
-
-    const countries: Countries[] = [
-      { clCountryId: 0, clCountryName: "All" },
-      { clCountryId: 1, clCountryName: "Brazil" },
-      { clCountryId: 2, clCountryName: "Argentina" },
-      { clCountryId: 3, clCountryName: "Colombia" },
-      { clCountryId: 4, clCountryName: "Mexico" },
-      { clCountryId: 5, clCountryName: "Albania" },
-      { clCountryId: 6, clCountryName: "Australia" },
-      { clCountryId: 7, clCountryName: "Austria" },
-      { clCountryId: 8, clCountryName: "Azerbaijan" },
-      { clCountryId: 9, clCountryName: "Bahamas" },
-      { clCountryId: 10, clCountryName: "Bahrain" },
-    ];
-    setCountries(countries);
+    dispatch(setLoading({ isLoading: true }));
+    getlimitTypes(1).then((res) =>
+      dispatch(setLimitNames({ limitNames: res.data }))
+    );
+    getDataMaster("countries")
+      .then((res) => {
+        setCountries(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+    getSiRatings()
+      .then((res) => {
+        setSiRatings(res.data);
+        dispatch(setLoading({ isLoading: false }));
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   }, [dispatch]);
 
   return (
     <AddLimitCard title="Add Country Limit" handleSubmit={handleSubmit}>
       <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
         <FormControl>
-          <InputLabel id="country-label">Country</InputLabel>
-          <Select
-            labelId="country-label"
+          <Autocomplete
             id="country-select"
-            name="country-select"
-            value={country}
-            label="Country"
-            onChange={handleChange}
-            sx={{
-              minWidth: "22rem",
-              maxWidth: "22rem",
-              mr: 2,
+            options={countries}
+            onChange={(
+              event: React.SyntheticEvent,
+              newValue: Countries | null
+            ) => {
+              event.preventDefault();
+              setCountry(newValue);
             }}
-            required
-          >
-            {countries.map((country) => (
-              <MenuItem key={country.clCountryId} value={country.clCountryName}>
-                {country.clCountryName}
-              </MenuItem>
-            ))}
-          </Select>
+            sx={{ minWidth: "22rem", maxWidth: "22rem", mr: 2 }}
+            getOptionLabel={(option) => option.name}
+            renderInput={(params) => <TextField {...params} label="Country" />}
+          />
         </FormControl>
         <FormControl>
           <InputLabel id="si-rating-label">SI Rating</InputLabel>
@@ -150,10 +190,10 @@ const Country = () => {
           >
             {siRatings.map((siRating) => (
               <MenuItem
-                key={siRating.ClSIRatingTypeId}
-                value={siRating.ClSIRatingTypeId}
+                key={siRating.clSIRatingTypeId}
+                value={siRating.clSIRatingTypeId}
               >
-                {siRating.ClSIRatingTypeName}
+                {siRating.clSIRatingTypeName}
               </MenuItem>
             ))}
           </Select>

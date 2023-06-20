@@ -1,6 +1,7 @@
 import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
+import { useSnackbar } from "notistack";
 import * as React from "react";
 import {
   CardBody,
@@ -11,20 +12,13 @@ import {
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
 import { getLimitMasterDetails } from "../../services";
 import { setHeader, setLoading, setSelectedTab } from "../../store";
-import { businessSegmentColumns } from "./constants";
+import { a11yProps } from "../../utils";
+import { businessSegmentColumns, countryColumns } from "./constants";
 import { ResponseType } from "./types";
-import { useSnackbar } from "notistack";
-
-const a11yProps = (index: number) => {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-};
 
 export default function LimitMasters() {
   const { selectedTab } = useAppSelector((state) => state.limitMaster);
-
+  const [countryRows, setCountryRows] = React.useState<ResponseType[]>([]);
   const [businessSegmentRows, setBusinessSegmentRows] = React.useState<
     ResponseType[]
   >([]);
@@ -34,18 +28,17 @@ export default function LimitMasters() {
   const { enqueueSnackbar } = useSnackbar();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    const name = event.target;
-    console.log(name);
+    event.preventDefault();
     dispatch(setSelectedTab({ selectedTab: newValue }));
   };
 
   const screens = [
-    // {
-    //   title: "Countries",
-    //   rows: businessSegmentRows,
-    //   columns: [],
-    //   addMasterRoute: "/add-country",
-    // },
+    {
+      title: "Countries",
+      rows: countryRows,
+      columns: countryColumns,
+      addMasterRoute: "/add-country",
+    },
     // {
     //   title: "Sector",
     //   rows: businessSegmentRows,
@@ -102,6 +95,16 @@ export default function LimitMasters() {
         enqueueSnackbar("Error Fetching Data !", { variant: "error" });
         dispatch(setLoading({ isLoading: false }));
       });
+    getLimitMasterDetails("countryLimit").then((res) => {
+      const data = res.data.map((element: any, index: number) => {
+        return {
+          ...element,
+          id: index,
+        };
+      });
+      setCountryRows(data);
+      dispatch(setLoading({ isLoading: false }));
+    });
   }, [dispatch, enqueueSnackbar]);
 
   React.useEffect(() => {
@@ -122,7 +125,6 @@ export default function LimitMasters() {
           onChange={handleChange}
           variant="scrollable"
           scrollButtons="auto"
-          aria-label="scrollable auto tabs example"
         >
           {screens.map((screen, index) => (
             <Tab

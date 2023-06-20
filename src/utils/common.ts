@@ -4,3 +4,10 @@ export const convertToMillion = (amount: number) => {
   const finalValue = amount < 0 ? `(${roundedValue})` : roundedValue;
   return finalValue;
 };
+
+export const a11yProps = (index: number) => {
+  return {
+    id: `simple-tab-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
+  };
+};

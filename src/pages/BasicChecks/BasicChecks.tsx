@@ -1,4 +1,5 @@
 import SignalCellularAltIcon from "@mui/icons-material/SignalCellularAlt";
+import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import Box from "@mui/material/Box";
 import * as React from "react";
 import {
@@ -28,7 +29,6 @@ export default function BasicChecks() {
     dispatch(setLoading({ isLoading: true }));
     getBasicChecksList(selectedDate)
       .then((res) => {
-        console.log(res);
         data = res.data;
         const stats = {
           totalAlert: data.totalAlert,
@@ -61,17 +61,17 @@ export default function BasicChecks() {
     <Box sx={{ mt: 12, ml: 4, mr: 2, mb: 10 }}>
       <BasicChecksHeader />
       <Box sx={{ p: 2, mt: 2 }}>
-        {/* <LimitCard
-            key={index}
-            title={limit.title}
-            breachCount={limit.breachCount}
-            alertCount={limit.alertCount}
-            successCount={limit.successCount}
-            icon={<LanguageOutlinedIcon />}
-            route={limit.route}
-            active={false}
-          />
-          <LimitCard
+        <LimitCard
+          key={0}
+          title="Country Limit"
+          breachCount={listData.countryLimit.breachCount}
+          alertCount={listData.countryLimit.alertCount}
+          successCount={listData.countryLimit.successCount}
+          icon={<LanguageOutlinedIcon />}
+          route="/country-limit-details"
+          active={false}
+        />
+        {/*   <LimitCard
             key={index}
             title={limit.title}
             breachCount={limit.breachCount}
@@ -122,7 +122,7 @@ export default function BasicChecks() {
             active={false}
           /> */}
         <LimitCard
-          // key={7}
+          key={7}
           title="Business Segment Limit"
           breachCount={listData.businessSegmentLimit.breachCount}
           alertCount={listData.businessSegmentLimit.alertCount}
