@@ -1,11 +1,6 @@
-import ClearIcon from "@mui/icons-material/Clear";
 import { Box } from "@mui/material";
 import Autocomplete from "@mui/material/Autocomplete";
 import FormControl from "@mui/material/FormControl";
-import IconButton from "@mui/material/IconButton";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select, { SelectChangeEvent } from "@mui/material/Select";
 import TextField from "@mui/material/TextField";
 import dayjs from "dayjs";
 import { useSnackbar } from "notistack";
@@ -13,25 +8,18 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import { AddLimitCard } from "../../components";
 import { useAppDispatch, useAppSelector, useDocumentTitle } from "../../hooks";
-import {
-  addLimitMaster,
-  getDataMaster,
-  getSiRatings,
-  getlimitTypes,
-} from "../../services";
+import { addLimitMaster, getDataMaster, getlimitTypes } from "../../services";
 import {
   resetAddLimitMaster,
   setHeader,
   setLimitNames,
   setLoading,
 } from "../../store";
-import { Countries, SIRating } from "./types";
+import { Countries } from "./types";
 
 const Country = () => {
-  const [siRating, setSiRating] = React.useState<string>("");
   const [countries, setCountries] = React.useState<Countries[]>([]);
   const [country, setCountry] = React.useState<Countries | null>(countries[0]);
-  const [siRatings, setSiRatings] = React.useState<SIRating[]>([]);
 
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -57,7 +45,6 @@ const Country = () => {
       limitTypeId: parseInt(limitName),
       limitTypeParameter: parseInt(limitType),
       limitValue: parseInt(limitValue),
-      siRatingTypeId: parseInt(siRating),
       dataMasterId: country?.id,
       EffectiveFromDate: dayjs(startDate).format("YYYY-MM-DD"),
 
@@ -103,13 +90,6 @@ const Country = () => {
     });
   };
 
-  const handleChange = (event: SelectChangeEvent) => {
-    const name = event.target.name;
-    if (name === "si-rating-select") {
-      setSiRating(event.target.value as string);
-    }
-  };
-
   React.useEffect(() => {
     const navData = {
       selected: "limit-masters",
@@ -128,14 +108,6 @@ const Country = () => {
     getDataMaster("countries")
       .then((res) => {
         setCountries(res.data);
-        dispatch(setLoading({ isLoading: false }));
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-    getSiRatings()
-      .then((res) => {
-        setSiRatings(res.data);
         dispatch(setLoading({ isLoading: false }));
       })
       .catch((err) => {
@@ -161,42 +133,6 @@ const Country = () => {
             getOptionLabel={(option) => option.name}
             renderInput={(params) => <TextField {...params} label="Country" />}
           />
-        </FormControl>
-        <FormControl>
-          <InputLabel id="si-rating-label">SI Rating</InputLabel>
-          <Select
-            labelId="si-rating-label"
-            id="si-rating-select"
-            name="si-rating-select"
-            value={siRating}
-            label="SI Rating"
-            onChange={handleChange}
-            sx={{
-              minWidth: "22rem",
-              maxWidth: "2rem",
-              mr: 2,
-              "& .MuiSelect-iconOutlined": {
-                display: siRating ? "none" : "",
-              },
-            }}
-            endAdornment={
-              <IconButton
-                sx={{ display: siRating ? "" : "none" }}
-                onClick={() => setSiRating("")}
-              >
-                <ClearIcon />
-              </IconButton>
-            }
-          >
-            {siRatings.map((siRating) => (
-              <MenuItem
-                key={siRating.clSIRatingTypeId}
-                value={siRating.clSIRatingTypeId}
-              >
-                {siRating.clSIRatingTypeName}
-              </MenuItem>
-            ))}
-          </Select>
         </FormControl>
       </Box>
     </AddLimitCard>

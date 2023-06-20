@@ -68,7 +68,6 @@ export const countryColumns: GridColDef[] = [
         : params.row.limitValue,
   },
   { field: "dataMasterName", headerName: "Country", width: 200 },
-  { field: "siRatingTypeName", headerName: "SI Rating", width: 200 },
   {
     field: "effectiveFromDate",
     headerName: "Effective From",
