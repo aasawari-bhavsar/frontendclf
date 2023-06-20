@@ -119,13 +119,13 @@ const Sector = () => {
           </Select>
         </FormControl>
         <FormControl>
-          <InputLabel id="eco-group-label">Economic Group</InputLabel>
+          <InputLabel id="eco-group-label">Sector Type</InputLabel>
           <Select
             labelId="eco-group-label"
             id="eco-group-select"
             name="eco-group-select"
             value={ecoGroup}
-            label="Economic Group"
+            label="Sector Type"
             onChange={handleChange}
             sx={{
               minWidth: "22rem",
