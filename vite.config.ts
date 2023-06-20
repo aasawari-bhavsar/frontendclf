@@ -4,6 +4,9 @@ import EnvironmentPlugin from "vite-plugin-environment";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), EnvironmentPlugin(["CLF_API_URL"])],
+  plugins: [
+    react(),
+    EnvironmentPlugin(["CLF_API_URL"], { loadEnvFiles: false }),
+  ],
   build: { outDir: "./build" },
 });

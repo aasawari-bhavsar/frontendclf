@@ -32,6 +32,8 @@ pipelines:
           <<: *test-and-build
           environment:
             CLF_API_URL: $test_api_url
+          variables:
+            CLF_API_URL: $test_api_url
       - step:
           name: Deploy to Azure Static Web Apps
           script:
@@ -47,6 +49,8 @@ pipelines:
           <<: *test-and-build
           environment:
             CLF_API_URL: $dev_api_url
+          variables:
+            CLF_API_URL: $test_api_url
       - step:
           name: Deploy to Azure Static Web Apps
           script:

@@ -144,7 +144,7 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
           <Box sx={{ p: 2, mt: 1, flexDirection: "row" }}>
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DatePicker
-                label="Effective Start Date"
+                label="Effective From Date"
                 defaultValue={dayjs()}
                 sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
                 disablePast
@@ -158,7 +158,7 @@ const AddLimitCard = ({ title, handleSubmit, children }: AddLimitCardProps) => {
                 }
               />
               <DatePicker
-                label="Effective End Date"
+                label="Effective Till Date"
                 defaultValue={dayjs()}
                 sx={{ mr: 2, minWidth: "22rem", maxWidth: "22rem" }}
                 disabled={endDateDisabled}
